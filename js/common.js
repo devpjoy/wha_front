@@ -68,7 +68,7 @@ function initHeader() {
 	const page = pageName(location.pathname);
 	$('.nav__link, .drawer__list a').each(function () {
 		const href = $(this).attr('href') || '';
-		if (href.indexOf('?') < 0 && href.indexOf('#') < 0 && pageName(href) === page) $(this).css('color', 'var(--efilow-orange)');
+		if (href.indexOf('?') < 0 && href.indexOf('#') < 0 && pageName(href) === page) $(this).css({ 'text-decoration': 'underline', 'text-underline-offset': '6px' });	// 지금 보는 메뉴 표시 (블랙 밑줄)
 	});
 
 	// 모바일 메뉴

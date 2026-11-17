@@ -43,14 +43,14 @@
 .home-hero__title {
 	margin: 0;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: clamp(36px, 3.07vw, 59px);
 	line-height: normal;
 	color: #000;
 }
 .home-hero__text {
 	margin: clamp(10px, 0.95vw, 18px) 0 0;
-	font-family: Lato, var(--font-body);
+	font-family: var(--font-body);
 	font-size: clamp(17px, 1.3vw, 25px);
 	line-height: 1.4;
 	color: #000;
@@ -111,7 +111,7 @@
 .home-about__title {
 	margin: 32px 0 0;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 40px;
 	line-height: normal;
 	color: #14160d;
@@ -127,7 +127,7 @@
 .home-about__q {
 	margin: 0 0 24px;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 25px;
 	line-height: 24px;
 	color: var(--fg);
@@ -169,7 +169,7 @@
 .home-freedom__title {
 	margin: 0;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 45px;
 	line-height: normal;
 	text-transform: capitalize;
@@ -197,7 +197,7 @@
 .home-best__title {
 	margin: 0 0 63px;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 45px;
 	line-height: normal;
 	color: #14160d;
@@ -281,7 +281,7 @@
 		display: block;
 		overflow: hidden;
 		margin-block-start: calc(126 * 100vw / 850);
-		background: var(--brand);
+		background: var(--point);   /* 검은 글자가 올라가는 띠라 핑크 */
 		white-space: nowrap;
 	}
 	.home-ribbon__track {
@@ -296,7 +296,7 @@
 		gap: calc(10 * 100vw / 850);
 		padding-inline: calc(12 * 100vw / 850) calc(48 * 100vw / 850);
 		font-family: var(--font-point);
-		font-weight: 800;
+		font-weight: 400;
 		font-size: max(14px, calc(25 * 100vw / 850));
 		color: #fff;
 	}

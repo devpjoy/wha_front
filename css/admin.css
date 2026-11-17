@@ -39,7 +39,7 @@
 	--font-num: Inter, var(--font-admin);
 }
 
-/* base.css 는 제목에 Abhaya Libre(--font-point)를 쓰지만 한글 글리프가 없다.
+/* base.css 는 제목에 Noto Serif(--font-point, 라틴 문자만 넣음)를 쓰지만 한글 글리프가 없다.
    관리자는 한국어 UI 이므로 제목도 본문 글꼴로 되돌린다. */
 body.admin h1,
 body.admin h2,
@@ -435,7 +435,7 @@ a.admin-top__me:focus-visible {
 	background: var(--brand);
 	color: #fff;
 	font-weight: 600;
-	box-shadow: 0 4px 12px rgb(255 140 31 / 0.24);
+	box-shadow: 0 4px 12px rgb(29 29 31 / 0.24);
 }
 .filters__tab.is-active:hover { background: var(--brand-hover); color: #fff; }
 
@@ -488,7 +488,7 @@ a.admin-top__me:focus-visible {
 	outline: none;
 	background: var(--bg);
 	border-color: var(--brand);
-	box-shadow: 0 0 0 3px rgb(255 140 31 / 0.12);
+	box-shadow: 0 0 0 3px rgb(29 29 31 / 0.12);
 }
 .ta { min-height: 120px; resize: vertical; line-height: 1.7; }
 
@@ -572,17 +572,17 @@ a.admin-top__me:focus-visible {
 	background: var(--brand);
 	border-color: var(--brand);
 	color: #fff;
-	box-shadow: 0 4px 14px rgb(255 140 31 / 0.24);
+	box-shadow: 0 4px 14px rgb(29 29 31 / 0.24);
 }
 .btn-a--primary:hover {
 	background: var(--brand-hover);
 	border-color: var(--brand-hover);
-	box-shadow: 0 6px 18px rgb(255 140 31 / 0.3);
+	box-shadow: 0 6px 18px rgb(29 29 31 / 0.3);
 }
 /* 되돌릴 수 없는 작업 */
 .btn-a--danger {
 	background: var(--brand); border-color: var(--brand); color: #fff;
-	box-shadow: 0 4px 14px rgb(255 140 31 / 0.24);
+	box-shadow: 0 4px 14px rgb(29 29 31 / 0.24);
 }
 .btn-a--danger:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
 

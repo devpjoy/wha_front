@@ -21,11 +21,11 @@
 /* 기획안 헤더(118)를 쓰는 넓은 화면 : 배너가 헤더 바로 아래 (Our Story y 118) */
 @media (min-width: 1280px) { .story-hero { margin-block-start: 0; } }
 .story-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
-.story-hero__sub { margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--efilow-cream); }
+.story-hero__sub { margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--soft); }
 .story-hero__title {
 	margin: 11px 0 0;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 45px;
 	line-height: normal;
 	color: #fff;
@@ -56,7 +56,7 @@
 	max-width: 1102px;
 	margin: 0 auto;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 50px;
 	line-height: 60px;
 	color: var(--fg);
@@ -73,7 +73,7 @@
 /* ---- ③ 이야기 3칸 : 높이 700, 사진 600×600 (위아래 50), 가운데 내용 폭 1225 ---- */
 
 .story-row { position: relative; z-index: 1; background: #fff; }   /* 뒤의 efilow 글자를 덮는다 */
-.story-row--cream { background: var(--efilow-cream); }
+.story-row--cream { background: var(--soft); }
 
 .story-row__inner {
 	position: relative;
@@ -125,10 +125,10 @@
 	max-width: 560px;
 	margin: 0 0 25px;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 50px;
 	line-height: 60px;
-	color: var(--efilow-ink);
+	color: var(--ink);
 	text-transform: capitalize;
 }
 .story-row__text {
@@ -137,7 +137,7 @@
 	font-family: var(--font-body);
 	font-size: 25px;
 	line-height: 35px;
-	color: var(--efilow-ink);
+	color: var(--ink);
 }
 .story-row__text + .story-row__text { margin-top: 35px; }   /* 기획안의 빈 줄 */
 
@@ -156,7 +156,7 @@
 .story-journey__title {
 	margin: 7px 0 0;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 45px;
 	line-height: normal;
 	color: #14160d;
@@ -189,13 +189,13 @@
 .story-card__title {
 	max-width: 202px;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 20px;
 	line-height: normal;
 	color: var(--brand);
 	text-transform: capitalize;
 }
-.story-card__price { flex: none; margin: 3px 0 0; font-family: var(--font-body); font-size: 15px; color: var(--efilow-ink); }
+.story-card__price { flex: none; margin: 3px 0 0; font-family: var(--font-body); font-size: 15px; color: var(--ink); }
 .story-card__price s { font-size: 12px; }
 .story-card__price b { font-weight: 700; }
 .story-card__tags { margin: 13px 0 0; font-family: var(--font-body); font-size: 15px; color: var(--fg); }

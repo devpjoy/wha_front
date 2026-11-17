@@ -1,7 +1,7 @@
 /* =================================================================
  * text.css — 글 화면 (공지 · FAQ · 이용약관 · 개인정보처리방침, WBS 2.4.11)
  * 피그마에 없는 화면이라 기획안 쇼핑 가이드(guide.css)와 같은 글 모양으로 맞춘다 :
- * 가운데 폭 850 · 제목 Abhaya · 본문 Inter 18/30 · 구분선 #c4c4c4
+ * 가운데 폭 850 · 제목 Noto Serif · 본문 Noto Sans KR 18/30 · 구분선 #c4c4c4
  * ================================================================= */
 
 .text-page { max-width: calc(850px + var(--page-margin) * 2); padding-bottom: 40px; }
@@ -9,7 +9,7 @@
 
 /* ---- 약관 · 개인정보 본문 ---- */
 .prose { font-family: var(--font-body); font-size: 18px; line-height: 30px; color: var(--fg); }
-.prose h2 { margin: 56px 0 18px; font-family: var(--font-point); font-weight: 800; font-size: 30px; line-height: 1.2; color: var(--fg); }
+.prose h2 { margin: 56px 0 18px; font-family: var(--font-point); font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--fg); }
 .prose h2:first-child { margin-top: 0; }
 .prose h3 { margin: 28px 0 10px; font-family: var(--font-body); font-weight: 600; font-size: 19px; }
 .prose p { margin: 0 0 14px; }
@@ -40,7 +40,7 @@
 	text-align: start;
 	cursor: pointer;
 }
-.notice-item__title, .faq-item__title { flex: 1 1 auto; font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--efilow-ink); }
+.notice-item__title, .faq-item__title { flex: 1 1 auto; font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--ink); }
 .notice-item__btn:hover .notice-item__title, .faq-item__btn:hover .faq-item__title { color: var(--brand); }
 .notice-item__when { flex: 0 0 auto; font-size: 15px; color: var(--fg-subtle); }
 .notice-item__mark, .faq-item__mark { flex: 0 0 auto; color: var(--brand); transition: transform .15s ease; }

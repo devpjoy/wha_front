@@ -66,7 +66,7 @@
 .pdp-info__title {
 	margin: 9px 0 0;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 45px;
 	line-height: normal;
 	color: #000;
@@ -101,7 +101,7 @@
 .pdp-price { display: flex; align-items: baseline; gap: 25px; margin: 20px 0 0; }
 .pdp-price__origin { font-family: var(--font-body); font-size: 25px; color: var(--fg-subtle); }
 .pdp-price__origin[hidden] { display: none; }
-.pdp-price__now { font-family: var(--font-point); font-weight: 800; font-size: 45px; line-height: normal; color: var(--brand); }
+.pdp-price__now { font-family: var(--font-point); font-weight: 400; font-size: 45px; line-height: normal; color: var(--brand); }
 
 .pdp-info__desc { margin: 27px 0 0; font-family: var(--font-body); font-size: 18px; line-height: 24px; color: var(--fg); white-space: pre-line; }
 .pdp-info__desc:empty { display: none; }
@@ -214,7 +214,7 @@
 	margin-block-start: 157px;
 	padding-block: 128px 146px;
 	overflow: hidden;
-	background: var(--efilow-cream);
+	background: var(--soft);
 }
 .pdp-usage[hidden] { display: none; }
 .pdp-usage__viewport { position: relative; }
@@ -255,7 +255,7 @@
 .pdp-reviews__title {
 	margin: 0 0 40px;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 45px;
 	line-height: normal;
 	color: #14160d;

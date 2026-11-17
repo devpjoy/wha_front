@@ -13,13 +13,13 @@
 	justify-content: flex-end;
 	height: 360px;
 	margin-top: 16px;
-	background-image: linear-gradient(98.05deg, rgba(255, 252, 241, 0.8) 0%, rgba(255, 140, 31, 0.8) 98.709%);
+	background-image: linear-gradient(98.05deg, rgba(247, 228, 231, 0.8) 0%, rgba(242, 198, 204, 0.9) 98.709%);
 }
 /* 기획안 헤더(118)를 쓰는 넓은 화면 : 배너가 헤더 바로 아래 (My Account y 118) */
 @media (min-width: 1280px) { .account-hero { margin-top: 0; } }
 .account-hero__text { position: absolute; left: 0; right: 0; top: 109px; text-align: center; }
-.account-hero__sub { margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--efilow-ink); }
-.account-hero__title { margin: 11px 0 0; font-family: var(--font-point); font-weight: 800; font-size: 45px; line-height: normal; color: #000; text-transform: capitalize; }
+.account-hero__sub { margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--ink); }
+.account-hero__title { margin: 11px 0 0; font-family: var(--font-point); font-weight: 400; font-size: 45px; line-height: normal; color: #000; text-transform: capitalize; }
 
 /* 탭 : 높이 60 · 주황 바탕 · 선택된 탭은 흰 바탕 주황 글씨 (기획안 4개 + 문의) */
 .account-tabs { display: flex; gap: 16px; justify-content: center; max-width: calc(1290px + var(--page-margin) * 2); }
@@ -31,9 +31,9 @@
 	border: 0;
 	background: var(--brand);
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 25px;
-	color: #000;
+	color: #fff;
 	cursor: pointer;
 	white-space: nowrap;
 	transition: background-color .2s var(--ease), color .2s var(--ease);
@@ -51,10 +51,10 @@
 	border-radius: 33px;
 	background: #fff;
 	font-family: var(--font-body);
-	color: var(--efilow-ink);
+	color: var(--ink);
 }
 .account-box[hidden] { display: none; }
-.account-box__title { margin: 0; font-family: var(--font-body); font-weight: 400; font-size: 20px; line-height: normal; color: var(--efilow-ink); text-transform: capitalize; }
+.account-box__title { margin: 0; font-family: var(--font-body); font-weight: 400; font-size: 20px; line-height: normal; color: var(--ink); text-transform: capitalize; }
 .account-box__label { margin: 26px 0 0; padding-bottom: 12px; border-bottom: 1px solid #c4c4c4; font-size: 20px; color: var(--fg-subtle); text-transform: capitalize; }
 .account-empty { margin: 32px 0 0; color: var(--fg-muted); }
 .account-empty p { margin: 0 0 20px; }
@@ -100,7 +100,7 @@
 	white-space: nowrap;
 }
 .account-pill--grey { background: #d9d9d9; color: #14160d; }
-.account-pill--orange { background: rgba(255, 140, 31, 0.2); color: var(--brand); }
+.account-pill--orange { background: var(--tone-pink-soft); color: var(--brand); }
 .account-pill--off { background: #f0f0f0; color: var(--fg-subtle); }
 .account-pill--sm { min-width: 0; height: 28px; padding: 0 12px; font-size: 13px; vertical-align: middle; }
 
@@ -134,7 +134,7 @@
 .account-sum__row--total span:last-child { font-weight: 700; font-size: 30px; color: var(--brand); }
 .account-order__more { margin-top: 28px; padding-top: 20px; border-top: 1px solid #c4c4c4; font-size: 16px; line-height: 1.6; color: var(--fg-muted); }
 .account-order__more p { margin: 0 0 6px; }
-.account-order__more b { color: var(--efilow-ink); font-weight: 600; }
+.account-order__more b { color: var(--ink); font-weight: 600; }
 .account-order__more a { color: var(--brand); text-decoration: underline; }
 .account-order__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 
@@ -179,7 +179,7 @@ select.account-input { appearance: none; background: #fafafa url("data:image/svg
 .account-pw__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
 .account-pw__fields[hidden] { display: none; }
 .account-note { margin: 0; font-size: 15px; color: var(--fg-subtle); }
-.account-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 18px; color: var(--efilow-ink); cursor: pointer; }
+.account-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 18px; color: var(--ink); cursor: pointer; }
 .account-check input { width: 18px; height: 18px; accent-color: var(--brand); }
 .account-form > button[type=submit], .account-form__actions { grid-column: 1 / -1; margin-top: 36px; }
 .account-form__actions { display: grid; gap: 10px; }
@@ -205,7 +205,7 @@ select.account-input { appearance: none; background: #fafafa url("data:image/svg
 .account-wish__heart { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; padding: 0; border: 1px solid var(--brand); border-radius: 50%; background: #fff; cursor: pointer; }
 .account-wish__heart img { width: 20px; height: 20px; }
 .account-wish__info { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-top: 15px; }
-.account-wish__title { max-width: 158px; font-family: var(--font-point); font-weight: 800; font-size: 20px; line-height: normal; color: var(--brand); text-transform: capitalize; }
+.account-wish__title { max-width: 158px; font-family: var(--font-point); font-weight: 400; font-size: 20px; line-height: normal; color: var(--brand); text-transform: capitalize; }
 .account-wish__price { flex: none; margin: 4px 0 0; font-size: 15px; text-align: right; }
 .account-wish__price s { font-size: 12px; }
 .account-wish__price b { font-weight: 700; }
@@ -243,7 +243,7 @@ select.account-input { appearance: none; background: #fafafa url("data:image/svg
 .account-modal__box > .account-box__title { text-align: left; }
 .account-modal__x { position: absolute; right: 48px; top: 40px; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .account-modal__x img { width: 24px; height: 24px; }
-.account-modal__q { margin: 24px 0 0; font-weight: 600; font-size: 30px; line-height: 30px; color: var(--efilow-ink); text-transform: capitalize; }
+.account-modal__q { margin: 24px 0 0; font-weight: 600; font-size: 30px; line-height: 30px; color: var(--ink); text-transform: capitalize; }
 .account-modal__text { margin: 18px 0 0; font-size: 20px; color: var(--fg); text-transform: capitalize; }
 .account-modal__actions { display: flex; justify-content: center; gap: 13px; margin-top: 28px; }
 
@@ -258,7 +258,7 @@ select.account-input { appearance: none; background: #fafafa url("data:image/svg
  * ================================================================= */
 @media (max-width: 899px) {
 	.account-hero { height: auto; margin: 16px var(--page-margin) 0; padding-top: calc(100 * 100vw / 850); background: none; }
-	.account-hero::before { content: ""; position: absolute; inset: 0 0 calc(64 * 100vw / 850); border-radius: calc(45 * 100vw / 850); background-image: linear-gradient(98.05deg, rgba(255, 252, 241, 0.8) 0%, rgba(255, 140, 31, 0.8) 98.709%); }
+	.account-hero::before { content: ""; position: absolute; inset: 0 0 calc(64 * 100vw / 850); border-radius: calc(45 * 100vw / 850); background-image: linear-gradient(98.05deg, rgba(247, 228, 231, 0.8) 0%, rgba(242, 198, 204, 0.9) 98.709%); }
 	.account-hero__text { position: relative; top: auto; padding-bottom: calc(110 * 100vw / 850); }
 	.account-hero__sub { font-size: max(12px, calc(20 * 100vw / 850)); }
 	.account-hero__title { font-size: max(24px, calc(45 * 100vw / 850)); }

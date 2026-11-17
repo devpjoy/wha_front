@@ -29,7 +29,7 @@
 .cart-item__media { width: 245px; aspect-ratio: 1; overflow: hidden; background: var(--surface); }
 .cart-item__media img { width: 100%; height: 100%; object-fit: cover; }
 .cart-item__info { display: flex; flex-direction: column; min-width: 0; }
-.cart-item__title { max-width: 300px; font-family: var(--font-body); font-size: 20px; line-height: normal; color: var(--efilow-ink); text-transform: capitalize; }
+.cart-item__title { max-width: 300px; font-family: var(--font-body); font-size: 20px; line-height: normal; color: var(--ink); text-transform: capitalize; }
 .cart-item__stock { margin: 6px 0 0; font-family: var(--font-body); font-size: 13px; line-height: 1.4; }
 .cart-item__stock:empty { display: none; }
 .cart-item__stock.is-bad { color: var(--danger); }
@@ -68,7 +68,7 @@
 .cart-like.is-liked img { display: block; }
 
 /* 가격 : 오른쪽 아래, 할인 전 20 취소선 + 판매가 30 굵게 주황 */
-.cart-item__price { margin: auto 0 0; padding-top: 16px; font-family: var(--font-body); font-size: 20px; line-height: normal; color: var(--efilow-ink); text-align: right; }
+.cart-item__price { margin: auto 0 0; padding-top: 16px; font-family: var(--font-body); font-size: 20px; line-height: normal; color: var(--ink); text-align: right; }
 .cart-item__price b { font-weight: 700; font-size: 30px; color: var(--brand); }
 
 /* 합계 상자 615×650 : 흰 바탕 · 주황 테두리 · 모서리 33, 안쪽 74 */
@@ -81,7 +81,7 @@
 	background: #fff;
 	font-family: var(--font-body);
 }
-.cart-summary__row { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; line-height: normal; color: var(--efilow-ink); text-transform: capitalize; }
+.cart-summary__row { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; line-height: normal; color: var(--ink); text-transform: capitalize; }
 .cart-summary__row + .cart-summary__row { margin-top: 26px; }
 .cart-summary__row[hidden] { display: none; }
 .cart-summary__line { width: calc(100% + 32px); margin: 60px -16px 0; border: 0; border-top: 1px solid #c4c4c4; }
@@ -148,7 +148,7 @@
 
 .checkout__section {
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 28px;
 	margin-block: 40px 22px;
 }
@@ -160,12 +160,12 @@
 
 .pay-methods { display: flex; flex-wrap: wrap; gap: var(--sp-xs); }
 
-.summary__title { margin: 0; font-family: var(--font-point); font-weight: 800; font-size: 28px; }
+.summary__title { margin: 0; font-family: var(--font-point); font-weight: 400; font-size: 28px; }
 .summary__items { display: grid; gap: 10px; margin: 0; padding: 0 0 18px; list-style: none; border-bottom: 1px solid #c4c4c4; }
-.summary__items li { display: flex; justify-content: space-between; gap: var(--sp-sm); font-size: 16px; color: var(--efilow-ink); }
+.summary__items li { display: flex; justify-content: space-between; gap: var(--sp-sm); font-size: 16px; color: var(--ink); }
 
 /* ---- 주문 완료 (기획안에 없음 · 장바구니 합계 상자와 같은 줄 모양, WBS 2.4.11) ---- */
 .order-done { display: grid; gap: 18px; font-family: var(--font-body); }
 .order-done__items { margin-block: 6px; padding-block: 18px; border-top: 1px solid #c4c4c4; }
 .order-done .summary__row > :first-child { color: var(--fg-subtle); }
-.order-done .summary__row--total > :first-child { color: var(--efilow-ink); }
+.order-done .summary__row--total > :first-child { color: var(--ink); }

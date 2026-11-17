@@ -154,7 +154,7 @@
 .field__help { font-size: 15px; color: var(--fg-subtle); }
 .field__error { font-size: 15px; color: var(--danger); }
 
-.checkbox { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--efilow-ink); cursor: pointer; }
+.checkbox { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--ink); cursor: pointer; }
 .checkbox input { width: 18px; height: 18px; accent-color: var(--brand); }
 /* 동의 문구 안의 링크(개인정보 처리방침 등) */
 .checkbox a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
@@ -230,7 +230,7 @@
 	padding-block: var(--sp-xl);
 	text-align: center;
 }
-.empty__title { font-family: var(--font-point); font-weight: 800; font-size: 30px; }
+.empty__title { font-family: var(--font-point); font-weight: 400; font-size: 30px; }
 .empty__text { margin: 0; color: var(--fg-muted); }
 
 /* ---- 알림(성공/오류) ---- */
@@ -248,15 +248,15 @@
 
 /* ---- 페이지 헤더(제목 영역) ---- */
 
-/* 기획안 쇼핑 가이드 제목 : 작은 소제목 20 + Abhaya 제목 45 */
+/* 기획안 쇼핑 가이드 제목 : 작은 소제목 20 + Noto Serif 제목 45 */
 .page-head {
 	display: grid;
 	gap: 11px;
 	margin-block: 100px 60px;
 	text-align: center;
 }
-.page-head__sub { order: -1; margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--efilow-ink); }
-.page-head__title { margin: 0; font-family: var(--font-point); font-weight: 800; font-size: 45px; line-height: normal; color: #000; }
+.page-head__sub { order: -1; margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--ink); }
+.page-head__title { margin: 0; font-family: var(--font-point); font-weight: 400; font-size: 45px; line-height: normal; color: #000; }
 .page-head__desc { margin: 6px 0 0; font-family: var(--font-body); font-size: 18px; color: var(--fg-muted); }
 @media (max-width: 899px) {
 	.page-head { gap: 6px; margin-block: calc(100 * 100vw / 850) 32px; }
@@ -413,7 +413,7 @@
 	min-width: 0;
 	max-width: 158px;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 20px;
 	line-height: normal;
 	color: var(--brand);
@@ -425,7 +425,7 @@
 	font-family: var(--font-body);
 	font-size: 15px;
 	line-height: normal;
-	color: var(--efilow-ink);
+	color: var(--ink);
 	text-align: right;
 }
 .shop-card__price s { font-size: 12px; }
@@ -458,7 +458,7 @@
 	width: 20px;
 	height: 20px;
 	fill: none;
-	stroke: var(--efilow-ink);
+	stroke: var(--ink);
 	stroke-width: 1.8;
 }
 .shop-card__like img { display: none; width: 20px; height: 20px; }
@@ -486,7 +486,7 @@
 .home-values__title {
 	margin: 0;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 45px;
 	line-height: normal;
 	color: #000;
@@ -525,7 +525,7 @@
 .home-values__item h3 {
 	margin: 8px 0 0;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 25px;
 	line-height: 30px;
 	color: var(--fg);
@@ -561,7 +561,7 @@
 	margin-block-start: 16px;
 	padding: var(--sp-md);
 	border-radius: 45px;
-	background-image: linear-gradient(96.57deg, rgba(255, 252, 241, 0.8) 0%, rgba(255, 140, 31, 0.8) 98.709%);
+	background-image: linear-gradient(96.57deg, rgba(247, 228, 231, 0.8) 0%, rgba(242, 198, 204, 0.9) 98.709%);
 	text-align: center;
 }
 /* 기획안 헤더(118)를 쓰는 넓은 화면에서는 배너가 헤더 바로 아래 (Shop · Cart 등 y 118) */
@@ -571,12 +571,12 @@
 	font-family: var(--font-body);
 	font-size: 20px;
 	line-height: 24px;
-	color: var(--efilow-ink);
+	color: var(--ink);
 }
 .shop-hero__title {
 	margin: 11px 0 0;
 	font-family: var(--font-point);
-	font-weight: 800;
+	font-weight: 400;
 	font-size: 45px;
 	line-height: normal;
 	color: #000;

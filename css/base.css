@@ -5,8 +5,10 @@
 
 /* ---- 웹폰트 ---- */
 
-@font-face { font-family: "Abhaya Libre"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/abhaya-libre-800.woff2") format("woff2"); }
-@font-face { font-family: Lato; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/lato-400.woff2") format("woff2"); } /* 기획안 메인 배너 설명 글 */
+/* amocosplus 기획안 글꼴 (가안, 브랜드 글꼴 확정 시 교체) : 제목 Noto Serif · 본문 Noto Sans KR. 영문 사이트라 라틴 문자 부분만 넣었다 (구글 폰트, OFL) */
+@font-face { font-family: "Noto Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/noto-serif-latin-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("../fonts/noto-sans-kr-latin-var.woff2") format("woff2"); } /* 굵기 조절 글꼴 한 파일 (400 · 500 · 700) */
+/* Inter : 관리자 화면 숫자용 (admin.css --font-num) */
 @font-face { font-family: Inter; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/inter-400.woff2") format("woff2"); }
 @font-face { font-family: Inter; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/inter-600.woff2") format("woff2"); }
 
@@ -14,25 +16,31 @@
 
 :root {
 	/* 색 */
-	--brand: #ff8c1f;          /* efilow 오렌지 (기획안 버튼·가격·강조) */
-	--brand-hover: #f07a0a;
-	--accent: #ff8c1f;         /* 별점 */
+	/* amocosplus 기획안 (피그마 와이어프레임 v0.2 「톤 & 컬러」) */
+	--brand: #1d1d1f;          /* 블랙 : 버튼·가격·강조 */
+	--brand-hover: #3a3a3a;
+	--accent: #1d1d1f;         /* 별점 */
 	--danger: #d93025;         /* 오류·경고·찜 하트 (브랜드 색과 구분) */
-	--efilow-orange: #ff8c1f;  /* efilow 헤더·푸터 포인트 */
-	--efilow-cream: #fffcf1;   /* efilow 푸터·카드 배경 */
-	--efilow-ink: #121212;
-	--fg: #0a0a0a;             /* 본문 글자 */
-	--fg-muted: #616161;       /* 보조 글자 */
+	--point: #f2c6cc;          /* 핑크 포인트 : 상단 띠·배지·테두리 (위에 검은 글자) */
+	--soft: #f5f5f5;           /* 옅은 회색 : 푸터·카드 배경 (어두운 바탕 위 밝은 글자로도 씀) */
+	--ink: #1d1d1f;
+
+	/* 제품별 색 (기획안 견본 · 옅은 배경). NMN&Collagen 핑크 · Ectoin&Cica 민트 · Niacin&Vitamin C 옐로 · 실버 파우치 */
+	--tone-pink: #f2c6cc;   --tone-pink-soft: #f7e4e7;
+	--tone-mint: #9fd3cc;   --tone-mint-soft: #e2f2ef;
+	--tone-yellow: #f1e3a6; --tone-yellow-soft: #faf3d9;
+	--tone-silver: #c9cbce;
+
+	--fg: #1d1d1f;             /* 본문 글자 */
+	--fg-muted: #5a5a5a;       /* 보조 글자 */
 	--fg-subtle: #8b8b8b;      /* 더 옅은 글자 (기획안 할인 전 가격) */
 	--bg: #ffffff;
 	--surface: #f7f7f7;        /* 카드·섹션 배경 (기획안 상품 카드) */
 	--border: #e5e5e5;
 
-	/* 글꼴 — 본문은 Inter, 포인트(제목·가격)는 Abhaya Libre ExtraBold (기획안 기준) */
-	--font-body: Inter, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-	--font-point: "Abhaya Libre", Georgia, serif;
-	--font-efilow-point: "Abhaya Libre", Georgia, serif;
-	--font-efilow-body: Inter, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+	/* 글꼴 — 본문 Noto Sans KR, 포인트(제목·가격) Noto Serif Regular (기획안 가안) */
+	--font-body: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+	--font-point: "Noto Serif", Georgia, serif;
 
 	/* 글자 크기 */
 	--fs-xs: 0.8125rem;
@@ -86,7 +94,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.2; }
 
 /* 제목은 포인트 서체 */
-h1, h2, h3 { font-family: var(--font-point); letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--font-point); font-weight: 400; letter-spacing: -0.01em; }
 
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
 

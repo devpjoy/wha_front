@@ -8,14 +8,14 @@
 .guide-head { margin-top: 125px; text-align: center; }
 /* 기획안 헤더(118)를 쓰는 넓은 화면 : 'Orders & Payments' 가 y 227 (헤더 아래 109) */
 @media (min-width: 1280px) { .guide-head { margin-top: 109px; } }
-.guide-head__sub { margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--efilow-ink); }
-.guide-head__title { margin: 11px 0 0; font-family: var(--font-point); font-weight: 800; font-size: 45px; line-height: normal; color: #000; text-transform: capitalize; }
+.guide-head__sub { margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--ink); }
+.guide-head__title { margin: 11px 0 0; font-family: var(--font-point); font-weight: 400; font-size: 45px; line-height: normal; color: #000; text-transform: capitalize; }
 
 .guide-intro { margin: 108px 0 0; font-family: var(--font-body); font-size: 20px; line-height: 60px; color: var(--fg); text-align: center; }
 
 .guide-sec { max-width: 850px; margin: 76px auto 0; font-family: var(--font-body); font-size: 20px; line-height: 30px; color: var(--fg); }
 .guide-sec:first-of-type { margin-top: 65px; }
-.guide-sec h2 { margin: 0 0 32px; font-family: var(--font-point); font-weight: 800; font-size: 40px; line-height: 30px; color: var(--fg); }
+.guide-sec h2 { margin: 0 0 32px; font-family: var(--font-point); font-weight: 400; font-size: 40px; line-height: 30px; color: var(--fg); }
 .guide-sec p { margin: 0; }
 .guide-sec ol { margin: 0; padding-left: 30px; list-style: decimal; }
 .guide-sec ul { margin: 0; padding-left: 60px; list-style: disc; }
