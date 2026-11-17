@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<title>Product — efilow</title>
+	<!-- 검색 · 공유용. 상품을 불러오면 apply_seo 가 상품별 값(관리자 상품 편집의 검색 노출)으로 바꾼다 -->
+	<meta name="description" content="Gentle skincare from efilow. Beyond Skincare, Into Confidence." data-seo-description>
+	<meta property="og:type" content="product">
+	<meta property="og:site_name" content="efilow">
+	<meta property="og:title" content="efilow" data-seo-og-title>
+	<meta property="og:description" content="Gentle skincare from efilow. Beyond Skincare, Into Confidence." data-seo-og-description>
+	<meta property="og:image" content="" data-seo-og-image>
+	<link rel="stylesheet" href="css/base.css?v=20261114">
+	<link rel="stylesheet" href="css/components.css?v=20261114g">
+	<link rel="stylesheet" href="css/layout.css?v=20261116">
+	<link rel="stylesheet" href="css/product.css?v=20261114c">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="js/common.js" defer></script>
+</head>
+<body>
+
+<th:block th:replace="~{component/header}" />
+
+<main class="pdp">
+
+	<!-- ① 사진 · 상품 정보 (피그마 Shop-PDP : 왼쪽 작은 사진 132×132 세로 4장, 큰 사진 600×600 상자, 오른쪽 정보 471) -->
+	<article class="pdp-top container" data-product>
+		<div class="pdp-gallery">
+			<!-- 상세 사진 (productimg cate 100) : GET /api/productimg/scrollList. 두 장 이상일 때만 목록을 보인다 -->
+			<ul class="pdp-gallery__thumbs" data-thumbs hidden></ul>
+			<div class="pdp-gallery__main">
+				<img data-main-image src="" alt="" width="1000" height="1000" fetchpriority="high">
+			</div>
+		</div>
+
+		<div class="pdp-info">
+			<p class="pdp-info__tags" data-tags hidden></p>
+			<h1 class="pdp-info__title product__title">&nbsp;</h1>
+			<!-- 평균 별점 · 후기 수 : 누르면 아래 후기 목록으로. 후기가 없으면 숨긴다 -->
+			<a class="pdp-rating" href="#reviews" data-rating hidden>
+				<span class="pdp-rating__stars" aria-hidden="true"><span class="pdp-rating__fill" data-rating-fill></span></span>
+				<span class="pdp-rating__text" data-rating-text></span>
+			</a>
+			<p class="pdp-price"><s class="pdp-price__origin" data-origin hidden></s> <span class="pdp-price__now" data-price>&nbsp;</span></p>
+			<p class="pdp-info__desc" data-desc></p>
+			<p class="notice notice--error" data-ended hidden>This product is no longer available.</p>
+
+			<!-- 옵션 : 두 개 이상일 때만 고르게 한다 (기획안 예시는 옵션 하나라 칸이 없다) -->
+			<div class="pdp-options" data-options hidden>
+				<span class="pdp-options__label">Option</span>
+				<div class="pdp-options__list" data-option-list></div>
+			</div>
+
+			<!-- 재고 임박 : 고른 옵션의 재고가 10개 이하일 때만. 막대 = 남은 재고 / 10 -->
+			<div class="pdp-stock" data-stock hidden>
+				<p class="pdp-stock__text">Only a Few Left in Stock!</p>
+				<div class="pdp-stock__bar"><span data-stock-fill></span></div>
+			</div>
+
+			<form class="pdp-actions" data-add-to-cart>
+				<input type="hidden" name="productId" value="">
+				<div class="pdp-qty">
+					<button type="button" data-qty="-1" aria-label="Decrease quantity">-</button>
+					<input type="number" name="quantity" value="1" min="1" step="1" aria-label="Quantity">
+					<button type="button" data-qty="1" aria-label="Increase quantity">+</button>
+				</div>
+				<button class="pdp-actions__add product__add" type="submit">Add To Cart</button>
+				<!-- 찜 : POST /api/productlike/toggle (로그인 필요) -->
+				<button class="pdp-like" type="button" data-like aria-label="Add to wishlist" aria-pressed="false">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.6 3.2 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.6 0 5.6 3.6 4.3 6.7C19.5 16.4 12 21 12 21Z"/></svg>
+					<img src="img/efilow/card-heart.png" alt="" width="250" height="250">
+				</button>
+			</form>
+			<!-- 바로 구매 : 장바구니를 거치지 않고 이 상품만 주문서로 (common.js 의 buyNowSet) -->
+			<button class="pdp-buy" type="button" data-buy-now>Buy Now</button>
+		</div>
+	</article>
+
+	<!-- ② 사용법 안내 슬라이드 (피그마 Hero-Section : 크림 배경, 이미지 1160×476, 다음 장이 옆에 흐리게, 양옆 화살표)
+	     관리자 상품 편집의 "사용법 이미지" (productimg cate 200). 없으면 이 영역을 숨긴다 -->
+	<section class="pdp-usage" data-usage hidden aria-roledescription="carousel" aria-label="How to use">
+		<div class="pdp-usage__viewport">
+			<ul class="pdp-usage__track" data-usage-track></ul>
+			<button type="button" class="pdp-usage__arrow pdp-usage__arrow--prev" data-usage-prev aria-label="Previous">
+				<img src="img/efilow/usage-arrow-prev.svg" alt="" width="40" height="40">
+			</button>
+			<button type="button" class="pdp-usage__arrow pdp-usage__arrow--next" data-usage-next aria-label="Next">
+				<img src="img/efilow/usage-arrow-next.svg" alt="" width="40" height="40">
+			</button>
+		</div>
+	</section>
+
+	<!-- ③ 후기 목록 : GET /api/purchasedetail/scrollList (productId, reviewed=true)
+	     ※ 기획안에는 없다. 별점 "2 Reviews" 가 가리킬 곳이 필요해 사이트 디자인에 맞춰 추가 (기획자 · 디자이너 확인 필요) -->
+	<section class="pdp-reviews container" id="reviews">
+		<h2 class="pdp-reviews__title">Reviews <span data-review-summary></span></h2>
+		<ul class="pdp-reviews__list reviews" data-reviews></ul>
+		<p class="pdp-reviews__empty" data-reviews-empty hidden>
+			No reviews yet. Bought this? <a href="mypage.html">Share your thoughts</a>.
+		</p>
+		<div class="pdp-reviews__more">
+			<button class="btn btn--outline" type="button" data-reviews-more hidden>Load more reviews</button>
+		</div>
+	</section>
+
+	<!-- ④ 브랜드 가치 (피그마 Eighth-Section, 메인과 같은 영역) -->
+	<section class="home-values container">
+		<h2 class="home-values__title">Rediscover Your Skin Confidence with efilow</h2>
+		<ul class="home-values__list">
+			<li class="home-values__item">
+				<img src="img/efilow/value-nature.png" alt="" width="250" height="250">
+				<h3>Nature-Powered</h3>
+				<p>Powered by Nature’s Most Resilient Ingredients.</p>
+			</li>
+			<li class="home-values__item">
+				<img src="img/efilow/value-science.png" alt="" width="250" height="250">
+				<h3>Science-Activated</h3>
+				<p>Thoughtfully Formulated, Backed by Science.</p>
+			</li>
+			<li class="home-values__item">
+				<img src="img/efilow/value-glow.png" alt="" width="250" height="250">
+				<h3>Glow-Delivered</h3>
+				<p>Build Skin Confidence, Day by Day.</p>
+			</li>
+		</ul>
+	</section>
+
+</main>
+
+<th:block th:replace="~{component/footer}" />
+
+
+<script src="assets/default/custom.js"></script>
+
+<script>
+/* ============================================================================
+   상품 상세 — 서버 연동 (화면은 피그마 기획안 Shop-PDP · Shop-PDP-mobile, WBS 2.4.6)
+
+   주소의 ?id= 가 상품 번호다. (상품 목록에서 카드를 누르면 이 주소로 온다)
+     GET /api/product                     상품 (태그 · 설명 · 별점 · 찜)
+     GET /api/productopt/scrollList       옵션 (가격 · 할인 전 가격 · 재고는 옵션에 붙는다)
+     GET /api/productimg/scrollList       cate 100 상세 사진 (왼쪽 작은 사진) · cate 200 사용법 이미지 (슬라이드)
+     GET /api/purchasedetail/scrollList   후기
+   ============================================================================ */
+
+var productId = null;
+var productOpts = [];
+var productEnded = false; // 판매 중지(관리자가 삭제)된 상품
+var LOW_STOCK = 10;       // 재고가 이만큼 이하면 "Only a Few Left in Stock!"
+
+$(function () {
+	productId = new URLSearchParams(location.search).get("id");
+
+	if (!productId) {
+		// 번호 없이 들어오면 목록으로 보낸다
+		location.replace("shop.html");
+		return;
+	}
+
+	$('[name="productId"]').val(productId);
+	detail_product();
+	search_productopt();
+	search_productimg();
+	search_usage();
+	search_review();
+});
+
+/* ── 검색 노출(SEO) : 상품별 검색 결과 제목 · 설명을 탭 제목과 meta 에 넣는다 ──
+   제목 = seotitle || "상품명 — efilow"
+   설명 = seodescription || 상세 설명 앞부분 155자
+   (관리자 상품 편집의 미리보기도 같은 규칙) */
+function apply_seo(d) {
+	var title = d["seotitle"] || ((d["title"] || "Product") + " — efilow");
+	var desc  = d["seodescription"] || String(d["content"] || "").replace(/\s+/g, " ").trim().substring(0, 155);
+	document.title = title;
+	if (desc) {
+		$("[data-seo-description]").attr("content", desc);
+		$("[data-seo-og-description]").attr("content", desc);
+	}
+	$("[data-seo-og-title]").attr("content", title);
+	if (d["img"]) { $("[data-seo-og-image]").attr("content", new URL(d["img"], location.origin).href); }
+}
+
+/* ── ① 상품 정보 : GET /api/product ─────────────────────────────────────── */
+function detail_product() {
+	let _data = new Map();
+	_data.url  = "/api/product";
+	_data.type = "GET";
+	_data.param = { id: productId };
+
+	_data.success = function (d) {
+		apply_seo(d);
+		$(".product__title").text(d["title"] || "");
+		$("[data-desc]").text(d["content"] || "");
+
+		// 태그 "#ExosomeCare #GlazedSkin" : 누르면 그 태그로 검색
+		var tags = String(d["tags"] || "").split(/\s+/).map(function (t) { return t.replace(/^#/, ""); }).filter(Boolean);
+		var $tags = $("[data-tags]").empty();
+		tags.forEach(function (t) { $tags.append($("<a>").attr("href", "shop.html?q=" + encodeURIComponent(t)).text("#" + t), " "); });
+		$tags.prop("hidden", tags.length === 0);
+
+		// 판매 중지(삭제)된 상품 : 직접 링크 · 찜 목록으로 들어와도 담기 · 바로 구매를 막는다. (서버도 결제창을 만들지 않는다)
+		productEnded = (d["deleted"] === true);
+		if (productEnded) {
+			$("[data-ended]").prop("hidden", false);
+			$(".product__add, [data-buy-now]").prop("disabled", true);
+			$(".product__add").text("No longer available");
+		}
+
+		$("[data-main-image]").attr("alt", d["title"] || "");
+		// 큰 사진은 "상세 사진(productimg) 첫 장"이 우선이다. 두 요청의 도착 순서를 알 수 없어 깃발로 정리한다.
+		if (!galleryReady && d["img"]) { $("[data-main-image]").attr("src", d["img"]); }
+
+		// 옵션을 아직 못 받았으면 상품의 최저가로 먼저 보여 준다
+		if (productOpts.length === 0) { listener_price(d["minPrice"], d["minOriginprice"]); }
+
+		// 찜 상태 (로그인했을 때만 서버가 채워준다)
+		$("[data-like]").attr("aria-pressed", d["liked"] ? "true" : "false").toggleClass("is-liked", d["liked"] === true);
+
+		// 평균 별점. 후기가 하나도 없으면 줄 자체를 감춘다.
+		listener_rating(d["avgreviewpoint"], d["countreviewcmt"]);
+	};
+
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, "Could not load this product.")); };
+	func_ajax(_data);
+}
+
+/* 가격 : 할인 전 가격(판매가보다 클 때만 취소선) + 판매가 (주황) */
+function listener_price(price, origin) {
+	if (price == null) { $("[data-price]").text("—"); return; }
+	$("[data-price]").text(usd(price));
+	var hasOrigin = origin != null && Number(origin) > Number(price);
+	$("[data-origin]").text(hasOrigin ? usd(origin) : "").prop("hidden", !hasOrigin);
+}
+
+/* ── ② 옵션 : GET /api/productopt/scrollList ──────────────────────────────
+   가격 · 할인 전 가격 · 재고는 옵션마다 다르다. 고른 옵션 기준으로 가격과 재고 임박 표시를 바꾼다.
+   옵션이 하나면 고르는 칸 없이 그 옵션으로 담는다. */
+function search_productopt() {
+	// /list 는 로그인이 필요해서 비회원이 상품을 못 본다. scrollList 는 누구나 볼 수 있다.
+	let _data = new Map();
+	_data.url  = "/api/productopt/scrollList";
+	_data.type = "GET";
+	_data.param = { perpage: 50, orderby: "id", orderway: "ASC", cursor: null, productId: productId, deleted: false };
+
+	_data.success = function (obj_data) {
+		productOpts = obj_data || [];
+		let $list = $("[data-option-list]").empty();
+		if (productOpts.length === 0) { $("[data-options]").prop("hidden", true); return; }
+
+		// 처음엔 재고가 있는 첫 옵션을 고른다
+		var first = productOpts.findIndex(function (o) { return Number(o["countstock"] || 0) > 0; });
+		if (first < 0) { first = 0; }
+
+		for (let i = 0; i < productOpts.length; i++) {
+			let each = productOpts[i];
+			let soldout = Number(each["countstock"] || 0) <= 0;
+			let $label = $('<label class="pdp-option">');
+			let $radio = $('<input type="radio" name="productoptId">').val(each["id"]).prop("checked", i === first).prop("disabled", soldout);
+			$label.append($radio, $("<span>").text(each["title"] + (soldout ? " (Sold out)" : "")));
+			$list.append($label);
+		}
+		$("[data-options]").prop("hidden", productOpts.length < 2);
+		listener_option_changed();
+	};
+
+	_data.error = function () { /* 옵션을 못 받아도 상품 정보는 보이게 둔다 */ };
+	func_ajax(_data);
+}
+
+function selected_opt() {
+	var optId = $('input[name="productoptId"]:checked').val();
+	return productOpts.find(function (each) { return String(each["id"]) === String(optId); }) || null;
+}
+
+/* 고른 옵션의 가격 · 재고 임박 표시 */
+function listener_option_changed() {
+	var opt = selected_opt();
+	if (!opt) { return; }
+	listener_price(opt["price"], opt["originprice"]);
+	var stock = Number(opt["countstock"] || 0);
+	var low = stock > 0 && stock <= LOW_STOCK;
+	$("[data-stock]").prop("hidden", !low);
+	$("[data-stock-fill]").css("width", (low ? Math.round(stock / LOW_STOCK * 100) : 0) + "%");
+	if (!productEnded) {
+		$(".product__add").prop("disabled", stock <= 0).text(stock <= 0 ? "Sold Out" : "Add To Cart");
+		$("[data-buy-now]").prop("disabled", stock <= 0);
+	}
+}
+
+/* ── ③ 상세 사진 (cate 100) : 왼쪽 작은 사진 목록 · 큰 사진 ───────────────
+   sequence(첨부 순서) 오름차순. 사진이 하나도 없으면 대표 사진(product.img) 한 장만 쓴다 (예전 상품 호환) */
+var galleryReady = false;   // 상세 사진이 큰 사진을 정했는지. 정해졌으면 대표 사진이 덮지 않는다.
+
+function search_productimg() {
+	let _data = new Map();
+	_data.url  = "/api/productimg/scrollList";
+	_data.type = "GET";
+	_data.param = { perpage: 20, orderby: "sequence", orderway: "ASC", cursor: null, productId: productId, cate: 100, deleted: false };
+
+	_data.success = function (rows) {
+		rows = (rows || []).filter(function (r) { return r && r["img"]; });
+		if (rows.length === 0) { $("[data-thumbs]").prop("hidden", true); return; }
+
+		galleryReady = true;
+		$("[data-main-image]").attr("src", rows[0]["img"]);
+		if (rows.length < 2) { $("[data-thumbs]").prop("hidden", true); return; }
+
+		let $ul = $("[data-thumbs]").empty();
+		for (let i = 0; i < rows.length; i++) {
+			let src = rows[i]["img"];
+			$ul.append($("<li>").append($('<button type="button">')
+				.attr({ "aria-label": "View image " + (i + 1), "aria-current": i === 0 ? "true" : "false", "data-src": src })
+				.append($("<img>").attr({ src: src, alt: "", loading: i < 4 ? "eager" : "lazy" }))));
+		}
+		$ul.prop("hidden", false);
+	};
+	_data.error = function () { $("[data-thumbs]").prop("hidden", true); };
+	func_ajax(_data);
+}
+
+/* 작은 사진을 누르면 큰 사진을 바꾸고, 어느 것이 선택됐는지 표시한다 */
+function listener_show_image(src) {
+	$("[data-main-image]").attr("src", src);
+	$("[data-thumbs] button").attr("aria-current", function () { return $(this).attr("data-src") === src ? "true" : "false"; });
+}
+
+/* ── ④ 사용법 이미지 (cate 200) : 슬라이드 ──────────────────────────────── */
+var usageAt = 0;
+
+function search_usage() {
+	let _data = new Map();
+	_data.url  = "/api/productimg/scrollList";
+	_data.type = "GET";
+	_data.param = { perpage: 20, orderby: "sequence", orderway: "ASC", cursor: null, productId: productId, cate: 200, deleted: false };
+
+	_data.success = function (rows) {
+		rows = (rows || []).filter(function (r) { return r && r["img"]; });
+		if (rows.length === 0) { return; }   // 사용법 이미지가 없으면 영역을 숨긴 채로 둔다
+		let $track = $("[data-usage-track]").empty();
+		rows.forEach(function (r, i) {
+			$track.append($('<li class="pdp-usage__slide">').append($("<img>").attr({ src: r["img"], alt: "How to use " + (i + 1), loading: "lazy" })));
+		});
+		$("[data-usage-prev], [data-usage-next]").prop("hidden", rows.length < 2);
+		$("[data-usage]").prop("hidden", false);
+		usage_go(0);
+	};
+	_data.error = function () { };
+	func_ajax(_data);
+}
+
+/* at 번째 장으로. 지금 장은 진하게, 다음 장은 오른쪽에 흐리게 (기획안). 끝에서 넘기면 처음으로 */
+function usage_go(at) {
+	var $slides = $("[data-usage-track] .pdp-usage__slide");
+	var n = $slides.length;
+	if (n === 0) { return; }
+	usageAt = (at + n) % n;
+	$slides.removeClass("is-active").eq(usageAt).addClass("is-active");
+	var $first = $slides.eq(0), $cur = $slides.eq(usageAt);
+	$("[data-usage-track]").css("transform", "translateX(" + (-($cur.position().left - $first.position().left)) + "px)");
+}
+
+/* ── 평균 별점 : 기획안 별 5개(주황)를 평균만큼만 칠한다 ────────────────── */
+function listener_rating(avg, count) {
+	let n = Number(count) || 0;
+	if (n <= 0) { $("[data-rating]").prop("hidden", true); $("[data-review-summary]").text(""); return; }
+	let a = Math.max(0, Math.min(5, Number(avg) || 0));
+	$("[data-rating-fill]").css("width", (a / 5 * 100) + "%");
+	$("[data-rating-text]").text(a.toFixed(1) + " | " + n + (n === 1 ? " Review" : " Reviews"));
+	$("[data-rating]").attr("aria-label", "Rated " + a.toFixed(1) + " out of 5, " + n + " reviews").prop("hidden", false);
+	$("[data-review-summary]").text("(" + n + ")");
+}
+
+/* ── ⑤ 후기 : GET /api/purchasedetail/scrollList ─────────────────────────
+   후기는 "주문 상세 항목"에 붙어 있다. reviewed=true 로 거르면 후기가 달린 것만 온다. 로그인 없이 볼 수 있다. */
+var reviewCursor = null;
+var REVIEW_PER = 5;
+
+function search_review() {
+	let _data = new Map();
+	_data.url  = "/api/purchasedetail/scrollList";
+	_data.type = "GET";
+	_data.param = { perpage: REVIEW_PER, orderby: "id", orderway: "DESC", cursor: reviewCursor, productId: productId, reviewed: true, deleted: false };
+
+	_data.success = function (rows) {
+		rows = rows || [];
+		let $ul = $("[data-reviews]");
+		for (let i = 0; i < rows.length; i++) {
+			$ul.append(listener_review_row(rows[i]));
+			reviewCursor = rows[i]["id"];
+		}
+		$("[data-reviews-empty]").prop("hidden", $ul.children().length > 0);
+		$("[data-reviews-more]").prop("hidden", rows.length < REVIEW_PER);
+	};
+	_data.error = function () {
+		$("[data-reviews-empty]").text("Could not load reviews.").prop("hidden", false);
+		$("[data-reviews-more]").prop("hidden", true);
+	};
+	func_ajax(_data);
+}
+
+/* 후기 한 줄. 서버에서 온 글은 전부 .text() 로 넣어 HTML 로 해석되지 않게 한다. */
+function listener_review_row(d) {
+	let point = Math.max(0, Math.min(5, Number(d["reviewpoint"]) || 0));
+	let $head = $('<div class="review__head">')
+		.append($('<span class="pdp-rating__stars pdp-rating__stars--sm" aria-hidden="true">').append($('<span class="pdp-rating__fill">').css("width", (point / 5 * 100) + "%")))
+		.append($('<span class="review__who">').text(d["purchaseUserNick"] || "Customer"))
+		.append($('<span class="review__when">').text(String(d["reviewedat"] || d["modifiedAt"] || d["createdAt"] || "").substring(0, 10)));
+
+	let $li = $('<li class="review">').attr("aria-label", "Rated " + point + " out of 5").append($head).append($('<p class="review__body">').text(d["reviewcmt"] || ""));
+
+	let imgs = d["imgs"] || [];
+	if (imgs.length > 0) {
+		let $box = $('<div class="review__photos">');
+		imgs.forEach(function (im) { if (im && im["img"]) { $box.append($("<img>").attr({ src: im["img"], alt: "", loading: "lazy" })); } });
+		$li.append($box);
+	}
+	// 쇼핑몰 답글 (관리자가 후기 · 별점 화면에서 남긴 것)
+	if (d["reviewreply"]) {
+		$li.append($('<div class="review__reply">')
+			.append($('<p class="review__reply-who">').text("efilow" + (d["reviewreplyat"] ? " · " + String(d["reviewreplyat"]).substring(0, 10) : "")))
+			.append($('<p class="review__body">').text(d["reviewreply"])));
+	}
+	return $li;
+}
+
+/* ── ⑥ 찜 : POST /api/productlike/toggle ───────────────────────────────── */
+function listener_toggle_like() {
+	if (!listener_is_login()) { TMM.toast("Please sign in first."); return; }
+	// 지금 꺼져 있으면 켜려는 것, 켜져 있으면 끄려는 것
+	var wantLike = $("[data-like]").attr("aria-pressed") !== "true";
+	var _data = new Map();
+	_data.url  = "/api/productlike/toggle";
+	_data.type = "POST";
+	// 이름은 toggle 이지만 서버는 스스로 뒤집지 않는다. way 를 안 보내면 false(취소) 로 처리된다.
+	_data.param = { productId: Number(productId), way: wantLike };
+	_data.success = function () { $("[data-like]").attr("aria-pressed", wantLike ? "true" : "false").toggleClass("is-liked", wantLike); };
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, "Could not update your wishlist. Please try again.")); };
+	func_ajax(_data);
+}
+
+/* ── ⑦ 장바구니 담기 · 바로 구매 ────────────────────────────────────────── */
+
+/* 고른 옵션·수량을 확인해 한 칸으로 만든다. 고를 수 없는 상태면 안내하고 null. */
+function listener_selected_item() {
+	if (productEnded) { TMM.toast("This product is no longer available."); return null; }
+	if (productOpts.length === 0) { TMM.toast("No options are available for this product."); return null; }
+	var opt = selected_opt();
+	if (!opt) { TMM.toast("Please choose an option."); return null; }
+	if (Number(opt["countstock"] || 0) <= 0) { TMM.toast("That option is sold out."); return null; }
+
+	var qty = Math.max(1, Number($('[name="quantity"]').val() || 1));
+	// 가격은 일부러 넘기지 않는다. 장바구니에 값을 적어두면 손님이 고칠 수 있어서,
+	// 화면에 보여줄 금액도 결제할 금액도 매번 서버에서 받아온다 (common.js 의 cartResolve).
+	return {
+		productoptId : opt["id"],
+		productId    : productId,
+		title        : $(".product__title").text(),
+		optTitle     : opt["title"],
+		img          : $("[data-main-image]").attr("src") || "",
+		qty          : qty
+	};
+}
+
+function listener_add_to_cart() {
+	var item = listener_selected_item();
+	if (!item) { return; }
+	cartAdd(item);
+	TMM.toast("Added to cart.");
+}
+
+/* 장바구니는 건드리지 않고 이 상품만 들고 주문서로 간다 */
+function listener_buy_now() {
+	var item = listener_selected_item();
+	if (!item) { return; }
+	buyNowSet(item);
+	location.href = "checkout.html?buynow=1";
+}
+
+/* ── 화면 조작 ──────────────────────────────────────────────────────────── */
+$(function () {
+	// 수량 +/-
+	$(document).on("click", "[data-qty]", function () {
+		let $q = $('[name="quantity"]');
+		$q.val(Math.max(1, Number($q.val() || 1) + Number($(this).data("qty"))));
+	});
+	$(document).on("change", 'input[name="productoptId"]', listener_option_changed);
+	$(document).on("click", "[data-like]", listener_toggle_like);
+	$(document).on("click", "[data-thumbs] button", function () { listener_show_image($(this).attr("data-src")); });
+	$(document).on("click", "[data-usage-prev]", function () { usage_go(usageAt - 1); });
+	$(document).on("click", "[data-usage-next]", function () { usage_go(usageAt + 1); });
+	$(window).on("resize", function () { usage_go(usageAt); });
+	$(document).on("click", "[data-reviews-more]", function () { search_review(); });
+	// 장바구니 담기 — 서버에 장바구니 기능이 없어 브라우저에 담아둔다 (common.js)
+	$(document).on("submit", "[data-add-to-cart]", function (e) { e.preventDefault(); listener_add_to_cart(); });
+	$(document).on("click", "[data-buy-now]", listener_buy_now);
+});
+</script>
+
+</body>
+</html>

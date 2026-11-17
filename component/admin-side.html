@@ -1,0 +1,62 @@
+<!-- 관리자 화면 공통 왼쪽 메뉴 : 관리자 화면 모두 이 파일 하나를 쓴다 (배포(Vercel)는 scripts/build.js 가, 로컬 서버는 Thymeleaf 가 끼워 넣음).
+     메뉴를 더하거나 고치면 모든 관리자 화면에 반영된다. 지금 화면 메뉴 강조는 js/admin.js 가 주소를 보고 한다.
+     경로(../img/ · admin_main.html 등)는 admin 폴더 화면 기준. -->
+<aside class="admin-side" id="admin-side">
+	<button type="button" class="admin-side__close" data-side-close aria-label="메뉴 닫기">&times;</button>
+
+	<a class="admin-side__brand" href="admin_main.html">
+		<img src="../img/efilow/logo-wide-white.png" alt="efilow" width="959" height="281">
+	</a>
+	<p class="admin-side__sub">ADMIN WORKSPACE</p>
+
+	<nav class="admin-nav" aria-label="관리자 메뉴">
+
+		<p class="admin-nav__group">운영</p>
+		<ul class="admin-nav__list">
+			<li><a class="admin-nav__link" href="admin_main.html">대시보드</a></li>
+		</ul>
+
+		<p class="admin-nav__group">상품</p>
+		<ul class="admin-nav__list">
+			<li><a class="admin-nav__link" href="admin_products.html">상품 관리</a></li>
+			<li><a class="admin-nav__link" href="admin_inventory.html">재고 관리</a></li>
+			<li><a class="admin-nav__link" href="admin_inquiries.html">상품 문의</a></li>
+			<li><a class="admin-nav__link" href="admin_reviews.html">후기 · 별점</a></li>
+		</ul>
+
+		<p class="admin-nav__group">주문 · 결제</p>
+		<ul class="admin-nav__list">
+			<li><a class="admin-nav__link" href="admin_orders.html">주문 관리</a></li>
+			<li><a class="admin-nav__link" href="admin_shipping.html">배송 관리</a></li>
+			<li><a class="admin-nav__link" href="admin_refunds.html">취소 · 교환 · 반품</a></li>
+			<li><a class="admin-nav__link" href="admin_coupons.html">쿠폰 · 프로모션</a></li>
+			<li><a class="admin-nav__link" href="admin_payments.html">결제 내역</a></li>
+		</ul>
+
+		<p class="admin-nav__group">콘텐츠</p>
+		<ul class="admin-nav__list">
+			<li><a class="admin-nav__link" href="admin_content.html">팝업 · 배너</a></li>
+			<li><a class="admin-nav__link" href="admin_boards.html">게시판 · 게시글</a></li>
+			<li><a class="admin-nav__link" href="admin_comments.html">댓글 관리</a></li>
+			<li><a class="admin-nav__link" href="admin_categories.html">카테고리 · 검색</a></li>
+		</ul>
+
+		<p class="admin-nav__group">회원</p>
+		<ul class="admin-nav__list">
+			<li><a class="admin-nav__link" href="admin_members.html">회원 관리</a></li>
+			<li><a class="admin-nav__link" href="admin_subscribers.html">이메일 구독자</a></li>
+		</ul>
+
+		<p class="admin-nav__group">통계</p>
+		<ul class="admin-nav__list">
+			<li><a class="admin-nav__link" href="admin_analytics.html">통계 분석</a></li>
+			<li><a class="admin-nav__link" href="admin_logs.html">관리자 활동 기록</a></li>
+		</ul>
+
+	</nav>
+
+	<div class="admin-side__foot">
+		<a href="admin_mypage.html">내 계정 &rarr;</a>
+		<a href="admin_settings.html">관리자 · 권한 &rarr;</a>
+	</div>
+</aside>

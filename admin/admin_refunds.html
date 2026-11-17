@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="../favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<meta name="robots" content="noindex, nofollow">
+	<title>취소 · 교환 · 반품 · efilow 관리자</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="../css/base.css?v=20261103">
+	<link rel="stylesheet" href="../css/admin.css?v=20261116">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="../js/admin.js" defer></script>
+	<!-- 서버 연동: 목록 한 줄을 찍어내는 템플릿 엔진 -->
+	<script src="../assets/default/handlebars.min.js"></script>
+</head>
+<body class="admin" data-nav="admin_refunds.html" data-crumb="취소 · 교환 · 반품">
+
+<!-- ============================================================================
+     [서버연동 1] 반품 · 환불 주문 한 줄. 처리(승인 · 거절 · 완료 · 환불)는 주문 상세 화면에서 한다.
+     ============================================================================ -->
+<script id="list_info_refund" type="text/x-handlebars-template">
+	{{#resultData_refund}}
+	<tr>
+		<td>{{txt code}}</td>
+		<td>{{txt name}} · {{#if userId}}회원{{else}}비회원{{/if}}</td>
+		<td class="num">{{money price}}</td>
+		<td>{{statusText}}</td>
+		<td class="wrap">{{txt returnreason}}{{#if returnmemo}}<br><span class="f__help">메모: {{returnmemo}}</span>{{/if}}</td>
+		<td>{{day modifiedAt}}</td>
+		<td class="act">
+			<a href="admin_order_detail.html?id={{id}}">처리 &rarr;</a>
+			<span style="display:none"><input class="input_cursor_refund_id" value="{{id}}"/></span>
+		</td>
+	</tr>
+	{{/resultData_refund}}
+</script>
+<script>
+	Handlebars.registerHelper('txt',   function (v) { return (v == null || v === '') ? '\u2014' : v; });
+	Handlebars.registerHelper('day',   function (v) { return v ? String(v).substring(0, 10) : '\u2014'; });
+	Handlebars.registerHelper('money', function (v) { return usd(v == null ? 0 : v); });
+	var list_info_refund_template = Handlebars.compile($("#list_info_refund").html());
+</script>
+
+<div class="admin-shell">
+	<th:block th:replace="~{component/admin-side}" />
+
+	<div class="admin-main">
+		<header class="admin-top">
+			<button type="button" class="admin-burger" data-side-open aria-label="메뉴 열기">
+				<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+					<path d="M1 1h16M1 7h16M1 13h16"/>
+				</svg>
+			</button>
+
+			<p class="admin-top__crumb">
+				<a href="admin_main.html">efilow</a> / <span data-crumb-slot>운영 개요</span>
+			</p>
+
+			<div class="admin-top__right">
+				<a class="btn-a btn-a--sm" href="../index.html" target="_blank" rel="noopener">스토어 보기 &#8599;</a>
+				<!-- 알림: 서버에 쇼핑몰용 알림 기능이 없어 숨겨 둔다.
+				     (alarm 리소스는 다른 프로젝트용이라 여기 쓸 수 없다) -->
+				<!-- 로그인한 관리자 이름. js/admin.js 가 토큰의 회원번호로 조회해 채운다 -->
+				<a class="admin-top__me" href="admin_mypage.html" data-admin-me title="내 계정">&mdash;</a>
+			</div>
+		</header>
+
+		<main class="admin-body">
+			<div class="admin-head">
+				<div>
+					<h1 class="admin-head__title">취소 · 교환 · 반품</h1>
+					<p class="admin-head__desc">접수 사유와 결제 내역을 확인하고 처리하세요.</p>
+				</div>
+
+			</div>
+			<!-- [서버연동 2] KPI - GET /api/purchase/pagedList 의 listsize -->
+			<div class="grid-a grid-a--4" data-summary>
+				<div class="kpi kpi--brand">
+					<p class="kpi__label">반품 요청</p>
+					<p class="kpi__value" data-k="500">0</p>
+					<p class="kpi__delta kpi__delta--flat">승인 · 거절 대기</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">회수 중</p>
+					<p class="kpi__value" data-k="510">0</p>
+					<p class="kpi__delta kpi__delta--flat">상품 받으면 완료</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">반품 완료</p>
+					<p class="kpi__value" data-k="520">0</p>
+					<p class="kpi__delta kpi__delta--flat">상품 금액 환불</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">결제 취소 · 환불</p>
+					<p class="kpi__value" data-k="410">0</p>
+					<p class="kpi__delta kpi__delta--flat">전액 환불</p>
+				</div>
+			</div>
+
+			<p class="note" style="margin-block-start:var(--admin-gap)">
+				고객은 배송완료 후 14일 안에 마이페이지에서 반품을 신청합니다. <b>처리 &rarr;</b> 를 눌러 주문 상세에서 승인 &middot; 거절하고,
+				상품을 돌려받으면 <b>반품 완료 &middot; 환불</b>을 누르세요. 상품 금액만 환불됩니다(배송비 제외). 재고는 돌아온 상품을 다시 팔 수 있어 <b>재고 복구</b>를 고를 때만 돌아옵니다(기본 폐기).
+				교환은 따로 없습니다. 반품 후 새로 주문하도록 안내해 주세요.
+			</p>
+
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<!-- [서버연동 3] 주문 상태로 거른다 -->
+				<nav class="filters__tabs" data-tabs>
+					<a class="filters__tab is-active" href="#" data-process="500">반품 요청</a>
+					<a class="filters__tab" href="#" data-process="510">회수 중</a>
+					<a class="filters__tab" href="#" data-process="520">반품 완료</a>
+					<a class="filters__tab" href="#" data-process="590">반품 거절</a>
+					<a class="filters__tab" href="#" data-process="410">결제 취소 · 환불</a>
+					<a class="filters__tab" href="#" data-process="400">결제 전 취소</a>
+				</nav>
+				<input type="hidden" id="search_refund_process" value="500">
+			</section>
+
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<div class="table-wrap">
+					<table class="table-a">
+						<thead>
+							<tr><th>주문번호</th><th>주문자</th><th>결제 금액</th><th>상태</th><th>반품 사유</th><th>최근 변경</th><th>관리</th></tr>
+						</thead>
+						<!-- [서버연동 4] 여기에 목록이 그려진다 -->
+						<tbody data-rows id="tbody_refund_list"></tbody>
+					</table>
+				</div>
+				<div class="table-foot">
+					<span>현재 <b data-shown>0</b>건 표시</span>
+					<button class="btn-a" type="button" id="btn_refund_more">더 보기</button>
+				</div>
+			</section>
+
+		</main>
+	</div>
+</div>
+
+<!-- 서버 주소·토큰 처리 (admin_guard.js 가 이 파일의 함수를 쓴다) -->
+<script src="../assets/default/custom.js"></script>
+<!-- 로그인·관리자 권한 확인. custom.js 다음에 와야 한다 -->
+<script src="../js/admin_guard.js"></script>
+
+<script>
+/* ============================================================================
+   취소 · 반품 — 서버 연동
+   주문(purchase) 상태로 거른 목록. 상태 번호는 서버 domain/Purchase.java
+     400 결제 전 취소 / 410 결제 취소 · 전액 환불
+     500 반품요청 → 510 반품승인(회수 중) → 520 반품완료(상품 금액 환불) / 590 반품거절
+   처리 버튼은 주문 상세(admin_order_detail.html)에 있다.
+   ============================================================================ */
+var REFUND_STATUS = { 400: "결제 전 취소", 410: "결제 취소 · 환불", 500: "반품 요청", 510: "회수 중", 520: "반품 완료", 590: "반품 거절" };
+var REFUND_PER = 20;
+
+$(document).ready(function () {
+	search_refund();
+	listener_refund_kpi();
+});
+
+/* ── ① 목록 조회 : GET /api/purchase/scrollList ─────────────────────────── */
+function search_refund() {
+	let _data = new Map();
+	_data.url  = "/api/purchase/scrollList";
+	_data.type = "GET";
+	_data.param = {
+		perpage  : REFUND_PER,
+		orderby  : "id",
+		orderway : "DESC",
+		cursor   : listenerGetCursor("refund"),
+		process  : Number($("#search_refund_process").val()),
+		deleted  : false
+	};
+
+	_data.success = function (obj_data) {
+		for (let each of obj_data) {
+			each.statusText = REFUND_STATUS[Number(each["process"])] || each["process"];
+			$("#tbody_refund_list").append(list_info_refund_template({ resultData_refund: [each] }));
+		}
+		$("[data-shown]").text($("#tbody_refund_list tr").not("[data-empty]").length);
+		$("#btn_refund_more").prop("disabled", obj_data.length < REFUND_PER);
+
+		if ($("#tbody_refund_list tr").length === 0) {
+			$("#tbody_refund_list").html(
+				'<tr data-empty><td colspan="7"><div class="empty-a">' +
+				'<p class="empty-a__title">해당 주문이 없습니다</p></div></td></tr>');
+		}
+	};
+
+	_data.error = function () { TMA.toast("목록을 불러오지 못했습니다."); };
+	func_ajax(_data);
+}
+
+/* ── ② KPI ──────────────────────────────────────────────────────────────── */
+function listener_refund_kpi() {
+	for (let process of [500, 510, 520, 410]) {
+		let _data = new Map();
+		_data.url  = "/api/purchase/pagedList";
+		_data.type = "GET";
+		_data.param = { perpage: 1, callpage: 1, orderby: "id", orderway: "DESC", deleted: false, process: process };
+		_data.success = function (d) { $('[data-k="' + process + '"]').text(numberWithCommas(d["listsize"])); };
+		_data.error   = function () { };
+		func_ajax(_data);
+	}
+}
+
+/* ── ③ 화면 조작 연결 ───────────────────────────────────────────────────── */
+$(function () {
+	$(document).on("click", "[data-tabs] .filters__tab", function (e) {
+		e.preventDefault();
+		$("[data-tabs] .filters__tab").removeClass("is-active");
+		$(this).addClass("is-active");
+		$("#search_refund_process").val($(this).attr("data-process"));
+		$("#tbody_refund_list").html("");
+		search_refund();
+	});
+
+	$(document).on("click", "#btn_refund_more", function () { search_refund(); });
+});
+</script>
+
+</body>
+</html>

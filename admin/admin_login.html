@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="../favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<meta name="robots" content="noindex, nofollow">
+	<title>관리자 로그인 · efilow</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="../css/base.css?v=20261103">
+	<link rel="stylesheet" href="../css/admin.css?v=20261116">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body class="admin admin-login">
+
+<main class="login-box">
+
+	<header class="login-brand">
+		<a class="login-brand__logo" href="../index.html" aria-label="efilow 스토어로 이동">
+			<img src="../img/efilow/logo-wide.png" alt="efilow" width="959" height="281">
+		</a>
+		<p class="login-brand__sub">Admin Workspace</p>
+	</header>
+
+	<div class="login-card">
+		<h1 class="login-card__title">관리자 로그인</h1>
+		<p class="login-card__desc">허가된 계정만 접근할 수 있습니다.</p>
+
+		<p class="note note--danger" data-err hidden></p>
+
+		<!-- 서버 연동 지점: POST /api/user/login → POST /api/auth -->
+		<form data-login>
+			<div class="f">
+				<label class="f__label" for="adm-id">아이디 <span class="req">*</span></label>
+				<input class="in" id="adm-id" name="loginId" type="text"
+				       autocomplete="username" placeholder="아이디를 입력하세요" required>
+			</div>
+			<div class="f">
+				<label class="f__label" for="adm-pw">비밀번호 <span class="req">*</span></label>
+				<input class="in" id="adm-pw" name="password" type="password"
+				       autocomplete="current-password" placeholder="비밀번호를 입력하세요" required>
+			</div>
+
+			<!-- 2단계 인증. 현재 서버에는 2단계 인증 기능이 없어 항상 숨겨진 상태로 둔다. -->
+			<div class="f" data-otp hidden>
+				<label class="f__label" for="adm-otp">인증번호 <span class="req">*</span></label>
+				<input class="in" id="adm-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6자리 인증번호">
+				<p class="f__help" data-otp-help>등록된 방법으로 인증번호를 보냈습니다.</p>
+			</div>
+
+			<button class="btn-a btn-a--primary login-card__submit" type="submit">
+				로그인
+			</button>
+		</form>
+
+		<p class="login-card__note">
+			비밀번호를 잊으셨다면 최고 관리자에게 재설정을 요청하세요.
+		</p>
+	</div>
+
+	<p class="login-foot">
+		<a href="../index.html">&larr; 스토어로 돌아가기</a>
+	</p>
+
+</main>
+
+<style>
+/* ── 이 화면에서만 쓰는 배치 — 사이드바가 없는 단독 화면 ────────────────── */
+
+/* 스크롤바가 생겼다 없어졌다 하면서 화면이 좌우로 흔들리지 않게 자리를 미리 잡아둔다 */
+html { scrollbar-gutter: stable; }
+
+.admin-login {
+	display: grid;
+	place-items: center;
+	min-height: 100svh;
+	padding: var(--sp-lg) var(--sp-sm);
+	background: var(--surface);
+}
+
+.login-box {
+	width: min(372px, 100%);
+	margin-inline: auto;
+}
+
+/* 로고 영역 */
+.login-brand {
+	margin-block-end: 22px;
+	text-align: center;
+}
+/* 블록으로 두고 margin 으로 가운데 정렬한다.
+   inline-block + max-width:% 조합은 기준 폭이 불안정해 로고가 한쪽으로 치우친다. */
+.login-brand__logo {
+	display: block;
+	width: min(190px, 64%);
+	margin-inline: auto;
+	line-height: 0;
+}
+.login-brand__logo img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.login-brand__sub {
+	margin-block-start: 9px;
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.13em;
+	text-transform: uppercase;
+	color: var(--fg-subtle);
+	text-align: center;
+}
+
+/* 카드 */
+.login-card {
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 30px 26px 22px;
+	box-shadow: var(--shadow);
+}
+.login-card__title {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--fg);
+}
+.login-card__desc {
+	margin-block: 5px 22px;
+	font-size: 13px;
+	color: var(--fg-muted);
+}
+
+/* 입력 영역 — 이 화면에서만 살짝 조인다 */
+.login-card .f { margin-block-end: 14px; }
+.login-card .f__label { margin-block-end: 6px; font-size: 12.5px; }
+.login-card .in { padding: 11px 13px; border-radius: 10px; }
+
+.login-card__submit {
+	width: 100%;
+	margin-block-start: 18px;
+	padding-block: 12px;
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+.login-card__note {
+	margin-block: 20px 0;
+	padding-block-start: 14px;
+	border-block-start: 1px solid var(--border);
+	font-size: 12px;
+	line-height: 1.6;
+	color: var(--fg-subtle);
+	text-align: center;
+}
+
+/* 아래 돌아가기 링크 */
+.login-foot {
+	margin-block-start: 18px;
+	text-align: center;
+	font-size: 13px;
+}
+.login-foot a {
+	color: var(--fg-subtle);
+	text-decoration: none;
+	transition: color 0.15s var(--ease);
+}
+.login-foot a:hover {
+	color: var(--brand);
+}
+
+/* 오류 메시지가 뜰 때 카드 안에서 자리를 잡도록 */
+.login-card .note {
+	margin-block-end: 14px;
+}
+
+/* 입력칸을 눌렀을 때 브랜드색으로 테두리 강조 */
+.login-card .in:focus-visible {
+	outline: none;
+	border-color: var(--brand);
+	box-shadow: 0 0 0 3px rgb(255 140 31 / 0.12);
+}
+
+@media (max-width: 400px) {
+	.login-card { padding: 24px 18px 18px; }
+}
+</style>
+
+<!-- 서버 주소(baseUrlForAjax)와 토큰 재발급 함수(listenerGetAccessToken)가 들어있는 파일 -->
+<script src="../assets/default/custom.js"></script>
+
+<script>
+/* ============================================================================
+   관리자 로그인 — 서버 연동
+
+   로그인은 토큰 2개를 순서대로 받아오는 2단계 과정이다.
+     1단계  POST /api/user/login  → 응답 "헤더"로 refreshToken 을 받는다 (2주짜리)
+     2단계  POST /api/auth        → 응답 "헤더"로 accessToken 을 받는다  (3분짜리)
+   둘 다 localStorage 에 저장해두면, 이후 모든 페이지에서 custom.js 가
+   알아서 꺼내 쓰고 만료되면 자동으로 재발급한다.
+
+   ※ 주의: 이 서버는 로그인에 실패해도 HTTP 200 을 준다.
+           그래서 .fail() 로는 실패를 알 수 없고, RefreshToken 헤더가
+           왔는지로 성공/실패를 판정해야 한다.
+   ============================================================================ */
+// 관리자 화면이므로 custom.js 의 안내 문구를 한국어로 둔다
+langForAjax = 'ko';
+
+$(function () {
+	$(document).on('submit', '[data-login]', function (e) {
+		e.preventDefault();
+
+		var $btn = $(this).find('[type=submit]');
+		var username = $.trim($('#adm-id').val());
+		var password = $('#adm-pw').val();
+
+		if (username === '' || password === '') {
+			showError('아이디와 비밀번호를 모두 입력해 주세요.');
+			return;
+		}
+
+		$btn.prop('disabled', true).text('확인 중…');
+		$('[data-err]').prop('hidden', true);
+
+		// ── 1단계 : 아이디/비밀번호로 refreshToken 받기 ──────────────────
+		$.ajax({
+			url: baseUrlForAjax + '/api/user/login',
+			method: 'POST',
+			contentType: 'application/json; charset=utf-8',
+			data: JSON.stringify({ username: username, password: password })
+		})
+		.done(function (data, status, xhr) {
+			var refreshToken = xhr.getResponseHeader('RefreshToken');
+
+			// 헤더가 없으면 = 아이디/비밀번호가 틀린 것 (서버가 200 을 주더라도)
+			if (refreshToken === null || $.trim(refreshToken + '') === '') {
+				showError('아이디 또는 비밀번호가 올바르지 않습니다.');
+				resetButton($btn);
+				return;
+			}
+
+			localStorage.setItem('refreshToken', refreshToken);
+			getAccessToken($btn);
+		})
+		.fail(function () {
+			showError('서버에 연결하지 못했습니다. 서버(8080)가 켜져 있는지 확인하세요.');
+			resetButton($btn);
+		});
+	});
+
+	// ── 2단계 : refreshToken 으로 accessToken 받기 ──────────────────────
+	function getAccessToken($btn) {
+		var _data = new Map();
+
+		_data.success = function (obj_data, obj_status, obj_xhr) {
+			var accessToken = obj_xhr.getResponseHeader('Authorization');
+
+			if (accessToken === null || $.trim(accessToken + '') === '') {
+				showError('로그인 처리에 실패했습니다. 다시 시도해 주세요.');
+				resetButton($btn);
+				return;
+			}
+
+			localStorage.setItem('accessToken', accessToken);
+			try { sessionStorage.removeItem('reloadedAfterLogout'); } catch (e) {}
+			checkAdmin($btn);
+		};
+
+		_data.error = function () {
+			localStorage.removeItem('refreshToken');
+			showError('로그인 처리에 실패했습니다. 다시 시도해 주세요.');
+			resetButton($btn);
+		};
+
+		listenerGetAccessToken(_data);
+	}
+
+	// ── 3단계 : 관리자 권한이 있는 계정인지 확인 ────────────────────────
+	// 서버의 권한 테이블을 조회한다. 일반 회원은 빈 목록이 온다.
+	// (진짜 차단은 아니다 — 서버가 API 호출 자체는 막지 않는다)
+	function checkAdmin($btn) {
+		var _data = new Map();
+		_data.url  = '/api/permissiondetail/access';
+		_data.type = 'GET';
+		_data.param = {};
+
+		_data.success = function (obj_data) {
+			if (obj_data && obj_data.length > 0) { goNext(); return; }
+
+			// 관리자가 아니다 — 로그인 상태는 유지하되 들여보내지 않는다
+			showError('이 계정에는 관리자 권한이 없습니다.');
+			resetButton($btn);
+		};
+
+		_data.error = function () {
+			showError('권한을 확인하지 못했습니다. 다시 시도해 주세요.');
+			resetButton($btn);
+		};
+
+		func_ajax(_data);
+	}
+
+	// 보려던 화면으로 복귀.
+	// 바깥 사이트로 튕기는 것(open redirect)은 custom.js 의
+	// listener_safe_redirect 가 걸러낸다.
+	function goNext() {
+		var back = new URLSearchParams(location.search).get('redirect');
+		location.replace(listener_safe_redirect(back, 'admin_main.html'));
+	}
+
+	function showError(msg) {
+		$('[data-err]').text(msg).prop('hidden', false);
+	}
+
+	function resetButton($btn) {
+		$btn.prop('disabled', false).text('로그인');
+	}
+});
+</script>
+
+</body>
+</html>

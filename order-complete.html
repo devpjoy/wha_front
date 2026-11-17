@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<title>Order complete — efilow</title>
+	<link rel="stylesheet" href="css/base.css?v=20261114">
+	<link rel="stylesheet" href="css/components.css?v=20261114g">
+	<link rel="stylesheet" href="css/layout.css?v=20261116">
+	<link rel="stylesheet" href="css/cart.css?v=20261114d">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="js/common.js" defer></script>
+</head>
+<body>
+
+<th:block th:replace="~{component/header}" />
+
+<main class="container" style="max-width:720px">
+
+	<div class="page-head">
+		<p class="page-head__sub">Order Confirmed</p>
+		<h1 class="page-head__title">Thank You!</h1>
+		<p class="page-head__desc" data-head-desc>Your order has been placed.</p>
+	</div>
+
+	<!-- 서버 연동 지점: GET /api/purchase · GET /api/purchasedetail/scrollList -->
+	<div class="card order-done" data-order>
+		<div class="summary__row"><span>Order number</span><strong data-order-no>—</strong></div>
+		<div class="summary__row"><span>Date</span><span data-order-date>—</span></div>
+		<div class="summary__row"><span>Payment</span><span data-order-payment>—</span></div>
+		<div class="summary__row"><span>Recipient</span><span data-order-pay>—</span></div>
+		<div class="summary__row"><span>Shipping address</span><span data-order-addr>—</span></div>
+
+		<ul class="summary__items order-done__items" data-order-items></ul>
+
+		<div class="summary__row" data-order-discount-row hidden><span data-order-discount-label>Discount</span><span data-order-discount>—</span></div>
+		<div class="summary__row" data-order-ship-row hidden><span>Shipping</span><span data-order-ship>—</span></div>
+		<div class="summary__row summary__row--total"><span>Total</span><span data-order-total>$0</span></div>
+	</div>
+
+	<div style="display:flex;gap:10px;justify-content:center;margin-block:var(--sp-lg) var(--sp-xl)">
+		<a class="btn btn--primary" href="mypage.html?tab=orders">View My Orders</a>
+		<a class="btn btn--outline" href="shop.html">Continue Shopping</a>
+	</div>
+
+</main>
+
+<th:block th:replace="~{component/footer}" />
+
+<script src="assets/default/custom.js"></script>
+<script src="js/shipping.js"></script>
+
+<script>
+/* ============================================================================
+   주문 완료 — 서버 연동
+
+   주문서에서 넘어올 때 주소에 ?id=(주문번호) &code=(주문코드) 가 실려 온다.
+     GET /api/purchase                    주문 정보
+     GET /api/purchasedetail/scrollList   그 주문에 담긴 상품들
+   ============================================================================ */
+
+$(function () {
+	var id   = new URLSearchParams(location.search).get('id');
+	var code = new URLSearchParams(location.search).get('code');
+
+	if (code) { $('[data-order-no]').text(code); }
+
+	// 결제를 마치고 돌아온 경우(pub/sprite/success.html 에서 ?paid=1 을 붙인다)
+	if (new URLSearchParams(location.search).get('paid') === '1') {
+		$('[data-head-desc]').text('Your payment went through and your order is confirmed.');
+	}
+
+	if (!id) {
+		$('[data-order-items]').append($('<li>').text('We could not find this order. ')
+			.append($('<a href="mypage.html">').text('See your orders in My Account \u2192')));
+		return;
+	}
+
+	detail_purchase(id);
+	search_purchasedetail(id);
+});
+
+/* ── 주문 정보 ──────────────────────────────────────────────────────────── */
+function detail_purchase(id) {
+	var _data = new Map();
+	_data.url  = '/api/purchase';
+	_data.type = 'GET';
+	_data.param = { id: id };
+
+	_data.success = function (d) {
+		$('[data-order-no]').text(d['code'] || ('#' + d['id']));
+		$('[data-order-date]').text(String(d['createdAt'] || '').substring(0, 10));
+		$('[data-order-pay]').text((d['name'] || '\u2014') + ' \u00b7 ' + (d['phone'] || ''));
+		// "123 Main St, Apt 4B, Springfield, IL 62704, United States" (js/shipping.js)
+		$('[data-order-addr]').text(shipFormatAddress(d) || '\u2014');
+		$('[data-order-total]').text(usd(d['price'] || 0));
+		// 결제창을 만들 때 서버가 저장한 배송비 · 쿠폰 할인 (예전 주문은 없어서 아래에서 거꾸로 계산)
+		orderShipping = (d['shipping'] == null) ? null : Number(d['shipping']);
+		if (d['couponcode'] && Number(d['discount'] || 0) > 0) {
+			$('[data-order-discount-label]').text('Discount (' + d['couponcode'] + ')');
+			$('[data-order-discount]').text('\u2212' + usd(d['discount']));
+			$('[data-order-discount-row]').prop('hidden', false);
+		}
+		orderTotal = Number(d['price'] || 0);
+		render_order_shipping();
+
+		// 결제 정보. 결제 전(0) · 취소(400) 가 아니면 결제 기록이 있다. (상태 번호는 서버 domain/Purchase.java)
+		// paymentTid 는 결제 기록의 거래번호로, 서버가 주문 조회에 같이 실어준다.
+		var process = Number(d['process']);
+		var payText = { 0: 'Awaiting payment', 200: 'Paid', 300: 'Paid \u00b7 Shipped', 350: 'Paid \u00b7 Delivered',
+		                400: 'Cancelled', 410: 'Refunded', 500: 'Paid \u00b7 Return requested',
+		                510: 'Paid \u00b7 Return approved', 520: 'Returned \u00b7 Refunded', 590: 'Paid' }[process] || 'Awaiting payment';
+		$('[data-order-payment]').text(payText +
+			(process !== 0 && process !== 400 && d['paymentTid'] ? ' \u00b7 ' + d['paymentTid'] : ''));
+	};
+
+	_data.error = function (xhr) { order_load_failed(xhr); };
+	func_ajax(_data);
+}
+
+/* ── 불러오기 실패 ────────────────────────────────────────────────────────
+   결제를 마치고 왔는데 화면만 못 불러온 경우, 고객이 다시 결제하지 않도록 "결제는 됐다"고 안내하고
+   내 주문으로 가는 길을 준다. 주문 정보 · 상품 목록 둘 다 실패해도 한 번만 안내한다. */
+var orderLoadFailed = false;
+function order_load_failed(xhr) {
+	if (orderLoadFailed) { return; }
+	orderLoadFailed = true;
+	var paid = new URLSearchParams(location.search).get('paid') === '1';
+	$('[data-head-desc]').text(errorMessage(xhr, 'We couldn\u2019t load your order details right now.')
+		+ (paid ? ' Your payment went through \u2014 please don\u2019t pay again.' : '') + ' ')
+		.append($('<a href="mypage.html">').text('See your orders in My Account \u2192'));
+}
+
+/* ── 배송비 줄 ─────────────────────────────────────────────────────────────
+   주문 총액(서버가 정한 값)에서 상품 금액을 빼서 보여준다.
+   정책이 나중에 바뀌어도 그 주문 당시 실제로 낸 배송비가 나온다.
+   주문 정보와 상품 목록이 따로 오므로 둘 다 받은 뒤에 그린다. */
+var orderTotal = null, orderSubtotal = null, orderShipping = null;
+function render_order_shipping() {
+	if (orderShipping != null) {
+		$('[data-order-ship]').text(orderShipping > 0 ? usd(orderShipping) : 'Free');
+		$('[data-order-ship-row]').prop('hidden', false);
+		return;
+	}
+	if (orderTotal == null || orderSubtotal == null || orderSubtotal <= 0) { return; }
+	var ship = Math.max(orderTotal - orderSubtotal, 0);
+	$('[data-order-ship]').text(ship > 0 ? usd(ship) : 'Free');
+	$('[data-order-ship-row]').prop('hidden', false);
+}
+
+/* ── 주문에 담긴 상품 ───────────────────────────────────────────────────── */
+function search_purchasedetail(id) {
+	var _data = new Map();
+	_data.url  = '/api/purchasedetail/scrollList';
+	_data.type = 'GET';
+	_data.param = { perpage: 100, orderby: 'id', orderway: 'ASC', cursor: null,
+	                purchaseId: id, deleted: false };
+
+	_data.success = function (obj_data) {
+		var $ul = $('[data-order-items]').empty();
+
+		for (var i = 0; i < obj_data.length; i++) {
+			var each = obj_data[i];
+			$ul.append(
+				$('<li>').append(
+					$('<span>').text((each['productTitle'] || 'Item') + ' / ' +
+					                 (each['productoptTitle'] || '') + ' \u00d7 ' + each['amount']),
+					$('<span>').text(usd(each['totalprice'] || 0))
+				)
+			);
+		}
+
+		if (obj_data.length === 0) { $ul.append($('<li>').text('No items in this order.')); }
+
+		orderSubtotal = 0;
+		for (var j = 0; j < obj_data.length; j++) { orderSubtotal += Number(obj_data[j]['totalprice'] || 0); }
+		render_order_shipping();
+	};
+
+	_data.error = function (xhr) { order_load_failed(xhr); };
+
+	func_ajax(_data);
+}
+</script>
+
+</body>
+</html>

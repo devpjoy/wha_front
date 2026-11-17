@@ -1,0 +1,37 @@
+/* =================================================================
+ * review.css — 리뷰 작성 페이지
+ * ================================================================= */
+
+/* 상품 정보 박스 */
+.review-product {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-sm);
+	padding: var(--sp-sm);
+	margin-block-end: var(--sp-md);
+	background: var(--surface);
+	border-radius: var(--radius-sm);
+}
+.review-product img { width: 80px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; flex: none; }
+.review-product__name { margin: 0; font-weight: 600; }
+.review-product__meta { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--fg-muted); }
+
+/* 별점 */
+.stars { display: flex; gap: 4px; }
+.stars input { position: absolute; opacity: 0; pointer-events: none; }   /* 라디오 원은 숨김 */
+.stars label { cursor: pointer; color: var(--border); transition: color .15s var(--ease); }
+.stars svg { width: 36px; height: 36px; fill: currentColor; display: block; }
+
+/* 선택한 별 + 그 앞의 별들을 노란색으로 */
+.stars input:checked + label,
+.stars label:has(~ input:checked) { color: var(--accent); }
+
+/* 마우스를 올린 별까지 미리보기 */
+.stars label:hover,
+.stars label:has(~ label:hover) { color: var(--accent); }
+
+/* 키보드 포커스 표시 */
+.stars input:focus-visible + label { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+
+/* 버튼 줄 */
+.review-actions { display: flex; gap: 10px; flex-wrap: wrap; }

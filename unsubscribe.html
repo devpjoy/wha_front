@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<title>Unsubscribe — efilow</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Unsubscribe from the efilow newsletter.">
+	<link rel="stylesheet" href="css/base.css?v=20261114">
+	<link rel="stylesheet" href="css/components.css?v=20261114g">
+	<link rel="stylesheet" href="css/layout.css?v=20261116">
+	<link rel="stylesheet" href="css/text.css?v=20261114">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="js/common.js" defer></script>
+
+<body>
+
+<th:block th:replace="~{component/header}" />
+
+<main class="container text-page">
+
+	<!-- 뉴스레터 해지 (WBS 4.1.6) : 메일의 개인 해지 주소 unsubscribe.html?token=... 로 들어온다.
+	     메일 프로그램이 링크를 미리 열어 보는 경우가 있어, 들어오자마자 해지하지 않고 버튼을 눌러야 해지한다. -->
+	<div class="page-head">
+		<p class="page-head__sub">Newsletter</p>
+		<h1 class="page-head__title">Unsubscribe</h1>
+	</div>
+
+	<div class="card unsub" data-unsub>
+		<p class="unsub__text" data-unsub-text>Click the button below to stop receiving efilow newsletters.</p>
+		<p class="notice notice--error" data-unsub-error hidden></p>
+		<div class="unsub__actions">
+			<button type="button" class="btn btn--primary" data-unsub-btn>Unsubscribe</button>
+			<a class="btn btn--outline" href="index.html">Back to Home</a>
+		</div>
+	</div>
+
+</main>
+
+<th:block th:replace="~{component/footer}" />
+<script src="assets/default/custom.js"></script>
+
+<style>
+.unsub { max-width: 620px; margin: 0 auto 40px; text-align: center; }
+.unsub__text { margin: 0 0 24px; font-family: var(--font-body); font-size: 18px; line-height: 1.6; }
+.unsub__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+</style>
+
+<script>
+/* 뉴스레터 해지 : POST /api/subscriber/unsubscribe { token } */
+$(function () {
+	var token = new URLSearchParams(location.search).get('token') || '';
+	if (!/^[0-9a-f]{32}$/.test(token)) {
+		$('[data-unsub-text]').text('This unsubscribe link is not complete. Please use the link in our latest email, or contact us and we will remove you.');
+		$('[data-unsub-btn]').prop('hidden', true);
+		return;
+	}
+	$(document).on('click', '[data-unsub-btn]', function () {
+		var $btn = $(this).prop('disabled', true).text('Unsubscribing\u2026');
+		var _data = new Map();
+		_data.url = '/api/subscriber/unsubscribe'; _data.type = 'POST'; _data.param = { token: token };
+		_data.success = function (d) {
+			$('[data-unsub-text]').text((d && d['email'] ? d['email'] + ' has been' : 'You have been') + ' unsubscribed. You will no longer receive our newsletter. You can sign up again anytime at the bottom of our pages.');
+			$btn.prop('hidden', true);
+			$('[data-unsub-error]').prop('hidden', true);
+		};
+		_data.error = function (xhr) {
+			$btn.prop('disabled', false).text('Unsubscribe');
+			$('[data-unsub-error]').text(errorMessage(xhr, 'Could not unsubscribe right now. Please try again.')).prop('hidden', false);
+		};
+		func_ajax(_data);
+	});
+});
+</script>
+</body>
+</html>

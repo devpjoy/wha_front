@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<title>My account — efilow</title>
+	<link rel="stylesheet" href="css/base.css?v=20261114">
+	<link rel="stylesheet" href="css/components.css?v=20261114g">
+	<link rel="stylesheet" href="css/layout.css?v=20261116">
+	<link rel="stylesheet" href="css/mypage.css?v=20261114b">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="js/common.js" defer></script>
+</head>
+<body>
+
+
+
+<th:block th:replace="~{component/header}" />
+
+<main class="account" data-guard hidden>
+
+	<!-- 위쪽 배너 + 탭 (피그마 My Account : 화면 폭 배너 360, 아래쪽에 주황 탭 · 선택된 탭은 흰 바탕 주황 글씨) -->
+	<section class="account-hero">
+		<div class="account-hero__text">
+			<p class="account-hero__sub">Account Management</p>
+			<h1 class="account-hero__title">My Account</h1>
+		</div>
+		<nav class="account-tabs container" aria-label="My account">
+			<button type="button" class="account-tabs__btn is-active" data-tab="orders">Orders</button>
+			<button type="button" class="account-tabs__btn" data-tab="addresses">Addresses</button>
+			<button type="button" class="account-tabs__btn" data-tab="profile"><span class="account-tabs__long">Account Details</span><span class="account-tabs__short">Account</span></button>
+			<button type="button" class="account-tabs__btn" data-tab="wishlist">Wishlist</button>
+			<!-- 기획안에 없는 탭 : 문의 답변을 보는 곳이 필요해 남겼다 -->
+			<button type="button" class="account-tabs__btn" data-tab="inquiries">Inquiries</button>
+		</nav>
+	</section>
+
+	<div class="container account-body">
+
+		<!-- ① 주문 (피그마 : 주문 목록 → View Order Details → 주문 상세 · Back to Order) -->
+		<section class="account-box" data-panel="orders">
+			<div data-orders-list>
+				<h2 class="account-box__title">Track and manage your orders.</h2>
+				<p class="account-box__label">Your Order History</p>
+				<ul class="account-orders" data-orders></ul>
+				<!-- 주문이 20건을 넘으면 다음 20건 (WBS 4.2.1, 문의 탭 Load More 와 같은 버튼) -->
+				<div class="account-more"><button class="account-btn account-btn--outline" type="button" data-orders-more hidden>Load More</button></div>
+				<div class="account-empty" data-orders-empty hidden>
+					<p>No orders yet.</p>
+					<a class="account-btn account-btn--dark" href="shop.html">Start Shopping</a>
+				</div>
+			</div>
+			<div data-order-detail hidden></div>
+		</section>
+
+		<!-- ② 배송지 (피그마 : 목록 · Edit / Delete · + Add New Address · 편집 폼 · 삭제 확인) -->
+		<section class="account-box" data-panel="addresses" hidden>
+			<div data-address-list>
+				<h2 class="account-box__title">Default Address</h2>
+				<p class="account-box__label">Address List</p>
+				<ul class="account-addresses" data-addresses></ul>
+				<p class="account-empty" data-addresses-empty hidden>You haven’t saved an address yet.</p>
+				<button type="button" class="account-btn account-btn--dark account-btn--block" data-address-new>+ Add New Address</button>
+			</div>
+
+			<form class="account-form" data-address-form hidden novalidate>
+				<h2 class="account-box__title" data-address-form-title>Edit Address</h2>
+				<input type="hidden" name="id">
+				<label class="account-field account-field--full"><span>Address Label</span><input class="account-input" name="label" type="text" maxlength="40" placeholder="Home"></label>
+				<label class="account-field"><span>First Name</span><input class="account-input" name="firstname" type="text" maxlength="60" autocomplete="shipping given-name" required></label>
+				<label class="account-field"><span>Last Name</span><input class="account-input" name="lastname" type="text" maxlength="60" autocomplete="shipping family-name"></label>
+				<label class="account-field account-field--full"><span>Country / Region</span><select class="account-input" name="country" autocomplete="shipping country" required></select></label>
+				<label class="account-field account-field--full"><span>Street Address</span><input class="account-input" name="address1" type="text" maxlength="200" autocomplete="shipping address-line1" required></label>
+				<label class="account-field account-field--full"><span>Apartment, Suite, Etc. (Optional)</span><input class="account-input" name="address2" type="text" maxlength="200" autocomplete="shipping address-line2"></label>
+				<!-- 기획안에 도시 칸이 없지만 해외 배송 주소에 꼭 필요해 넣었다 -->
+				<label class="account-field account-field--full"><span>City</span><input class="account-input" name="city" type="text" maxlength="100" autocomplete="shipping address-level2" required></label>
+				<label class="account-field"><span>State / Province</span><input class="account-input" name="state" type="text" maxlength="100" autocomplete="shipping address-level1"></label>
+				<label class="account-field"><span>ZIP / Postal Code</span><input class="account-input" name="postcode" type="text" maxlength="20" autocomplete="shipping postal-code"></label>
+				<label class="account-field account-field--full"><span>Phone Number</span><input class="account-input" name="phone" type="tel" maxlength="40" autocomplete="shipping tel" required></label>
+				<label class="account-check"><input type="checkbox" name="isdefault"> Use as my default address</label>
+				<p class="account-form__error" data-address-error hidden></p>
+				<div class="account-form__actions">
+					<button type="submit" class="account-btn account-btn--dark account-btn--block">Save Address</button>
+					<button type="button" class="account-btn account-btn--grey account-btn--block" data-address-cancel>Cancel</button>
+				</div>
+			</form>
+		</section>
+
+		<!-- ③ 계정 정보 (피그마 Account Details) : GET /api/user · PUT /api/user -->
+		<section class="account-box" data-panel="profile" hidden>
+			<form class="account-form" data-profile novalidate>
+				<h2 class="account-box__title">Manage your personal information.</h2>
+				<label class="account-field"><span>First Name</span><input class="account-input" id="p-first" type="text" autocomplete="given-name"></label>
+				<label class="account-field"><span>Last Name</span><input class="account-input" id="p-last" type="text" autocomplete="family-name"></label>
+				<!-- 이메일은 로그인 아이디라 바꿀 수 없다 (3.1.5) -->
+				<label class="account-field account-field--full"><span>Email Address</span><input class="account-input" id="p-email" type="email" readonly></label>
+				<div class="account-field account-field--full">
+					<span>Password</span>
+					<div class="account-pw">
+						<input class="account-input" type="password" value="••••••••••" readonly aria-label="Password" data-pw-mask>
+						<button type="button" class="account-btn account-btn--grey account-pw__change" data-pw-change>Change</button>
+					</div>
+					<!-- Change 를 누르면 새 비밀번호 · 지금 비밀번호 칸이 열린다 (서버가 지금 비밀번호를 확인한다) -->
+					<div class="account-pw__fields" data-pw-fields hidden>
+						<input class="account-input" id="p-pw" type="password" autocomplete="new-password" placeholder="New password" aria-label="New password">
+						<input class="account-input" id="p-pw-now" type="password" autocomplete="current-password" placeholder="Current password" aria-label="Current password">
+					</div>
+					<p class="account-note">Your password must be at least 8 characters long.</p>
+				</div>
+				<button type="submit" class="account-btn account-btn--dark account-btn--block">Save Changes</button>
+			</form>
+
+			<!-- 기획안에 없지만 남김 : 로그아웃 · 회원 탈퇴 (개인정보 규정상 스스로 계정을 지울 수 있어야 한다) -->
+			<p class="account-links"><a href="#" data-logout>Log out</a> · <a href="#" data-close-open>Close your account</a></p>
+			<form class="account-close" data-close-form hidden novalidate>
+				<p class="account-close__text">This can’t be undone. You’ll be signed out and won’t be able to sign in again with this account. Your past orders stay on record.</p>
+				<label class="account-field account-field--full"><span>Why are you leaving?</span><textarea class="account-input account-input--area" id="p-withdraw" rows="3" placeholder="Tell us in a sentence or two."></textarea></label>
+				<label class="account-check"><input type="checkbox" id="p-close-confirm"> I understand this cannot be undone.</label>
+				<div class="account-form__actions">
+					<button class="account-btn account-btn--danger" type="submit">Close Account Permanently</button>
+					<button class="account-btn account-btn--outline" type="button" data-close-cancel>Keep My Account</button>
+				</div>
+			</form>
+		</section>
+
+		<!-- ④ 찜 (피그마 Wishlist) : GET /api/productlike/scrollList -->
+		<section class="account-box" data-panel="wishlist" hidden>
+			<h2 class="account-box__title">My Wishlist</h2>
+			<ul class="account-wishlist" data-wishlist></ul>
+			<div class="account-empty" data-wishlist-empty hidden>
+				<p>Nothing saved yet. Tap the heart on any product to keep it here.</p>
+				<a class="account-btn account-btn--dark" href="shop.html">Browse Products</a>
+			</div>
+		</section>
+
+		<!-- ⑤ 문의 (기획안에 없음 · 같은 모양으로) : GET /api/qna/scrollList -->
+		<section class="account-box" data-panel="inquiries" hidden>
+			<h2 class="account-box__title">My Inquiries</h2>
+			<p class="account-box__label">Your Messages</p>
+			<ul class="account-inquiries" data-inquiries></ul>
+			<div class="account-empty" data-inquiries-empty hidden>
+				<p>No inquiries yet. Questions about an order, a product or your account? We’re happy to help.</p>
+				<a class="account-btn account-btn--dark" href="contact.html">Contact Us</a>
+			</div>
+			<div class="account-more"><button class="account-btn account-btn--outline" type="button" data-inquiries-more hidden>Load More</button></div>
+		</section>
+
+	</div>
+
+	<!-- 배송지 삭제 확인 (피그마 Delete Address) -->
+	<div class="account-modal" data-address-delete hidden>
+		<div class="account-modal__backdrop" data-address-delete-close></div>
+		<div class="account-modal__box" role="dialog" aria-modal="true" aria-labelledby="address-delete-title">
+			<p class="account-box__title">Delete Address</p>
+			<button type="button" class="account-modal__x" data-address-delete-close aria-label="Close"><img src="img/efilow/icon-close.png" alt="" width="24" height="24"></button>
+			<p class="account-modal__q" id="address-delete-title">Delete this address?</p>
+			<p class="account-modal__text">Are you sure you want to remove this address from your account?</p>
+			<div class="account-modal__actions">
+				<button type="button" class="account-btn account-btn--outline-grey" data-address-delete-close>Cancel</button>
+				<button type="button" class="account-btn account-btn--orange" data-address-delete-ok>Delete</button>
+			</div>
+		</div>
+	</div>
+
+</main>
+
+
+<th:block th:replace="~{component/footer}" />
+
+
+<script src="assets/default/custom.js"></script>
+<script src="js/shipping.js"></script>
+
+<script>
+/* ============================================================================
+   내 계정 — 서버 연동 · 화면은 피그마 기획안 My Account (WBS 2.4.8)
+
+   탭 : Orders · Addresses · Account Details · Wishlist (기획안) + Inquiries (문의 답변을 보는 곳, 기획안에 없어 같은 모양으로)
+   회원 번호는 로그인할 때 받은 accessToken 안에 있다 (js/common.js listener_get_my_id).
+     GET /api/user                        내 정보 · PUT /api/user 저장 (본인 것만)
+     GET /api/purchase/scrollList         내 주문 · GET /api/purchasedetail/scrollList 주문 상품
+     GET · POST · DELETE /api/useraddress 내 배송지 (기본 배송지는 결제 화면을 채운다)
+     GET /api/productlike/scrollList      찜 · GET /api/qna/scrollList 문의
+   ============================================================================ */
+
+var myUserId = null;
+var myUsername = '';      // 로그인 아이디. 비밀번호 변경 전 재확인에 쓴다.
+
+$(function () {
+	if (!listener_is_login()) {
+		location.replace('login.html?redirect=' + encodeURIComponent(location.pathname + location.search));
+		return;
+	}
+	myUserId = listener_get_my_id();
+	if (myUserId == null) { TMM.toast('Could not read your sign-in details. Please sign in again.'); return; }
+
+	$('[data-guard]').prop('hidden', false);
+	detail_me();
+	search_myorder();
+});
+
+/* ── 내 정보 : GET /api/user ─────────────────────────────────────────────
+   서버는 이름을 한 칸(name)으로 저장한다. 첫 칸 = First Name, 나머지 = Last Name */
+function detail_me() {
+	var _data = new Map();
+	_data.url = '/api/user'; _data.type = 'GET'; _data.param = { id: myUserId };
+	_data.success = function (d) {
+		myUsername = d['username'] || '';
+		var parts = String(d['name'] || '').trim().split(/\s+/).filter(Boolean);
+		$('#p-first').val(parts[0] || '');
+		$('#p-last').val(parts.slice(1).join(' '));
+		$('#p-email').val(d['email'] || d['username'] || '');
+	};
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, 'Could not load your account. Please refresh the page.')); };
+	func_ajax(_data);
+}
+
+/* ── 계정 정보 저장 : PUT /api/user ──────────────────────────────────────
+   비밀번호는 Change 를 눌러 칸을 연 경우에만 바꾼다. 서버도 지금 비밀번호(nowpassword)가 맞아야 바꾼다. */
+function update_me() {
+	var name = $.trim($.trim($('#p-first').val()) + ' ' + $.trim($('#p-last').val()));
+	if (name === '') { TMM.toast('Please enter your name.'); return; }
+	var _param = { id: myUserId, name: name, email: myUsername || $.trim($('#p-email').val()) };
+
+	var pw = $('#p-pw').val();
+	if (!$('[data-pw-fields]').prop('hidden') && $.trim(pw) !== '') {
+		if ($.trim(pw).length < 8) { TMM.toast('Your new password must be at least 8 characters.'); return; }
+		var now = $('#p-pw-now').val();
+		if ($.trim(now) === '') { $('#p-pw-now').trigger('focus'); TMM.toast('Please enter your current password.'); return; }
+		listener_reauth(myUsername, now, function () {
+			_param.password = pw; _param.nowpassword = now; save_me(_param);
+		}, function (why) {
+			TMM.toast(why === 'wrong' ? 'That’s not your current password.' : 'Could not confirm your password. Please try again.');
+		});
+		return;
+	}
+	save_me(_param);
+}
+function save_me(_param) {
+	var _data = new Map();
+	_data.url = '/api/user'; _data.type = 'PUT'; _data.param = _param;
+	_data.success = function () {
+		$('#p-pw, #p-pw-now').val('');
+		$('[data-pw-fields]').prop('hidden', true);
+		$('[data-pw-change]').text('Change');
+		TMM.toast('Saved.');
+		detail_me();
+	};
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, 'Could not save. Please try again.')); };
+	func_ajax(_data);
+}
+
+/* ── 주문 상태 (서버 domain/Purchase.java 의 process) ──────────────────────
+   기획안 표시 : 진행 중은 회색(Processing), 배송완료는 주황(Delivered). paid = 결제했고 환불되지 않음 (후기 가능) */
+var ORDER_STATUS = {
+	0:   { text: 'Awaiting Payment', tone: 'grey' },
+	200: { text: 'Processing',       tone: 'grey',   paid: true },
+	300: { text: 'Shipped',          tone: 'grey',   paid: true },
+	350: { text: 'Delivered',        tone: 'orange', paid: true },
+	400: { text: 'Cancelled',        tone: 'off' },
+	410: { text: 'Refunded',         tone: 'off' },
+	500: { text: 'Return Requested', tone: 'grey',   paid: true },
+	510: { text: 'Return Approved',  tone: 'grey',   paid: true },
+	520: { text: 'Returned',         tone: 'off' },
+	590: { text: 'Return Declined',  tone: 'grey',   paid: true }
+};
+// 반품 신청 기간 (배송완료 후 며칠). 서버 application.yaml 의 app.return-days 와 같은 값.
+var RETURN_DAYS = 14;
+function withinReturnPeriod(deliveredat) {
+	if (isNull(deliveredat)) { return false; }
+	var until = new Date(deliveredat);
+	until.setDate(until.getDate() + RETURN_DAYS);
+	return new Date() <= until;
+}
+function orderDate(v) {
+	var d = v ? new Date(String(v).replace(' ', 'T')) : null;
+	return d && !isNaN(d) ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '—';
+}
+
+/* ── 내 주문 : GET /api/purchase/scrollList ─────────────────────────────── */
+var myOrders = {};        // 주문 번호 → 주문
+var orderItems = {};      // 주문 번호 → 주문 상품 목록
+var ORDER_PER = 20;       // 한 번에 20건, Load More 로 다음 20건 (WBS 4.2.1)
+var orderCursor = null;   // 지금까지 받은 마지막 주문 번호
+
+/* more = true 면 이어서 받고, 아니면 처음부터 다시 받는다. done(rows) 는 받은 뒤 부른다 */
+function search_myorder(more, done) {
+	if (!more) { orderCursor = null; }
+	var $btn = $('[data-orders-more]').prop('disabled', true);
+	var _data = new Map();
+	_data.url = '/api/purchase/scrollList'; _data.type = 'GET';
+	_data.param = { perpage: ORDER_PER, orderby: 'id', orderway: 'DESC', cursor: orderCursor, userId: myUserId, deleted: false };
+	_data.success = function (rows) {
+		rows = rows || [];
+		var $ul = $('[data-orders]');
+		if (!more) { $ul.empty(); myOrders = {}; }
+		if (rows.length) { orderCursor = rows[rows.length - 1]['id']; }
+		$btn.prop({ hidden: rows.length < ORDER_PER, disabled: false });
+		rows.forEach(function (o) {
+			myOrders[o['id']] = o;
+			var st = ORDER_STATUS[Number(o['process'])] || ORDER_STATUS[0];
+			$ul.append($('<li class="account-order">').attr('data-order-id', o['id']).append(order_head(o, st),
+				$('<button type="button" class="account-btn account-btn--dark account-btn--block">').attr('data-order-view', o['id']).text('View Order Details')));
+			load_order_items(o['id']);
+		});
+		$('[data-orders-empty]').prop('hidden', $ul.children().length > 0);
+		if (done) { done(rows); }
+	};
+	_data.error = function () {
+		$btn.prop('disabled', false);
+		if (more) { TMM.toast('Could not load more orders. Please try again.'); return; }
+		$('[data-orders]').empty(); $('[data-orders-empty]').prop('hidden', false); $btn.prop('hidden', true);
+	};
+	func_ajax(_data);
+}
+
+/* 주문 머리 : #주문번호 · 상태 · 날짜 · 상품 수 · 금액 (목록과 상세에서 같이 쓴다) */
+function order_head(o, st) {
+	return $('<div class="account-order__head">').append(
+		$('<div class="account-order__info">').append(
+			$('<p class="account-order__code">').text('#' + (o['code'] || o['id'])),
+			$('<p class="account-order__meta">').append(document.createTextNode(orderDate(o['createdAt'])), $('<br>'),
+				$('<span>').attr('data-item-count', o['id']).text(orderItems[o['id']] ? itemCountText(orderItems[o['id']]) : ' '))),
+		$('<div class="account-order__side">').append(
+			$('<span class="account-pill">').addClass('account-pill--' + st.tone).text(st.text),
+			$('<p class="account-order__total">').text(usd(o['price'] || 0))));
+}
+function itemCountText(items) {
+	var n = items.reduce(function (s, i) { return s + Number(i['amount'] || 0); }, 0);
+	return n + (n === 1 ? ' Item' : ' Items');
+}
+
+function load_order_items(purchaseId, done) {
+	if (orderItems[purchaseId]) { if (done) { done(orderItems[purchaseId]); } return; }
+	var _data = new Map();
+	_data.url = '/api/purchasedetail/scrollList'; _data.type = 'GET';
+	_data.param = { perpage: 50, orderby: 'id', orderway: 'ASC', cursor: null, purchaseId: purchaseId, deleted: false };
+	_data.success = function (items) {
+		orderItems[purchaseId] = items || [];
+		$('[data-item-count="' + purchaseId + '"]').text(itemCountText(orderItems[purchaseId]));
+		if (done) { done(orderItems[purchaseId]); }
+	};
+	_data.error = function () { if (done) { done([]); } };
+	func_ajax(_data);
+}
+
+/* ── 주문 상세 (피그마) : 상품마다 사진 · 수량 · 가격 · Add to Cart, 아래 합계, Back to Order
+   기획안에 없지만 꼭 필요한 것 : 배송 추적 · 취소 · 환불 · 반품 · 후기 쓰기 버튼 */
+function open_order_detail(purchaseId) {
+	var o = myOrders[purchaseId]; if (!o) { return; }
+	load_order_items(purchaseId, function (items) {
+		var code = Number(o['process']);
+		var st = ORDER_STATUS[code] || ORDER_STATUS[0];
+		var $d = $('[data-order-detail]').empty();
+		$d.append($('<h2 class="account-box__title">').text('Track and manage your orders.'),
+			$('<p class="account-box__label">').text('Your Order History'),
+			$('<div class="account-order account-order--detail">').append(order_head(o, st),
+				$('<button type="button" class="account-btn account-btn--grey account-btn--block" data-order-back>').text('Back to Order')));
+
+		var $items = $('<ul class="account-items">');
+		var subtotal = 0;
+		items.forEach(function (it) {
+			subtotal += Number(it['totalprice'] || 0);
+			var name = (it['productTitle'] || 'Item') + (it['productoptTitle'] ? ' / ' + it['productoptTitle'] : '');
+			var $actions = $('<div class="account-item__actions">').append(
+				$('<button type="button" class="account-btn account-btn--outline">').attr({ 'data-again-opt': it['productoptId'], 'data-again-product': it['productId'], 'data-again-title': it['productTitle'] || '', 'data-again-opttitle': it['productoptTitle'] || '', 'data-again-img': it['productImg'] || '' }).text('Add to Cart'));
+			if (st.paid) {
+				$actions.prepend($('<a class="account-btn account-btn--outline-grey">').attr('href', 'review.html?id=' + it['id']).text(isNull(it['reviewpoint']) ? 'Write a Review' : 'Edit Review'));
+			}
+			$items.append($('<li class="account-item">').append(
+				$('<a class="account-item__img">').attr('href', 'product.html?id=' + it['productId']).append(it['productImg'] ? $('<img>').attr({ src: it['productImg'], alt: '', loading: 'lazy' }) : null),
+				$('<div class="account-item__info">').append(
+					$('<a class="account-item__name">').attr('href', 'product.html?id=' + it['productId']).text(name),
+					$('<p class="account-item__qty">').text('Qty: ' + (it['amount'] || 0)),
+					$('<p class="account-item__price">').text(usd(it['totalprice'] || 0))),
+				$actions));
+		});
+		$d.append($items);
+
+		// 합계 : Subtotal = 상품 금액 합 · Discount = 쿠폰 할인 · Shipping = 배송비 · Total = 결제 금액
+		var discount = Number(o['discount'] || 0), ship = Number(o['shipping'] != null ? o['shipping'] : Math.max(Number(o['price'] || 0) - subtotal + discount, 0));
+		var $sum = $('<div class="account-sum">');
+		$sum.append(sumRow('Subtotal', usd(subtotal)));
+		if (discount > 0) { $sum.append(sumRow('Discount' + (o['couponcode'] ? ' (' + o['couponcode'] + ')' : ''), '−' + usd(discount))); }
+		$sum.append(sumRow('Shipping', ship > 0 ? usd(ship) : 'Free'), sumRow('Total', usd(o['price'] || 0)).addClass('account-sum__row--total'));
+		$d.append($sum);
+
+		// 배송지 · 배송 추적 · 반품 안내
+		var $more = $('<div class="account-order__more">');
+		$more.append($('<p>').append($('<b>').text('Ship to: '), document.createTextNode((o['name'] || '') + ' · ' + (shipFormatAddress(o) || '—'))));
+		var shipped = !isNull(o['deliverycode']) && code !== 400 && code !== 410;
+		if (shipped) {
+			var url = shipTrackingUrl(o['deliverycompany'], o['deliverycode']);
+			var $t = $('<p>').append($('<b>').text('Tracking: '), document.createTextNode((o['deliverycompany'] || '') + ' ' + (o['deliverycode'] || '')));
+			if (url) { $t.append(' · ', $('<a target="_blank" rel="noopener noreferrer">').attr('href', url).text('Track package ↗')); }
+			$more.append($t);
+		}
+		if (code >= 500 && o['returnmemo']) { $more.append($('<p>').append($('<b>').text('Return note: '), document.createTextNode(o['returnmemo']))); }
+		$d.append($more);
+
+		// 주문 처리 버튼 : 결제 전 → 취소 / 발송 전 → 취소 + 환불 / 배송완료 후 반품 기간 → 반품 신청 / 반품요청 중 → 철회
+		var $act = $('<div class="account-order__actions">');
+		// 결제 전 : 결제창에서 돌아왔거나 창을 닫은 주문 → 같은 주문으로 다시 결제 (WBS 4.2.1) 또는 취소
+		if (code === 0)   { $act.append(actBtn('Pay Now', 'data-pay-order', purchaseId).removeClass('account-btn--outline-grey').addClass('account-btn--dark'), actBtn('Cancel Order', 'data-cancel-order', purchaseId)); }
+		if (code === 200) { $act.append(actBtn('Cancel & Refund', 'data-refund-order', purchaseId)); }
+		if (code === 350 && withinReturnPeriod(o['deliveredat'])) { $act.append(actBtn('Request a Return', 'data-return-order', purchaseId)); }
+		if (code === 500) { $act.append(actBtn('Withdraw Return', 'data-return-withdraw', purchaseId)); }
+		if ($act.children().length) { $d.append($act); }
+
+		$('[data-orders-list]').prop('hidden', true);
+		$d.prop('hidden', false).attr('data-open-id', purchaseId);
+		$('html, body').scrollTop($('[data-panel="orders"]').offset().top - 100);
+	});
+}
+function sumRow(label, value) { return $('<div class="account-sum__row">').append($('<span>').text(label), $('<span>').text(value)); }
+function actBtn(text, attr, id) { return $('<button type="button" class="account-btn account-btn--outline-grey">').attr(attr, id).text(text); }
+function close_order_detail() { $('[data-order-detail]').prop('hidden', true).removeAttr('data-open-id'); $('[data-orders-list]').prop('hidden', false); }
+
+/* 주문 상태가 바뀌면 목록을 다시 받고, 보던 상세를 다시 연다 */
+function reload_orders(openId) {
+	orderItems = {};
+	close_order_detail();
+	search_myorder(false, function () { if (openId && myOrders[openId]) { open_order_detail(openId); } });
+}
+
+/* ── 주문 취소 : PUT /api/purchase (결제 전 주문) ─────────────────────── */
+function cancel_order(purchaseId) {
+	if (!window.confirm('Cancel this order? This cannot be undone.')) { return; }
+	var _data = new Map();
+	_data.url = '/api/purchase'; _data.type = 'PUT'; _data.param = { id: Number(purchaseId), process: 400 };
+	_data.success = function () { TMM.toast('Your order has been cancelled.'); reload_orders(purchaseId); };
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, 'Could not cancel this order. Please try again.')); };
+	func_ajax(_data);
+}
+/* ── 다시 결제 : POST /api/payment/checkout/purchase (결제 전 주문, WBS 4.2.1) ──
+   checkout.html 과 같은 요청이다. 서버가 예전 결제창을 닫고 재고 · 판매 여부 · 쿠폰을 다시 확인한 뒤
+   새 결제창 주소를 돌려준다. 처음 주문 때 쓴 프로모션 코드를 그대로 다시 보낸다.
+   장바구니에서 온 결제가 아니므로 결제가 끝나도 장바구니는 비우지 않는다 (source 'repay', success.html). */
+function pay_order(purchaseId, $btn) {
+	var o = myOrders[purchaseId]; if (!o) { return; }
+	$btn.prop('disabled', true).text('Opening payment\u2026');
+	var _data = new Map();
+	_data.url = '/api/payment/checkout/purchase'; _data.type = 'POST';
+	_data.param = { purchaseId: Number(purchaseId), couponcode: o['couponcode'] || null };
+	_data.success = function (d) {
+		// 쿠폰으로 결제 금액이 $0 : 서버가 결제창 없이 바로 결제완료로 처리했다
+		if (d && d['free']) {
+			location.href = 'order-complete.html?id=' + encodeURIComponent(purchaseId) + '&code=' + encodeURIComponent(o['code'] || '') + '&paid=1';
+			return;
+		}
+		if (!d || !d['url']) { TMM.toast('We could not start the payment. Please try again.'); $btn.prop('disabled', false).text('Pay Now'); return; }
+		pendingOrderSet({ id: Number(purchaseId), code: o['code'] || '', total: Number(d['price'] || 0), items: (orderItems[purchaseId] || []).length, source: 'repay', savedAt: Date.now() });
+		location.href = d['url'];
+	};
+	_data.error = function (xhr) {
+		$btn.prop('disabled', false).text('Pay Now');
+		if (xhr && xhr.status === 422) { TMM.toast('The amount left to pay is below $0.50, which is too small to pay by card. Please cancel this order and place a new one.'); return; }
+		// 품절 · 판매 중지 · 쿠폰 사용 불가 · 이미 처리된 주문 : 서버가 보낸 이유로 안내 (js/common.js errorMessage)
+		TMM.toast(errorMessage(xhr, 'We could not start the payment. An item may have sold out or the promo code may no longer be available. Please cancel this order and place a new one.'));
+		reload_orders(purchaseId);
+	};
+	func_ajax(_data);
+}
+
+/* ── 결제 취소 + 환불 : POST /api/payment/refund (결제완료 · 발송 전) ──── */
+function refund_order(purchaseId) {
+	if (!window.confirm('Cancel this order and refund your payment? This cannot be undone.')) { return; }
+	var _data = new Map();
+	_data.url = '/api/payment/refund'; _data.type = 'POST'; _data.param = { purchaseId: Number(purchaseId) };
+	_data.success = function () { TMM.toast('Your order has been cancelled. The refund may take 5–10 days to appear.'); reload_orders(purchaseId); };
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, 'Could not cancel this order. Please try again, or contact us if it keeps happening.')); };
+	func_ajax(_data);
+}
+/* ── 반품 신청 · 철회 : POST /api/purchase/process ─────────────────────── */
+function request_return(purchaseId) {
+	var reason = window.prompt('Why are you returning this order? (Item price will be refunded once we receive it. The original shipping fee is not refunded.)');
+	if (reason == null) { return; }
+	if ($.trim(reason) === '') { TMM.toast('Please tell us the reason for the return.'); return; }
+	change_order_process(purchaseId, 500, reason, 'Return requested. Return instructions will appear here once we approve it.');
+}
+function withdraw_return(purchaseId) {
+	if (!window.confirm('Withdraw your return request?')) { return; }
+	change_order_process(purchaseId, 350, null, 'Your return request has been withdrawn.');
+}
+function change_order_process(purchaseId, process, memo, okMsg) {
+	var _data = new Map();
+	_data.url = '/api/purchase/process'; _data.type = 'POST'; _data.param = { id: Number(purchaseId), process: process, memo: memo };
+	_data.success = function () { TMM.toast(okMsg); reload_orders(purchaseId); };
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, 'Could not update this order. Please try again, or contact us if it keeps happening.')); };
+	func_ajax(_data);
+}
+
+/* ── 배송지 : /api/useraddress ────────────────────────────────────────── */
+var myAddresses = [];
+var deleteAddressId = null;
+
+function search_address() {
+	var _data = new Map();
+	_data.url = '/api/useraddress/my'; _data.type = 'GET';
+	_data.success = function (rows) {
+		myAddresses = rows || [];
+		var $ul = $('[data-addresses]').empty();
+		myAddresses.forEach(function (a) {
+			var name = $.trim((a['firstname'] || '') + ' ' + (a['lastname'] || ''));
+			var line2 = [a['city'], $.trim((a['state'] || '') + ' ' + (a['postcode'] || ''))].filter(function (x) { return $.trim(x); }).join(', ');
+			$ul.append($('<li class="account-address">').append(
+				$('<div class="account-address__info">').append(
+					$('<p class="account-address__label">').text(a['label'] || 'Address').append(a['isdefault'] ? $('<span class="account-pill account-pill--orange account-pill--sm">').text('Default') : null),
+					$('<p>').text(name), $('<p>').text([a['address1'], a['address2']].filter(Boolean).join(', ')),
+					$('<p>').text(line2), $('<p>').text(shipCountryName(a['country']) || a['country'])),
+				$('<div class="account-address__actions">').append(
+					$('<button type="button" class="account-btn account-btn--grey">').attr('data-address-edit', a['id']).text('Edit'),
+					$('<button type="button" class="account-btn account-btn--outline-grey">').attr('data-address-del', a['id']).text('Delete'))));
+		});
+		$('[data-addresses-empty]').prop('hidden', myAddresses.length > 0);
+	};
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, 'Could not load your addresses.')); };
+	func_ajax(_data);
+}
+
+function open_address_form(id) {
+	var a = myAddresses.find(function (x) { return String(x['id']) === String(id); }) || {};
+	var $f = $('[data-address-form]');
+	$f[0].reset();
+	shipFillCountrySelect($f.find('[name=country]'), a['country'] || 'US', 'Select a country');
+	['id', 'label', 'firstname', 'lastname', 'address1', 'address2', 'city', 'state', 'postcode', 'phone'].forEach(function (k) { $f.find('[name=' + k + ']').val(a[k] || ''); });
+	$f.find('[name=isdefault]').prop('checked', !!a['isdefault'] || myAddresses.length === 0);
+	$('[data-address-form-title]').text(id ? 'Edit Address' : 'Add New Address');
+	$('[data-address-error]').prop('hidden', true);
+	$('[data-address-list]').prop('hidden', true);
+	$f.prop('hidden', false);
+}
+function close_address_form() { $('[data-address-form]').prop('hidden', true); $('[data-address-list]').prop('hidden', false); }
+
+function save_address() {
+	var $f = $('[data-address-form]');
+	var v = function (k) { return $.trim($f.find('[name=' + k + ']').val() || ''); };
+	var country = v('country');
+	if (!v('firstname') || !country || !v('address1') || !v('city') || !v('phone')) { showAddressError('Please fill in first name, country, street address, city and phone number.'); return; }
+	if (shipRegionRequired(country) && !v('state')) { showAddressError('Please enter the state or province.'); return; }
+	if (shipPostalRequired(country) && !shipIsPostal(country, v('postcode'))) { showAddressError('Please enter a valid ZIP / postal code.'); return; }
+	var _data = new Map();
+	_data.url = '/api/useraddress'; _data.type = 'POST';
+	_data.param = { id: v('id') ? Number(v('id')) : null, label: v('label'), firstname: v('firstname'), lastname: v('lastname'), country: country,
+	                address1: v('address1'), address2: v('address2'), city: v('city'), state: v('state'), postcode: v('postcode'),
+	                phone: shipFormatPhone(country, v('phone')), isdefault: $f.find('[name=isdefault]').is(':checked') };
+	_data.success = function () { TMM.toast('Address saved.'); close_address_form(); search_address(); };
+	_data.error = function (xhr) { showAddressError(errorMessage(xhr, 'Could not save this address. Please try again.')); };
+	func_ajax(_data);
+}
+function showAddressError(msg) { $('[data-address-error]').text(msg).prop('hidden', false); }
+
+function delete_address() {
+	if (!deleteAddressId) { return; }
+	var _data = new Map();
+	_data.url = '/api/useraddress'; _data.type = 'DELETE'; _data.param = { id: Number(deleteAddressId) };
+	_data.success = function () { $('[data-address-delete]').prop('hidden', true); deleteAddressId = null; TMM.toast('Address removed.'); search_address(); };
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, 'Could not remove this address.')); };
+	func_ajax(_data);
+}
+
+/* ── 찜 (피그마 Wishlist) : 카드마다 사진 · 하트(누르면 찜 해제) · 상품명 · 가격 · Add to Cart ─── */
+function search_wishlist() {
+	var _data = new Map();
+	_data.url = '/api/productlike/scrollList'; _data.type = 'GET';
+	_data.param = { perpage: 50, orderby: 'id', orderway: 'DESC', cursor: null, userId: myUserId, deleted: false };
+	_data.success = function (rows) {
+		rows = rows || [];
+		var $ul = $('[data-wishlist]').empty();
+		$('[data-wishlist-empty]').prop('hidden', rows.length > 0);
+		rows.forEach(function (r) {
+			// 자리를 먼저 만들어 순서를 지킨 뒤, 상품 정보가 오면 채운다
+			$ul.append($('<li class="account-wish">').attr('data-wish-product', r['productId']));
+			fill_wish(r['productId']);
+		});
+	};
+	_data.error = function () { $('[data-wishlist]').empty(); $('[data-wishlist-empty]').prop('hidden', false); };
+	func_ajax(_data);
+}
+function fill_wish(productId) {
+	var _data = new Map();
+	_data.url = '/api/product'; _data.type = 'GET'; _data.param = { id: productId };
+	_data.success = function (d) {
+		shopCardPrepare(d);   // 할인 전 가격 · 옵션 · 재고 (js/common.js)
+		var href = 'product.html?id=' + productId;
+		var $price = $('<p class="account-wish__price">');
+		if (d.originprice) { $price.append($('<s>').text(usd(d.originprice)), ' '); }
+		$price.append($('<b>').text(usd(d['minPrice'] || 0)));
+		var $btn = d.soldOut ? $('<button type="button" class="account-wish__add" disabled>').text('Sold Out')
+			: (d['optId'] ? $('<button type="button" class="account-wish__add">').attr('onclick', 'listener_card_add(' + Number(productId) + ')').text('Add to Cart')
+			              : $('<a class="account-wish__add">').attr('href', href).text('Choose Options'));
+		$('[data-wish-product="' + productId + '"]').empty().append(
+			$('<div class="account-wish__media">').append(
+				$('<a>').attr('href', href).append(d['img'] ? $('<img>').attr({ src: d['img'], alt: d['title'] || '', loading: 'lazy' }) : null),
+				$('<button type="button" class="account-wish__heart" aria-label="Remove from wishlist">').attr('data-unwish', productId).append($('<img>').attr({ src: 'img/efilow/card-heart.png', alt: '', width: 250, height: 250 }))),
+			$('<div class="account-wish__info">').append($('<a class="account-wish__title">').attr('href', href).text(d['title'] || 'Product'), $price),
+			$btn);
+	};
+	_data.error = function () { $('[data-wish-product="' + productId + '"]').remove(); };
+	func_ajax(_data);
+}
+function unwish(productId) {
+	var _data = new Map();
+	_data.url = '/api/productlike/toggle'; _data.type = 'POST'; _data.param = { productId: Number(productId), way: false };
+	_data.success = function () {
+		$('[data-wish-product="' + productId + '"]').remove();
+		$('[data-wishlist-empty]').prop('hidden', $('[data-wishlist]').children().length > 0);
+		TMM.toast('Removed from your wishlist.');
+	};
+	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, 'Could not update your wishlist. Please try again.')); };
+	func_ajax(_data);
+}
+
+/* ── 문의 : GET /api/qna/scrollList (답변은 관리자가 처리 상태를 바꾸고 이메일로 보낸다) ── */
+var QNA_PER = 10;
+var qnaCursor = null;
+var QNA_STATUS = { 0: { t: 'Received', tone: 'grey' }, 200: { t: 'Answered', tone: 'orange' }, 400: { t: 'Closed', tone: 'off' } };
+function search_qna() {
+	var _data = new Map();
+	_data.url = '/api/qna/scrollList'; _data.type = 'GET';
+	_data.param = { perpage: QNA_PER, orderby: 'id', orderway: 'DESC', cursor: qnaCursor, userId: myUserId, deleted: false };
+	_data.success = function (rows) {
+		rows = rows || [];
+		var $ul = $('[data-inquiries]');
+		rows.forEach(function (d) {
+			var st = QNA_STATUS[Number(d['process'])] || QNA_STATUS[0];
+			$ul.append($('<li class="account-inquiry">').append(
+				$('<div class="account-inquiry__head">').append($('<span class="account-pill account-pill--sm">').addClass('account-pill--' + st.tone).text(st.t), $('<span class="account-inquiry__when">').text(orderDate(d['createdAt']))),
+				$('<p class="account-inquiry__body">').text(d['content'] || '')));
+			qnaCursor = d['id'];
+		});
+		$('[data-inquiries-empty]').prop('hidden', $ul.children().length > 0);
+		$('[data-inquiries-more]').prop('hidden', rows.length < QNA_PER);
+	};
+	_data.error = function () { $('[data-inquiries-empty]').prop('hidden', false); $('[data-inquiries-more]').prop('hidden', true); };
+	func_ajax(_data);
+}
+
+/* ── 회원 탈퇴 : PUT /api/user/withdraw ──────────────────────────────────── */
+function withdraw_me() {
+	var reason = $.trim($('#p-withdraw').val());
+	if (reason === '') { TMM.toast('Please tell us why you’re leaving.'); return; }
+	if (!$('#p-close-confirm').is(':checked')) { TMM.toast('Please tick the confirmation box.'); return; }
+	if (!window.confirm('Close your account permanently? This cannot be undone.')) { return; }
+	var $btn = $('[data-close-form] [type=submit]').prop('disabled', true).text('Closing…');
+	var _data = new Map();
+	_data.url = '/api/user/withdraw'; _data.type = 'PUT'; _data.param = { withdraw: reason };
+	_data.success = function () {
+		cartClear();
+		listener_logout();
+		alert('Your account has been closed. Thank you for being with us.');
+		location.replace('index.html');
+	};
+	_data.error = function (xhr) { $btn.prop('disabled', false).text('Close Account Permanently'); TMM.toast(errorMessage(xhr, 'Could not close your account. Please try again.')); };
+	func_ajax(_data);
+}
+
+/* ── 화면 조작 ──────────────────────────────────────────────────────────── */
+$(function () {
+	// 탭. 배송지 · 찜 · 문의는 처음 열 때 한 번만 불러온다. 주소에 ?tab= 을 남겨 새로고침해도 같은 탭.
+	var loaded = {};
+	function openTab(tab) {
+		if (!$('[data-panel="' + tab + '"]').length) { tab = 'orders'; }
+		$('.account-tabs__btn').removeClass('is-active').attr('aria-selected', 'false').filter('[data-tab="' + tab + '"]').addClass('is-active').attr('aria-selected', 'true');
+		$('[data-panel]').prop('hidden', true);
+		$('[data-panel="' + tab + '"]').prop('hidden', false);
+		if (!loaded[tab]) {
+			loaded[tab] = true;
+			if (tab === 'addresses') { search_address(); }
+			if (tab === 'wishlist')  { search_wishlist(); }
+			if (tab === 'inquiries') { search_qna(); }
+		}
+	}
+	$(document).on('click', '.account-tabs__btn', function () {
+		var tab = $(this).data('tab');
+		openTab(tab);
+		history.replaceState(null, '', 'mypage.html?tab=' + tab);
+	});
+	// 헤더 · 푸터 링크 (mypage.html?tab=wishlist 등). 예전 주소 profile 도 받는다
+	openTab(TMM.param('tab') || 'orders');
+
+	// 주문
+	$(document).on('click', '[data-order-view]', function () { open_order_detail($(this).attr('data-order-view')); });
+	$(document).on('click', '[data-order-back]', close_order_detail);
+	$(document).on('click', '[data-pay-order]', function () { pay_order($(this).attr('data-pay-order'), $(this)); });
+	$(document).on('click', '[data-orders-more]', function () { search_myorder(true); });
+	$(document).on('click', '[data-cancel-order]', function () { cancel_order($(this).attr('data-cancel-order')); });
+	$(document).on('click', '[data-refund-order]', function () { refund_order($(this).attr('data-refund-order')); });
+	$(document).on('click', '[data-return-order]', function () { request_return($(this).attr('data-return-order')); });
+	$(document).on('click', '[data-return-withdraw]', function () { withdraw_return($(this).attr('data-return-withdraw')); });
+	// 다시 담기 (주문했던 옵션 그대로 1개)
+	$(document).on('click', '[data-again-opt]', function () {
+		var $b = $(this);
+		cartAdd({ productoptId: $b.attr('data-again-opt'), productId: $b.attr('data-again-product'), title: $b.attr('data-again-title'), optTitle: $b.attr('data-again-opttitle'), img: $b.attr('data-again-img'), qty: 1 });
+		TMM.toast('Added to cart.');
+	});
+
+	// 배송지
+	$(document).on('click', '[data-address-new]', function () { open_address_form(null); });
+	$(document).on('click', '[data-address-edit]', function () { open_address_form($(this).attr('data-address-edit')); });
+	$(document).on('click', '[data-address-cancel]', close_address_form);
+	$(document).on('submit', '[data-address-form]', function (e) { e.preventDefault(); save_address(); });
+	$(document).on('click', '[data-address-del]', function () { deleteAddressId = $(this).attr('data-address-del'); $('[data-address-delete]').prop('hidden', false); });
+	$(document).on('click', '[data-address-delete-close]', function () { $('[data-address-delete]').prop('hidden', true); deleteAddressId = null; });
+	$(document).on('click', '[data-address-delete-ok]', delete_address);
+	$(document).on('keydown', function (e) { if (e.key === 'Escape') { $('[data-address-delete]').prop('hidden', true); } });
+
+	// 계정 정보
+	$(document).on('submit', '[data-profile]', function (e) { e.preventDefault(); update_me(); });
+	$(document).on('click', '[data-pw-change]', function () {
+		var open = $('[data-pw-fields]').prop('hidden');
+		$('[data-pw-fields]').prop('hidden', !open);
+		$(this).text(open ? 'Cancel' : 'Change');
+		if (open) { $('#p-pw').trigger('focus'); } else { $('#p-pw, #p-pw-now').val(''); }
+	});
+	$(document).on('click', '[data-logout]', function (e) { e.preventDefault(); listener_logout(); location.replace('index.html'); });
+	$(document).on('click', '[data-close-open]', function (e) { e.preventDefault(); $('[data-close-form]').prop('hidden', false); });
+	$(document).on('click', '[data-close-cancel]', function () { $('[data-close-form]').prop('hidden', true); });
+	$(document).on('submit', '[data-close-form]', function (e) { e.preventDefault(); withdraw_me(); });
+
+	// 찜 · 문의
+	$(document).on('click', '[data-unwish]', function () { unwish($(this).attr('data-unwish')); });
+	$(document).on('click', '[data-inquiries-more]', function () { search_qna(); });
+});
+</script>
+
+</body>
+</html>

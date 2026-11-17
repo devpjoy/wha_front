@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="../favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<meta name="robots" content="noindex, nofollow">
+	<title>재고 관리 · efilow 관리자</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="../css/base.css?v=20261103">
+	<link rel="stylesheet" href="../css/admin.css?v=20261116">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="../js/admin.js" defer></script>
+	<!-- 서버 연동: 목록 한 줄을 찍어내는 템플릿 엔진 -->
+	<script src="../assets/default/handlebars.min.js"></script>
+</head>
+<body class="admin" data-nav="admin_inventory.html" data-crumb="재고 관리">
+
+<!-- ============================================================================
+     [서버연동 1] 입출고 이력 한 줄(<tr>)의 틀.
+     서버의 productoptstock 은 "재고 변동 장부"다. 한 줄 = 입고/판매/조정 1건.
+     ============================================================================ -->
+<script id="list_info_productoptstock" type="text/x-handlebars-template">
+	{{#resultData_productoptstock}}
+	<tr>
+		<td><font class="font_productoptstock_cate_{{cate}}">{{cate}}</font></td>
+		<td class="wrap">{{txt productTitle}} / {{txt productoptTitle}}</td>
+		<td class="num">{{signed amount}}</td>
+		<td class="num">{{productoptCountstock}}</td>
+		<td class="wrap">{{txt memo}}</td>
+		<td>{{day createdAt}}
+			<span style="display:none"><input class="input_cursor_productoptstock_id" value="{{id}}"/></span>
+		</td>
+	</tr>
+	{{/resultData_productoptstock}}
+</script>
+<script>
+	Handlebars.registerHelper('txt',    function (v) { return (v == null || v === '') ? '\u2014' : v; });
+	Handlebars.registerHelper('day',    function (v) { return v ? String(v).substring(0, 10) : '\u2014'; });
+	/* 입고는 +, 판매는 - 로 저장되므로 부호를 살려서 보여준다 */
+	Handlebars.registerHelper('signed', function (v) {
+		let n = Number(v || 0);
+		return (n > 0 ? '+' : '') + numberWithCommas(n);
+	});
+	var list_info_productoptstock_template = Handlebars.compile($("#list_info_productoptstock").html());
+</script>
+
+<div class="admin-shell">
+	<th:block th:replace="~{component/admin-side}" />
+
+	<div class="admin-main">
+		<header class="admin-top">
+			<button type="button" class="admin-burger" data-side-open aria-label="메뉴 열기">
+				<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+					<path d="M1 1h16M1 7h16M1 13h16"/>
+				</svg>
+			</button>
+
+			<p class="admin-top__crumb">
+				<a href="admin_main.html">efilow</a> / <span data-crumb-slot>운영 개요</span>
+			</p>
+
+			<div class="admin-top__right">
+				<a class="btn-a btn-a--sm" href="../index.html" target="_blank" rel="noopener">스토어 보기 &#8599;</a>
+				<!-- 알림: 서버에 쇼핑몰용 알림 기능이 없어 숨겨 둔다.
+				     (alarm 리소스는 다른 프로젝트용이라 여기 쓸 수 없다) -->
+				<!-- 로그인한 관리자 이름. js/admin.js 가 토큰의 회원번호로 조회해 채운다 -->
+				<a class="admin-top__me" href="admin_mypage.html" data-admin-me title="내 계정">&mdash;</a>
+			</div>
+		</header>
+
+		<main class="admin-body">
+			<div class="admin-head">
+				<div>
+					<h1 class="admin-head__title">재고 관리</h1>
+					<p class="admin-head__desc">옵션별 수량과 입출고 이력을 확인하세요.</p>
+				</div>
+				<p class="admin-head__meta" data-today>&mdash;</p>
+			</div>
+
+			<!-- [서버연동 2] KPI - pagedList 의 listsize(전체 건수)를 센다 -->
+			<div class="grid-a grid-a--4" data-summary>
+				<div class="kpi kpi--brand">
+					<p class="kpi__label">등록 옵션(SKU)</p>
+					<p class="kpi__value" data-k="optCount">0</p>
+					<p class="kpi__delta kpi__delta--flat">판매 중인 옵션 수</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">입고</p>
+					<p class="kpi__value" data-k="inCount">0</p>
+					<p class="kpi__delta kpi__delta--flat">누적 전표</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">판매</p>
+					<p class="kpi__value" data-k="outCount">0</p>
+					<p class="kpi__delta kpi__delta--flat">누적 전표</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">오늘 변동</p>
+					<p class="kpi__value" data-k="todayCount">0</p>
+					<p class="kpi__delta kpi__delta--flat">오늘 0시 이후</p>
+				</div>
+			</div>
+
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<!-- [서버연동 3] 구분 탭 - 서버의 cate 값 (100 입고 / 200 판매 / 300 조정) -->
+				<nav class="filters__tabs" data-tabs>
+					<a class="filters__tab is-active" href="#" data-cate="">전체</a>
+					<a class="filters__tab" href="#" data-cate="100">입고</a>
+					<a class="filters__tab" href="#" data-cate="200">판매</a>
+					<a class="filters__tab" href="#" data-cate="300">조정</a>
+				</nav>
+
+				<!-- [서버연동 4] 검색 조건. 서버가 거를 수 있는 값만 둔다
+				     (ProductoptstockDto: productId, productoptId, cate, 기간, deleted) -->
+				<form class="filters__row" data-filters>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_productoptstock_productId">상품 번호</label>
+						<input class="in" id="search_productoptstock_productId" type="number" min="1" placeholder="예: 1">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_productoptstock_productoptId">옵션 번호</label>
+						<input class="in" id="search_productoptstock_productoptId" type="number" min="1" placeholder="예: 1">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_productoptstock_cate">구분</label>
+						<select class="sel select_search_productoptstock_keyword" id="search_productoptstock_cate" name="cate">
+							<option value="">전체</option>
+							<option value="100">입고</option>
+							<option value="200">판매</option>
+							<option value="300">조정</option>
+						</select>
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_productoptstock_sdate">기간</label>
+						<input class="in" id="search_productoptstock_sdate" type="date">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_productoptstock_fdate">~</label>
+						<input class="in" id="search_productoptstock_fdate" type="date">
+					</div>
+					<div class="filters__btns">
+						<button class="btn-a btn-a--primary" type="submit">검색</button>
+						<button class="btn-a" type="reset" data-reset>초기화</button>
+					</div>
+				</form>
+				<input type="hidden" id="search_productoptstock_deleted" value="false">
+				<input type="hidden" id="search_productoptstock_orderby" value="id">
+				<input type="hidden" id="search_productoptstock_orderway" value="DESC">
+			</section>
+
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<div class="card-a__head">
+					<h2 class="card-a__title" data-list-title>입출고 이력</h2>
+					<div class="card-a__tools">
+						<span class="f__help">현재 <b data-shown>0</b>건</span>
+					</div>
+				</div>
+
+				<div class="table-wrap">
+					<table class="table-a">
+						<thead data-head>
+							<tr><th>구분</th><th>상품 / 옵션</th><th>변동</th><th>변동 후 재고</th><th>메모</th><th>일시</th></tr>
+						</thead>
+						<!-- [서버연동 5] 여기에 목록이 그려진다 -->
+						<tbody data-rows id="tbody_productoptstock_list"></tbody>
+					</table>
+				</div>
+
+				<div class="table-foot">
+					<span>현재 <b data-shown>0</b>건 표시</span>
+					<select class="sel btn-a btn-a--sm" id="search_productoptstock_perpage" data-size style="width:auto;font-weight:400">
+						<option value="20">20개씩 보기</option>
+						<option value="50">50개씩 보기</option>
+						<option value="100">100개씩 보기</option>
+					</select>
+					<button class="btn-a" type="button" id="btn_productoptstock_more">더 보기</button>
+				</div>
+			</section>
+
+			<div class="grid-a grid-a--2" style="margin-block-start:var(--admin-gap)">
+
+				<!-- 입출고 등록 : 서버 연동 지점 POST /api/productoptstock -->
+				<section class="card-a">
+					<div class="card-a__head"><h2 class="card-a__title">입출고 등록</h2></div>
+					<form data-move>
+						<div class="f">
+							<label class="f__label" for="create_productoptstock_productoptId">옵션 <span class="req">*</span></label>
+							<!-- 선택지는 GET /api/productopt/scrollList 결과로 채운다 -->
+							<select class="sel input_param input_required" id="create_productoptstock_productoptId" name="productoptId" required>
+								<option value="">옵션을 선택하세요</option>
+							</select>
+						</div>
+						<div class="f">
+							<span class="f__label">변경 유형 <span class="req">*</span></span>
+							<div class="choices">
+								<label class="choice"><input type="radio" name="cate" value="100" checked> 입고</label>
+								<label class="choice"><input type="radio" name="cate" value="200"> 판매</label>
+								<label class="choice"><input type="radio" name="cate" value="300"> 조정</label>
+							</div>
+						</div>
+						<div class="f__row">
+							<div class="f">
+								<label class="f__label" for="create_productoptstock_amount" data-amount-label>입고 수량 <span class="req">*</span></label>
+								<input class="in" id="create_productoptstock_amount" name="amount" type="number" step="1" min="1" required placeholder="20">
+							</div>
+							<div class="f">
+								<label class="f__label" for="create_productoptstock_memo">메모 <span class="req">*</span></label>
+								<input class="in" id="create_productoptstock_memo" name="memo" type="text" required placeholder="정기 입고">
+							</div>
+						</div>
+						<p class="f__help" data-amount-help>입고 · 판매는 수량만 입력하세요. 입고는 재고가 늘고(+), 판매는 줄어듭니다(&minus;). 조정은 늘릴 때 10, 줄일 때 -3 처럼 부호를 붙입니다. 등록하면 되돌릴 수 없으니 확인 후 누르세요.</p>
+						<button class="btn-a btn-a--primary" type="submit" style="margin-block-start:var(--sp-sm)">등록</button>
+					</form>
+				</section>
+
+				<!-- 재고 알림 : 옵션의 현재 재고(countstock)가 기준 수량 이하인 것을 보여준다.
+				     서버의 GET /api/productopt/scrollList 를 그대로 쓰고, 기준 수량은 이 브라우저에 기억한다. -->
+				<section class="card-a">
+					<div class="card-a__head">
+						<h2 class="card-a__title">재고 알림</h2>
+						<div class="card-a__tools"><span class="tag tag--warn" data-low-count hidden></span></div>
+					</div>
+					<form class="lowstock__safe" data-safe-form>
+						<label for="safe_stock">안전재고 기준</label>
+						<span class="lowstock__num">
+							<input class="in" id="safe_stock" type="number" min="0" step="1" value="5">
+							<span>개 이하</span>
+						</span>
+						<button class="btn-a btn-a--sm" type="submit">적용</button>
+					</form>
+					<ul class="lowstock__list" data-low-list></ul>
+					<p class="f__help lowstock__help">
+						입고를 누르면 등록 폼에 그 옵션이 입고로 채워집니다. 기준 수량은 이 브라우저에만 저장됩니다.
+					</p>
+				</section>
+
+			</div>
+
+			<p class="hint">재고가 0이면 고객이 결제할 때 재고 부족으로 막힙니다. 안전재고 기준 이하가 되면 위 재고 알림에 표시되니 미리 입고해 주세요. 실사 조정은 사유가 반드시 필요합니다.</p>
+		</main>
+	</div>
+</div>
+
+<!-- 서버와 대화하는 공용 함수들(func_ajax 등) -->
+<script src="../assets/default/custom.js"></script>
+<!-- 로그인 안 한 상태로 들어오면 관리자 로그인 화면으로 보낸다 (custom.js 다음에 와야 함) -->
+<script src="../js/admin_guard.js"></script>
+
+<script>
+/* ============================================================================
+   재고 관리 — 서버 연동
+
+   서버의 productoptstock 은 "재고 변동 장부"다.
+   한 줄이 입고/판매/조정 1건이고, 현재 재고는 productoptCountstock 으로 따라온다.
+   ============================================================================ */
+
+$(document).ready(function () {
+	listener_productopt_options();   // 등록 폼의 옵션 선택지 채우기
+	search_productoptstock();        // 이력 목록
+	listener_productoptstock_kpi();  // 상단 KPI
+});
+
+/* ── ① 이력 조회 : GET /api/productoptstock/scrollList ──────────────────── */
+function search_productoptstock() {
+	let _data = new Map();
+	_data.url  = "/api/productoptstock/scrollList";
+	_data.type = "GET";
+	_data.param = {
+		perpage      : $("#search_productoptstock_perpage").val(),
+		orderby      : $("#search_productoptstock_orderby").val(),
+		orderway     : $("#search_productoptstock_orderway").val(),
+		cursor       : listenerGetCursor("productoptstock"),
+		cate         : $("#search_productoptstock_cate").val(),
+		productId    : $("#search_productoptstock_productId").val(),
+		productoptId : $("#search_productoptstock_productoptId").val(),
+		sdate        : $("#search_productoptstock_sdate").val(),
+		fdate        : $("#search_productoptstock_fdate").val(),
+		deleted      : false
+	};
+
+	_data.success = function (obj_data) {
+		for (let each of obj_data) {
+			$("#tbody_productoptstock_list").append(
+				list_info_productoptstock_template({ resultData_productoptstock: [each] })
+			);
+		}
+		listenerAfterScrollList("productoptstock");   // 100 → "입고" 로 치환
+		$("[data-shown]").text($("#tbody_productoptstock_list tr").length);
+
+		let perpage = Number($("#search_productoptstock_perpage").val());
+		$("#btn_productoptstock_more").prop("disabled", obj_data.length < perpage);
+	};
+
+	_data.error = function () {
+		TMA.toast("입출고 이력을 불러오지 못했습니다.");
+	};
+
+	func_ajax(_data);
+}
+
+function listener_productoptstock_keyword_changed() {
+	$("#tbody_productoptstock_list").html("");
+	search_productoptstock();
+}
+
+/* ── ② 상단 KPI ─────────────────────────────────────────────────────────── */
+function listener_productoptstock_kpi() {
+	countStock({ cate: 100 }, "inCount");
+	countStock({ cate: 200 }, "outCount");
+	countStock({ sdate: dateToStringFormat(new Date()) }, "todayCount");
+
+	// 등록된 옵션(SKU) 수는 productopt 쪽에서 센다
+	let _data = new Map();
+	_data.url  = "/api/productopt/pagedList";
+	_data.type = "GET";
+	_data.param = { perpage: 1, callpage: 1, orderby: "id", orderway: "DESC", deleted: false };
+	_data.success = function (d) { $('[data-k="optCount"]').text(numberWithCommas(d["listsize"])); };
+	_data.error   = function () { };
+	func_ajax(_data);
+}
+
+function countStock(extraParam, kpiKey) {
+	let _param = { perpage: 1, callpage: 1, orderby: "id", orderway: "DESC", deleted: false };
+	for (let k in extraParam) { _param[k] = extraParam[k]; }
+
+	let _data = new Map();
+	_data.url  = "/api/productoptstock/pagedList";
+	_data.type = "GET";
+	_data.param = _param;
+	_data.success = function (d) { $('[data-k="' + kpiKey + '"]').text(numberWithCommas(d["listsize"])); };
+	_data.error   = function () { /* KPI 실패는 조용히 넘긴다 */ };
+	func_ajax(_data);
+}
+
+/* ── ③ 등록 폼의 옵션 선택지 : GET /api/productopt/scrollList ───────────── */
+function listener_productopt_options() {
+	let _data = new Map();
+	_data.url  = "/api/productopt/scrollList";
+	_data.type = "GET";
+	_data.param = { perpage: 100, orderby: "id", orderway: "DESC", cursor: null, deleted: false };
+	_data.success = function (obj_data) {
+		let $sel = $("#create_productoptstock_productoptId");
+		for (let each of obj_data) {
+			$sel.append(
+				$("<option>").val(each["id"]).text(
+					each["productTitle"] + " / " + each["title"] + " (현재 " + each["countstock"] + "개)"
+				)
+			);
+		}
+	};
+	_data.error = function () { TMA.toast("옵션 목록을 불러오지 못했습니다."); };
+	func_ajax(_data);
+}
+
+/* ── 재고 알림 : 현재 재고가 안전재고 기준 이하인 옵션 ──────────────────────
+   GET /api/productopt/scrollList 를 100개씩 끝까지 받아 화면에서 거른다. (재고가 적은 순)
+   기준 수량은 localStorage 에 기억한다. 막혀 있는 브라우저면 기본값 5. */
+const SAFE_STOCK_KEY = "tma.safeStock";
+function getSafeStock() {
+	let v = null;
+	try { v = localStorage.getItem(SAFE_STOCK_KEY); } catch (e) { }
+	let n = Number(v);
+	return (v == null || v === "" || isNaN(n) || n < 0) ? 5 : Math.floor(n);
+}
+function setSafeStock(n) {
+	try { localStorage.setItem(SAFE_STOCK_KEY, String(n)); } catch (e) { }
+}
+
+function search_low_stock() {
+	let safe = getSafeStock();
+	let low = [];
+
+	function fetchPage(cursor, page) {
+		let _data = new Map();
+		_data.url  = "/api/productopt/scrollList";
+		_data.type = "GET";
+		_data.param = { perpage: 100, orderby: "id", orderway: "DESC", cursor: cursor, deleted: false };
+		_data.success = function (rows) {
+			for (let each of rows) {
+				if (Number(each["countstock"] || 0) <= safe) { low.push(each); }
+			}
+			if (rows.length === 100 && page < 20) {
+				fetchPage(rows[rows.length - 1]["id"], page + 1);
+			} else {
+				draw_low_stock(low, safe);
+			}
+		};
+		_data.error = function () {
+			$("[data-low-list]").empty().append($('<p class="f__help">').text("재고 알림을 불러오지 못했습니다."));
+		};
+		func_ajax(_data);
+	}
+	fetchPage(null, 1);
+}
+
+function draw_low_stock(low, safe) {
+	low.sort(function (a, b) { return Number(a["countstock"] || 0) - Number(b["countstock"] || 0); });
+	let $box = $("[data-low-list]").empty();
+	$("[data-low-count]").text("부족 " + low.length + "건").prop("hidden", low.length === 0);
+
+	if (low.length === 0) {
+		$box.append($('<li class="lowstock__empty">').text("기준(" + safe + "개) 이하인 옵션이 없습니다."));
+		return;
+	}
+	for (let each of low) {
+		let n = Number(each["countstock"] || 0);
+		// 상품명은 굵게, 옵션명은 아래 줄에 옅게. 오른쪽에 남은 수량과 입고 버튼
+		$box.append($('<li class="lowstock__item">')
+			.append($('<div class="lowstock__name">')
+				.append($('<strong>').text(each["productTitle"] || "\u2014"))
+				.append($('<span>').text(each["title"] || "")))
+			.append($('<span class="tag">').addClass(n <= 0 ? "tag--danger" : "tag--warn").text(n <= 0 ? "품절" : n + "개 남음"))
+			.append($('<button type="button" class="btn-a btn-a--sm">').attr("data-restock", each["id"]).text("입고")));
+	}
+}
+
+/* 재고 알림의 "입고" : 등록 폼에 그 옵션을 입고로 골라 둔다 */
+function pick_restock(productoptId) {
+	$("#create_productoptstock_productoptId").val(String(productoptId));
+	$('input[name="cate"][value="100"]').prop("checked", true);
+	listener_stock_cate();
+	$("#create_productoptstock_amount").trigger("focus");
+	if (!$("#create_productoptstock_memo").val()) { $("#create_productoptstock_memo").val("안전재고 보충 입고"); }
+}
+
+/* 변경 유형에 맞게 수량 칸 안내를 바꾼다 (입고 · 판매는 수량만, 조정은 ±) */
+function listener_stock_cate() {
+	let cate = Number($('input[name="cate"]:checked').val());
+	let $in = $("#create_productoptstock_amount");
+	$("[data-amount-label]").html((cate === 100 ? "입고 수량" : cate === 200 ? "판매 수량" : "조정 수량 (±)") + ' <span class="req">*</span>');
+	if (cate === 300) { $in.removeAttr("min").attr("placeholder", "예: 10 또는 -3"); }
+	else { $in.attr({ min: "1", placeholder: "20" }); }
+}
+
+/* ── ④ 입출고 등록 : POST /api/productoptstock ──────────────────────────── */
+function create_productoptstock() {
+	let productoptId = $("#create_productoptstock_productoptId").val();
+	let amountText   = $.trim($("#create_productoptstock_amount").val());
+	let memo         = $.trim($("#create_productoptstock_memo").val());
+	let cate         = Number($('input[name="cate"]:checked').val());
+
+	if (productoptId === "" || amountText === "" || memo === "") {
+		TMA.toast("옵션 · 수량 · 메모를 모두 입력해 주세요.");
+		return;
+	}
+	let amount = Number(amountText);
+	if (!Number.isInteger(amount) || amount === 0) { TMA.toast("수량은 0이 아닌 정수로 입력해 주세요."); return; }
+	// 입고는 +, 판매는 − 로 저장한다 (서버도 같은 규칙으로 맞춘다). 조정만 입력한 부호 그대로.
+	if (cate === 100) { amount = Math.abs(amount); }
+	if (cate === 200) { amount = -Math.abs(amount); }
+
+	let label = $('input[name="cate"]:checked').closest(".choice").text().trim();
+
+	TMA.confirm({
+		title: "재고를 변경할까요?",
+		desc: label + " · 재고 " + (amount > 0 ? "+" : "\u2212") + Math.abs(amount) + "개로 장부에 기록됩니다. 등록 후에는 되돌릴 수 없습니다.",
+		confirmText: "등록"
+	}, function () {
+		let _data = new Map();
+		_data.url  = "/api/productoptstock";
+		_data.type = "POST";
+		_data.param = {
+			productoptId : Number(productoptId),
+			cate         : cate,
+			amount       : amount,
+			memo         : memo
+		};
+		_data.success = function () {
+			TMA.toast("등록했습니다.");
+			$("#create_productoptstock_amount, #create_productoptstock_memo").val("");
+			listener_productoptstock_keyword_changed();
+			listener_productoptstock_kpi();
+			search_low_stock();
+		};
+		_data.error = function () {
+			TMA.toast("등록하지 못했습니다. 로그인 상태를 확인하세요.");
+		};
+		func_ajax(_data);
+	});
+}
+
+/* ── ⑤ 화면 조작 연결 ───────────────────────────────────────────────────── */
+$(function () {
+
+	// 재고 알림 : 기준 수량 적용 · 입고 바로가기
+	$("#safe_stock").val(getSafeStock());
+	search_low_stock();
+	$(document).on("submit", "[data-safe-form]", function (e) {
+		e.preventDefault();
+		let n = Math.floor(Number($("#safe_stock").val()));
+		if (isNaN(n) || n < 0) { TMA.toast("0 이상의 숫자를 입력해 주세요."); return; }
+		setSafeStock(n);
+		search_low_stock();
+	});
+	$(document).on("change", 'input[name="cate"]', listener_stock_cate);
+	listener_stock_cate();
+	$(document).on("click", "[data-restock]", function (e) {
+		e.preventDefault();
+		pick_restock($(this).attr("data-restock"));
+	});
+
+	// 구분 탭
+	$(document).on("click", "[data-tabs] .filters__tab", function (e) {
+		e.preventDefault();
+		$("[data-tabs] .filters__tab").removeClass("is-active");
+		$(this).addClass("is-active");
+		$("#search_productoptstock_cate").val($(this).attr("data-cate"));
+		listener_productoptstock_keyword_changed();
+	});
+
+	$(document).on("submit", "[data-filters]", function (e) {
+		e.preventDefault();
+		listener_productoptstock_keyword_changed();
+	});
+
+	$(document).on("click", "[data-reset]", function (e) {
+		e.preventDefault();
+		$("#search_productoptstock_productId, #search_productoptstock_productoptId").val("");
+		$("#search_productoptstock_sdate, #search_productoptstock_fdate").val("");
+		$("#search_productoptstock_cate").val("");
+		$("[data-tabs] .filters__tab").removeClass("is-active").first().addClass("is-active");
+		listener_productoptstock_keyword_changed();
+	});
+
+	$(document).on("change",
+		"#search_productoptstock_cate, #search_productoptstock_perpage, #search_productoptstock_sdate, #search_productoptstock_fdate",
+		listener_productoptstock_keyword_changed);
+
+	$(document).on("click", "#btn_productoptstock_more", function () {
+		search_productoptstock();
+	});
+
+	// 입출고 등록
+	$(document).on("submit", "[data-move]", function (e) {
+		e.preventDefault();
+		create_productoptstock();
+	});
+
+});
+</script>
+
+</body>
+</html>

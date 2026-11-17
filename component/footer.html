@@ -1,0 +1,49 @@
+<!-- 공통 푸터 : 모든 쇼핑몰 화면이 이 파일 하나를 쓴다 (배포(Vercel)는 scripts/build.js 가, 로컬 서버는 Thymeleaf 가 끼워 넣음). -->
+<footer class="footer">
+	<div class="container footer__top">
+
+		<div class="footer__brand">
+			<a class="footer__logo" href="index.html">
+				<img src="img/efilow/footer-logo.png" alt="efilow" width="1000" height="1000">
+			</a>
+			<p class="footer__tagline">Beyond Skincare, Into Confidence.<br>Gentle Care for Your Everyday Glow.</p>
+		</div>
+
+		<nav class="footer__col" aria-label="My Account">
+			<h2 class="footer__heading">My Account</h2>
+			<ul class="footer__links">
+				<li><a href="mypage.html?tab=orders">Orders</a></li>
+				<li><a href="mypage.html?tab=addresses">Addresses</a></li>
+				<li><a href="mypage.html?tab=profile">Account Details</a></li>
+				<li><a href="mypage.html?tab=wishlist">Wishlist</a></li>
+			</ul>
+		</nav>
+
+		<nav class="footer__col" aria-label="Customer Service">
+			<h2 class="footer__heading">Customer Service</h2>
+			<ul class="footer__links">
+				<li><a href="shopping-guide.html">Shopping Guide</a></li>
+				<li><a href="contact.html">Contact Us</a></li>
+			</ul>
+		</nav>
+
+		<form class="footer__news" data-newsletter>
+			<h2 class="footer__news-title">Be The First To Discover<br>New Arrivals, Exclusive Offers,<br>And More.</h2>
+			<div class="footer__field">
+				<input type="email" name="email" placeholder="Enter Your Email" aria-label="Email address" autocomplete="email" required>
+				<button type="submit" aria-label="Subscribe">
+					<img src="img/efilow/footer-arrow.svg" alt="" width="35" height="35">
+				</button>
+			</div>
+		</form>
+
+	</div>
+
+	<!-- 사업자 정보 : js/common.js 의 TMM.BUSINESS 값으로 채운다 (값이 없으면 숨김) -->
+	<div class="footer__biz" data-business-info hidden></div>
+
+	<div class="footer__bottom">
+		<p>© 2026 efilow.</p>
+		<p class="footer__legal"><a href="notice.html">Notices</a><a href="terms.html">Terms of service</a><a href="privacy.html">Privacy policy</a></p>
+	</div>
+</footer>

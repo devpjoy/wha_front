@@ -1,0 +1,349 @@
+/* =================================================================
+ * product.css — 상품 상세 (피그마 기획안 Shop-PDP 1920 · Shop-PDP-mobile 850, WBS 2.4.6)
+ * PC 는 기획안 값 그대로 (사진 749 + 간격 50 + 정보 471 = 1270), 모바일(899px 이하)은 850 폭 값 × 100vw / 850
+ * ================================================================= */
+
+/* ---- ① 사진 · 상품 정보 ---- */
+
+.pdp-top {
+	display: grid;
+	grid-template-columns: 749fr 471fr;
+	column-gap: 50px;
+	align-items: start;
+	max-width: calc(1270px + var(--page-margin) * 2);
+	margin-block-start: 16px;
+}
+/* 기획안 헤더(118)를 쓰는 넓은 화면 : 사진 상자가 헤더 바로 아래 (Shop-PDP Image-Box y 118) */
+@media (min-width: 1280px) { .pdp-top { margin-block-start: 0; } }
+
+/* 사진 : 왼쪽 작은 사진 132×132 (간격 7) · 큰 사진 상자 600×600 (모서리 33, 안쪽 사진 525 · 모서리 25) */
+.pdp-gallery { display: grid; grid-template-columns: 132fr 600fr; column-gap: 17px; align-items: start; }
+.pdp-gallery__thumbs {
+	grid-column: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	max-height: 600px;
+	margin: 24px 0 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+	scrollbar-width: none;
+}
+.pdp-gallery__thumbs::-webkit-scrollbar { display: none; }
+.pdp-gallery__thumbs button {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1;
+	padding: 0;
+	border: 0;
+	border-radius: 13px;
+	overflow: hidden;
+	background: #c4c4c4;
+	cursor: pointer;
+}
+.pdp-gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: opacity .2s var(--ease); }
+/* 기획안 : 작은 사진 위에 검정 20%. 지금 보는 사진은 밝게 */
+.pdp-gallery__thumbs button { position: relative; }
+.pdp-gallery__thumbs button::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); transition: opacity .2s var(--ease); }
+.pdp-gallery__thumbs button[aria-current="true"]::after,
+.pdp-gallery__thumbs button:hover::after { opacity: 0; }
+.pdp-gallery__thumbs button[aria-current="true"] img { opacity: 1; }
+
+.pdp-gallery__main {
+	grid-column: 2;
+	aspect-ratio: 1;
+	padding: 6.25%;                     /* 37.5 / 600 */
+	border-radius: 33px;
+	background: var(--surface);
+}
+.pdp-gallery__main img { width: 100%; height: 100%; object-fit: cover; border-radius: 25px; background: #c4c4c4; }
+
+/* 정보 : 태그 → 상품명 → 별점 → 가격 → 설명 → 재고 임박 → 담기 */
+.pdp-info { padding-top: 37px; }
+.pdp-info__tags { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--fg); }
+.pdp-info__tags a:hover { color: var(--brand); }
+.pdp-info__title {
+	margin: 9px 0 0;
+	font-family: var(--font-point);
+	font-weight: 800;
+	font-size: 45px;
+	line-height: normal;
+	color: #000;
+	text-transform: capitalize;
+}
+
+/* 별점 : 기획안 별 5개(105×21) 를 평균만큼 칠한다 */
+.pdp-rating { display: inline-flex; align-items: center; gap: 12px; height: 21px; margin-top: 20px; line-height: 21px; font-family: var(--font-body); font-size: 16px; color: var(--fg); }
+.pdp-rating[hidden] { display: none; }
+.pdp-rating:hover .pdp-rating__text { text-decoration: underline; }
+.pdp-rating__stars { position: relative; display: inline-block; flex: none; width: 105px; height: 21px; }
+/* 빈 별 : 같은 별을 회색으로 */
+.pdp-rating__stars::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("../img/efilow/pdp-rating.svg") left center / 105px 21px no-repeat;
+	filter: grayscale(1);
+	opacity: .3;
+}
+.pdp-rating__fill {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	overflow: hidden;
+	background: url("../img/efilow/pdp-rating.svg") left center / 105px 21px no-repeat;
+}
+.pdp-rating__stars--sm { width: 84px; height: 17px; }
+.pdp-rating__stars--sm::before, .pdp-rating__stars--sm .pdp-rating__fill { background-size: 84px 17px; }
+
+.pdp-price { display: flex; align-items: baseline; gap: 25px; margin: 20px 0 0; }
+.pdp-price__origin { font-family: var(--font-body); font-size: 25px; color: var(--fg-subtle); }
+.pdp-price__origin[hidden] { display: none; }
+.pdp-price__now { font-family: var(--font-point); font-weight: 800; font-size: 45px; line-height: normal; color: var(--brand); }
+
+.pdp-info__desc { margin: 27px 0 0; font-family: var(--font-body); font-size: 18px; line-height: 24px; color: var(--fg); white-space: pre-line; }
+.pdp-info__desc:empty { display: none; }
+.pdp-info .notice { margin-top: 16px; }
+
+/* 옵션 (두 개 이상일 때만) */
+.pdp-options { margin-top: 24px; }
+.pdp-options[hidden] { display: none; }
+.pdp-options__label { display: block; margin-bottom: 8px; font-family: var(--font-body); font-size: 14px; color: var(--fg-muted); }
+.pdp-options__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.pdp-option { position: relative; cursor: pointer; }
+.pdp-option input { position: absolute; opacity: 0; }
+.pdp-option span {
+	display: inline-flex;
+	align-items: center;
+	height: 40px;
+	padding-inline: 18px;
+	border: 1px solid var(--border);
+	border-radius: 26px;
+	font-family: var(--font-body);
+	font-size: 15px;
+	color: var(--fg);
+}
+.pdp-option input:checked + span { border-color: var(--brand); color: var(--brand); }
+.pdp-option input:disabled + span { color: var(--fg-subtle); text-decoration: line-through; cursor: default; }
+.pdp-option input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* 재고 임박 : 문구 + 막대 467×4 (회색 #d9d9d9 위 주황) */
+.pdp-stock { margin-top: 36px; }
+.pdp-stock[hidden] { display: none; }
+.pdp-stock__text { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--fg); }
+.pdp-stock__bar { height: 4px; margin-top: 9px; background: #d9d9d9; }
+.pdp-stock__bar span { display: block; height: 100%; background: var(--brand); transition: width .3s var(--ease); }
+
+/* 담기 줄 : 수량 109 · Add To Cart 284 · 찜 50 (간격 14, 높이 50, 모서리 26) / 아래 Buy Now 468 */
+.pdp-actions { display: flex; gap: 14px; margin-top: 20px; }
+.pdp-qty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 109px;
+	height: 50px;
+	border: 1px solid var(--brand);
+	border-radius: 26px;
+	background: #fff;
+}
+.pdp-qty button { width: 32px; height: 100%; padding: 0; border: 0; background: none; font-family: var(--font-body); font-size: 18px; color: var(--brand); cursor: pointer; }
+.pdp-qty input {
+	width: 28px;
+	border: 0;
+	background: none;
+	font-family: var(--font-body);
+	font-size: 18px;
+	color: var(--brand);
+	text-align: center;
+	-moz-appearance: textfield;
+}
+.pdp-qty input::-webkit-outer-spin-button, .pdp-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pdp-actions__add {
+	flex: 1 1 284px;
+	height: 50px;
+	border: 0;
+	border-radius: 26px;
+	background: var(--brand);
+	font-family: var(--font-body);
+	font-size: 18px;
+	color: #fff;
+	cursor: pointer;
+	transition: background-color .2s var(--ease);
+}
+.pdp-actions__add:hover { background: var(--brand-hover); }
+.pdp-actions__add:disabled { background: var(--fg-subtle); cursor: default; }
+.pdp-like {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 50px;
+	height: 50px;
+	padding: 0;
+	border: 1px solid var(--brand);
+	border-radius: 26px;
+	background: #fff;
+	cursor: pointer;
+}
+.pdp-like svg { width: 20px; height: 20px; fill: none; stroke: var(--brand); stroke-width: 1.8; }
+.pdp-like img { display: none; width: 20px; height: 20px; }
+.pdp-like.is-liked svg { display: none; }
+.pdp-like.is-liked img { display: block; }
+.pdp-buy {
+	display: block;
+	width: 100%;
+	height: 50px;
+	margin-top: 9px;
+	border: 1px solid var(--brand);
+	border-radius: 26px;
+	background: #fff;
+	font-family: var(--font-body);
+	font-size: 18px;
+	color: var(--brand);
+	cursor: pointer;
+	transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.pdp-buy:hover { background: var(--brand); color: #fff; }
+.pdp-buy:disabled { border-color: var(--fg-subtle); color: var(--fg-subtle); background: #fff; cursor: default; }
+
+/* ---- ② 사용법 안내 슬라이드 : 크림 띠 높이 750, 이미지 1160×476 (위 128 · 모서리 30), 다음 장 간격 29 · 흐리게 50% ---- */
+
+.pdp-usage {
+	--sw: min(1160px, calc(100vw - var(--page-margin) * 2 - 100px));
+	margin-block-start: 157px;
+	padding-block: 128px 146px;
+	overflow: hidden;
+	background: var(--efilow-cream);
+}
+.pdp-usage[hidden] { display: none; }
+.pdp-usage__viewport { position: relative; }
+.pdp-usage__track {
+	display: flex;
+	gap: 29px;
+	margin: 0 0 0 calc((100% - var(--sw)) / 2);
+	padding: 0;
+	list-style: none;
+	transition: transform .45s var(--ease);
+}
+.pdp-usage__slide { flex: 0 0 var(--sw); aspect-ratio: 1160 / 476; overflow: hidden; border-radius: 30px; background: #d9d9d9; opacity: .5; transition: opacity .3s var(--ease); }
+.pdp-usage__slide.is-active { opacity: 1; }
+.pdp-usage__slide img { width: 100%; height: 100%; object-fit: cover; }
+/* 화살표 40×40 : 이전은 이미지 왼쪽 끝에서 23 바깥, 다음은 오른쪽 끝에서 22 바깥 */
+.pdp-usage__arrow {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 1;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	background: none;
+	line-height: 0;
+	cursor: pointer;
+}
+.pdp-usage__arrow[hidden] { display: none; }
+.pdp-usage__arrow img { width: 40px; height: 40px; }
+.pdp-usage__arrow--prev { left: calc(50% - var(--sw) / 2 - 23px); }
+.pdp-usage__arrow--prev img { transform: rotate(180deg); }   /* 기획안도 같은 화살표를 뒤집어 쓴다 */
+.pdp-usage__arrow--next { left: calc(50% + var(--sw) / 2 + 22px); }
+
+/* ---- ③ 후기 (기획안에 없어 사이트 디자인에 맞춰 추가) ---- */
+
+.pdp-reviews { max-width: calc(1270px + var(--page-margin) * 2); margin-block-start: 120px; }
+.pdp-reviews__title {
+	margin: 0 0 40px;
+	font-family: var(--font-point);
+	font-weight: 800;
+	font-size: 45px;
+	line-height: normal;
+	color: #14160d;
+	text-align: center;
+}
+.pdp-reviews__title span { font-family: var(--font-body); font-weight: 400; font-size: 20px; color: var(--fg-subtle); }
+.pdp-reviews__list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.review { padding: 28px 32px; border-radius: 33px; background: var(--surface); }
+.review__head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.review__who { font-family: var(--font-body); font-weight: 600; font-size: 15px; color: var(--fg); }
+.review__when { font-family: var(--font-body); font-size: 13px; color: var(--fg-subtle); }
+.review__body { margin: 12px 0 0; font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--fg); white-space: pre-wrap; }
+.review__photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.review__photos img { width: 88px; height: 88px; object-fit: cover; border-radius: 13px; }
+.review__reply { margin-top: 16px; padding: 16px 20px; border-left: 3px solid var(--brand); border-radius: 0 13px 13px 0; background: #fff; }
+.review__reply-who { margin: 0; font-family: var(--font-body); font-weight: 600; font-size: 13px; color: var(--brand); }
+.review__reply .review__body { margin-top: 6px; font-size: 15px; }
+.pdp-reviews__empty { margin: 0; padding: 40px 20px; border-radius: 33px; background: var(--surface); font-family: var(--font-body); color: var(--fg-muted); text-align: center; }
+.pdp-reviews__empty a { color: var(--brand); text-decoration: underline; }
+.pdp-reviews__more { margin-top: 24px; text-align: center; }
+
+/* ---- ④ 브랜드 가치 : 위 176, 아래(푸터까지) 176 ---- */
+.pdp .home-values { margin-block-start: 176px; padding-block-end: 56px; }
+
+/* ---- 중간 폭 ---- */
+@media (max-width: 1199px) and (min-width: 900px) {
+	.pdp-top { column-gap: 32px; }
+	.pdp-info__title, .pdp-price__now { font-size: 36px; }
+}
+
+/* =================================================================
+ * 모바일 (기획안 Shop-PDP-mobile 850 폭) : 값 × 100vw / 850
+ * 큰 사진 700×700 → 작은 사진 4장 가로 (142.6) → 정보 → 사용법 슬라이드 700×480
+ * ================================================================= */
+@media (max-width: 899px) {
+	.pdp-top { display: block; margin-top: calc(16 * 100vw / 850); padding-inline: calc(75 * 100vw / 850); }
+	/* align-items: stretch : PC 의 start 가 남아 있으면 작은 사진 줄이 사진 개수만큼 늘어나 화면 밖으로 나간다 (5장일 때 가로 스크롤 생김).
+	   늘여서 화면 폭에 맞추면 기획안처럼 4장이 딱 보이고, 5장째부터는 줄 안에서 옆으로 넘겨 본다 */
+	.pdp-gallery { display: flex; flex-direction: column; align-items: stretch; }
+	.pdp-gallery__main { order: 0; width: 100%; padding: 6.33%; border-radius: calc(33 * 100vw / 850); }
+	.pdp-gallery__main img { border-radius: calc(25 * 100vw / 850); }
+	.pdp-gallery__thumbs {
+		order: 1;
+		flex-direction: row;
+		gap: calc(14 * 100vw / 850);
+		max-height: none;
+		min-width: 0;
+		margin: calc(15 * 100vw / 850) calc(44 * 100vw / 850) 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+	.pdp-gallery__thumbs li { flex: 0 0 calc(142.6 * 100vw / 850); }
+	.pdp-gallery__thumbs button { border-radius: calc(13 * 100vw / 850); }
+
+	.pdp-info { padding: calc(44 * 100vw / 850) calc(48 * 100vw / 850) 0; }
+	.pdp-info__tags { font-size: max(12px, calc(16 * 100vw / 850)); line-height: 1.5; }
+	.pdp-info__title { margin-top: calc(9 * 100vw / 850); font-size: max(22px, calc(45 * 100vw / 850)); }
+	.pdp-rating { margin-top: calc(20 * 100vw / 850); font-size: max(12px, calc(16 * 100vw / 850)); }
+	.pdp-price { margin-top: calc(20 * 100vw / 850); gap: calc(25 * 100vw / 850); }
+	.pdp-price__origin { font-size: max(15px, calc(25 * 100vw / 850)); }
+	.pdp-price__now { font-size: max(24px, calc(45 * 100vw / 850)); }
+	.pdp-info__desc { margin-top: calc(27 * 100vw / 850); font-size: max(14px, calc(18 * 100vw / 850)); line-height: 1.4; }
+	.pdp-stock { margin-top: calc(27 * 100vw / 850); }
+	.pdp-stock__text { font-size: max(13px, calc(16 * 100vw / 850)); }
+	.pdp-actions { gap: calc(14 * 100vw / 850); margin-top: calc(20 * 100vw / 850); }
+	.pdp-qty, .pdp-actions__add, .pdp-like, .pdp-buy { height: max(42px, calc(50 * 100vw / 850)); }
+	.pdp-qty { flex-basis: max(92px, calc(109 * 100vw / 850)); }
+	.pdp-like { flex-basis: max(42px, calc(50 * 100vw / 850)); }
+	.pdp-actions__add, .pdp-buy, .pdp-qty button, .pdp-qty input { font-size: max(14px, calc(18 * 100vw / 850)); }
+
+	/* 사용법 : 띠 높이 600, 이미지 700×480 (위 60), 다음 장 간격 31 */
+	.pdp-usage {
+		--sw: calc(700 * 100vw / 850);
+		margin-block-start: calc(122 * 100vw / 850);
+		padding-block: calc(60 * 100vw / 850);
+	}
+	.pdp-usage__track { gap: calc(31 * 100vw / 850); }
+	/* 기획안 모바일은 모바일 전용 이미지(700×480)를 쓰지만, 관리자는 PC용 가로 이미지(1160×476) 하나만 올린다.
+	   700:480 칸에 꽉 채우면 양옆 글자가 잘려서, 모바일도 PC 이미지 비율 그대로 전체를 보여준다 */
+	.pdp-usage__slide { aspect-ratio: 1160 / 476; border-radius: calc(30 * 100vw / 850); }
+	.pdp-usage__arrow { width: max(28px, calc(40 * 100vw / 850)); height: max(28px, calc(40 * 100vw / 850)); }
+	.pdp-usage__arrow img { width: 100%; height: 100%; }
+	.pdp-usage__arrow--prev { left: calc(55 * 100vw / 850); }
+	.pdp-usage__arrow--next { left: calc(755 * 100vw / 850); }
+
+	.pdp-reviews { margin-block-start: calc(110 * 100vw / 850); }
+	.pdp-reviews__title { margin-bottom: 24px; font-size: max(24px, calc(45 * 100vw / 850)); }
+	.review { padding: 20px; border-radius: 22px; }
+	.review__body { font-size: 14px; }
+	.pdp .home-values { margin-block-start: calc(110 * 100vw / 850); padding-block-end: 0; }
+}

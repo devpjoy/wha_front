@@ -1,0 +1,26 @@
+/* shop.html 전용 — 상품 목록 (피그마 기획안 "Shop" · "Shop-mobile", WBS 2.4.5)
+   기획안 PC 기준 : 배너 1303×300 (모서리 45) · 경로 "Shop / All" · 카드 314×442 4열 (가로 간격 8, 세로 간격 40)
+   모바일 기준 : 배너 700×450 · 카드 2열 */
+
+/* ---- 경로 "Shop / All" ---- */
+
+.shop-crumb {
+	margin-block: clamp(48px, 8vw, 150px) 38px;
+	font-family: var(--font-body);
+	font-size: 20px;
+	line-height: 35px;
+	color: var(--fg-subtle);
+}
+.shop-crumb a:hover { color: var(--fg); }
+
+/* 더 보기 */
+.shop-more {
+	display: flex;
+	justify-content: center;
+	margin-block: var(--sp-xl) var(--sp-section);
+}
+
+/* ---- 작은 화면 : 카드 2열이라 글자를 줄인다 ---- */
+@media (max-width: 599px) {
+	.shop-crumb { font-size: 16px; line-height: 28px; text-align: center; }   /* 기획안 Shop-mobile : 가운데 (298~558 / 850) */
+}

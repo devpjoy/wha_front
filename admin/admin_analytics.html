@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="../favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<meta name="robots" content="noindex, nofollow">
+	<title>통계 분석 · efilow 관리자</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="../css/base.css?v=20261103">
+	<link rel="stylesheet" href="../css/admin.css?v=20261116">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="../js/admin.js" defer></script>
+</head>
+<body class="admin" data-nav="admin_analytics.html" data-crumb="통계 분석">
+
+<div class="admin-shell">
+	<th:block th:replace="~{component/admin-side}" />
+
+	<div class="admin-main">
+		<header class="admin-top">
+			<button type="button" class="admin-burger" data-side-open aria-label="메뉴 열기">
+				<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+					<path d="M1 1h16M1 7h16M1 13h16"/>
+				</svg>
+			</button>
+
+			<p class="admin-top__crumb">
+				<a href="admin_main.html">efilow</a> / <span data-crumb-slot>운영 개요</span>
+			</p>
+
+			<div class="admin-top__right">
+				<a class="btn-a btn-a--sm" href="../index.html" target="_blank" rel="noopener">스토어 보기 &#8599;</a>
+				<!-- 알림: 서버에 쇼핑몰용 알림 기능이 없어 숨겨 둔다.
+				     (alarm 리소스는 다른 프로젝트용이라 여기 쓸 수 없다) -->
+				<!-- 로그인한 관리자 이름. js/admin.js 가 토큰의 회원번호로 조회해 채운다 -->
+				<a class="admin-top__me" href="admin_mypage.html" data-admin-me title="내 계정">&mdash;</a>
+			</div>
+		</header>
+
+		<main class="admin-body">
+			<div class="admin-head">
+				<div>
+					<h1 class="admin-head__title">통계 분석</h1>
+					<p class="admin-head__desc">매출, 접속과 구매 전환의 흐름을 살펴보세요.</p>
+				</div>
+
+			</div>
+			<!-- 매출 통계 : GET /api/stats/sales?sdate=&fdate=&unit=day|month (관리자)
+			     결제된 주문(결제 기록이 있는 주문)을 주문일 기준으로 센다. 방문자 · 전환율은 아래 Google Analytics 카드. -->
+			<section class="card-a">
+				<form class="filters__row" data-stats-form style="margin:0">
+					<div class="f" style="margin:0">
+						<span class="f__label">빠른 선택</span>
+						<div class="choices" data-quick>
+							<button class="btn-a btn-a--sm" type="button" data-range="7">7일</button>
+							<button class="btn-a btn-a--sm btn-a--primary" type="button" data-range="30">30일</button>
+							<button class="btn-a btn-a--sm" type="button" data-range="90">90일</button>
+							<button class="btn-a btn-a--sm" type="button" data-range="month">이번 달</button>
+							<button class="btn-a btn-a--sm" type="button" data-range="year">올해(월별)</button>
+						</div>
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="stats_sdate">기간</label>
+						<input class="in" id="stats_sdate" type="date">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="stats_fdate">~</label>
+						<input class="in" id="stats_fdate" type="date">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="stats_unit">묶음</label>
+						<select class="sel" id="stats_unit">
+							<option value="day">일별</option>
+							<option value="month">월별</option>
+						</select>
+					</div>
+					<div class="filters__btns">
+						<button class="btn-a btn-a--primary" type="submit">조회</button>
+					</div>
+				</form>
+			</section>
+
+			<div class="grid-a grid-a--3" style="margin-block-start:var(--admin-gap)">
+				<div class="kpi kpi--brand">
+					<p class="kpi__label">결제 금액</p>
+					<p class="kpi__value" data-s="revenue">&mdash;</p>
+					<p class="kpi__delta kpi__delta--flat" data-s="net">&mdash;</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">결제된 주문</p>
+					<p class="kpi__value" data-s="orders">&mdash;</p>
+					<p class="kpi__delta kpi__delta--flat" data-s="aov">&mdash;</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">환불 금액</p>
+					<p class="kpi__value" data-s="refund">&mdash;</p>
+					<p class="kpi__delta kpi__delta--flat" data-s="refundCount">&mdash;</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">하루 평균 결제 금액</p>
+					<p class="kpi__value" data-s="perDay">&mdash;</p>
+					<p class="kpi__delta kpi__delta--flat" data-s="days">&mdash;</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">신규 회원</p>
+					<p class="kpi__value" data-s="members">&mdash;</p>
+					<p class="kpi__delta kpi__delta--flat">기간 안에 가입</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">환불률</p>
+					<p class="kpi__value" data-s="refundRate">&mdash;</p>
+					<p class="kpi__delta kpi__delta--flat">환불 금액 / 결제 금액</p>
+				</div>
+			</div>
+
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<div class="card-a__head">
+					<h2 class="card-a__title">결제 금액 추이 <span class="f__help" data-chart-unit></span></h2>
+					<div class="card-a__tools"><button class="btn-a btn-a--sm" type="button" data-table-toggle>표로 보기</button></div>
+				</div>
+				<p class="f__help" data-chart-empty hidden>이 기간에 결제된 주문이 없습니다.</p>
+				<!-- 막대에 마우스를 올리면 그날(달)의 결제 금액 · 주문 수 · 환불이 보인다 -->
+				<div class="barv barv--stats" data-chart role="img" aria-label="기간별 결제 금액 막대 그래프"></div>
+				<div class="table-wrap" data-chart-table hidden style="margin-block-start:var(--sp-md)">
+					<table class="table-a">
+						<thead><tr><th>기간</th><th class="num">결제 금액</th><th class="num">주문</th><th class="num">환불</th></tr></thead>
+						<tbody data-chart-rows></tbody>
+					</table>
+				</div>
+			</section>
+
+			<div class="grid-a grid-a--2" style="margin-block-start:var(--admin-gap)">
+				<section class="card-a">
+					<div class="card-a__head"><h2 class="card-a__title">잘 팔린 상품 TOP 10</h2></div>
+					<p class="f__help" style="margin-block-end:var(--sp-sm)">판매 금액 순 (배송비 제외, 환불 · 반품 주문 제외)</p>
+					<div class="barh barh--stats" data-top-products></div>
+				</section>
+				<section class="card-a">
+					<div class="card-a__head"><h2 class="card-a__title">카테고리별 판매</h2></div>
+					<p class="f__help" style="margin-block-end:var(--sp-sm)">판매 금액과 비중 (배송비 제외, 환불 · 반품 주문 제외)</p>
+					<div class="barh barh--stats" data-categories></div>
+				</section>
+			</div>
+
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<div class="card-a__head"><h2 class="card-a__title">방문자 · 유입 경로 · 전환율</h2></div>
+				<p class="admin-head__desc">
+					방문자 수, 어디서 들어왔는지(구글 · 인스타그램 등), 나라 · 기기, 구매 전환율은 <b>Google Analytics(GA4)</b>에서 봅니다.
+					쇼핑몰 고객 화면의 방문은 efilow GA4 속성(측정 ID <code>G-V18WJNCKPE</code>)에 기록되고, 관리자 화면 방문은 집계하지 않습니다.
+				</p>
+				<a class="btn-a btn-a--primary" href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" style="margin-block-start:var(--sp-sm)">Google Analytics 열기 &#8599;</a>
+			</section>
+
+			<p class="hint">결제 금액은 결제된 주문의 총액(배송비 포함, 나중에 환불된 주문 포함)을 <b>결제일</b> 기준으로 더한 값이고, 순매출은 거기서 환불된 금액을 뺀 값입니다. 환불은 언제 환불했든 원래 결제일에 잡힙니다. 결제 전 주문 · 결제 전 취소는 세지 않습니다. 대시보드 · 결제 내역 화면의 합계도 같은 기준입니다.</p>
+
+			<!-- 막대 위 설명 상자 -->
+			<div class="stats-tip" data-tip hidden></div>
+
+			<style>
+			/* 이 화면의 막대 그래프 : 기간이 길어도 한 줄에 들어가게 막대 사이를 좁힌다 */
+			.barv--stats { gap: 3px; height: 240px; position: relative; grid-auto-columns: minmax(0, 1fr); }
+			.barv--stats .barv__col { gap: 8px; cursor: default; min-width: 0; }
+			.barv--stats .barv__bar { width: 100%; max-width: 40px; border-radius: 4px 4px 0 0; background: var(--brand); }
+			.barv--stats .barv__col:hover .barv__bar,
+			.barv--stats .barv__col:focus .barv__bar { opacity: 0.75; }
+			/* 날짜 글자는 칸보다 넓어도 칸 너비를 늘리지 않게 (폭이 좁으면 막대가 화면 밖으로 밀리던 문제) */
+			.barv--stats .barv__tick { font-size: 11px; white-space: nowrap; min-height: 14px; width: 0; overflow: visible; display: flex; justify-content: center; }
+			.barv--stats .barv__bar.is-zero { background: var(--tint); }
+			.stats-tip {
+				position: fixed; z-index: 50; pointer-events: none;
+				padding: 8px 10px; border-radius: 8px; font-size: 12px; line-height: 1.6;
+				background: var(--fg); color: var(--bg); box-shadow: var(--shadow); white-space: nowrap;
+			}
+			.barh--stats .barh__row { grid-template-columns: minmax(0, 160px) minmax(0, 1fr) auto; }
+			.barh--stats .barh__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+			.barh--stats .barh__fill { background: var(--brand); }
+			/* 나란히 놓인 카드끼리는 위 여백(.card-a + .card-a)을 주지 않는다 */
+			.grid-a > .card-a + .card-a { margin-block-start: 0; }
+			</style>
+		</main>
+	</div>
+</div>
+
+
+<!-- 서버 주소·토큰 처리 (admin_guard.js 가 이 파일의 함수를 쓴다) -->
+<script src="../assets/default/custom.js"></script>
+<!-- 로그인·관리자 권한 확인. custom.js 다음에 와야 한다 -->
+<script src="../js/admin_guard.js"></script>
+
+<script>
+/* ============================================================================
+   통계 분석 — 서버 연동 (GET /api/stats/sales, 관리자)
+     summary     orders · revenue · refund · refunds(410 건수) · returns(520 건수) · newMembers
+     series      [{ label, orders, revenue, refund }]  일별(2026-10-11) 또는 월별(2026-10)
+     topProducts [{ productId, title, qty, revenue }]  categories [{ cate, qty, revenue }]
+   카테고리 이름은 GET /api/category/list 로 바꾼다.
+   ============================================================================ */
+var categoryNames = {};
+
+$(document).ready(function () {
+	set_range("30");
+	load_category_names(search_stats);
+});
+
+function money(v) { return usd(Math.round(Number(v || 0))); }
+
+/* 빠른 선택 → 기간 · 묶음 칸 채우기 */
+function set_range(r) {
+	let f = new Date(), s = new Date();
+	let unit = "day";
+	if (r === "month") { s = new Date(f.getFullYear(), f.getMonth(), 1); }
+	else if (r === "year") { s = new Date(f.getFullYear(), 0, 1); unit = "month"; }
+	else { s.setDate(f.getDate() - (Number(r) - 1)); }
+	$("#stats_sdate").val(dateToStringFormat(s));
+	$("#stats_fdate").val(dateToStringFormat(f));
+	$("#stats_unit").val(unit);
+	$("[data-range]").removeClass("btn-a--primary").filter('[data-range="' + r + '"]').addClass("btn-a--primary");
+}
+
+function load_category_names(done) {
+	let _data = new Map();
+	_data.url  = "/api/category/list";
+	_data.type = "GET";
+	_data.success = function (list) {
+		(list || []).forEach(function (c) { categoryNames[c.code] = c.title; });
+		done();
+	};
+	_data.error = function () { done(); };
+	func_ajax(_data);
+}
+
+/* ── ① 조회 ──────────────────────────────────────────────────────────────── */
+function search_stats() {
+	let _data = new Map();
+	_data.url  = "/api/stats/sales";
+	_data.type = "GET";
+	_data.param = { sdate: $("#stats_sdate").val(), fdate: $("#stats_fdate").val(), unit: $("#stats_unit").val() };
+	_data.success = function (d) {
+		draw_summary(d);
+		draw_series(d);
+		draw_items($("[data-top-products]"), d.topProducts || [], function (x) { return x.title || ("상품 #" + x.productId); }, "판매된 상품이 없습니다.");
+		draw_items($("[data-categories]"), d.categories || [], function (x) { return categoryNames[x.cate] || ("카테고리 " + x.cate); }, "판매된 상품이 없습니다.", true);
+	};
+	_data.error = function () { TMA.toast("통계를 불러오지 못했습니다. 기간(일별 최대 1년)과 로그인 상태를 확인하세요."); };
+	func_ajax(_data);
+}
+
+/* ── ② 요약 카드 ─────────────────────────────────────────────────────────── */
+function draw_summary(d) {
+	let s = d.summary || {};
+	let revenue = Number(s.revenue || 0), refund = Number(s.refund || 0), orders = Number(s.orders || 0);
+	let days = Math.round((new Date(d.fdate) - new Date(d.sdate)) / 86400000) + 1;
+	$('[data-s="revenue"]').text(money(revenue));
+	$('[data-s="net"]').text("순매출 " + money(revenue - refund) + " (환불 제외)");
+	$('[data-s="orders"]').text(numberWithCommas(orders) + "건");
+	$('[data-s="aov"]').text("객단가 " + (orders > 0 ? money(revenue / orders) : "—"));
+	$('[data-s="refund"]').text(money(refund));
+	$('[data-s="refundCount"]').text("결제 취소 " + numberWithCommas(s.refunds || 0) + "건 · 반품 " + numberWithCommas(s.returns || 0) + "건");
+	$('[data-s="perDay"]').text(money(days > 0 ? revenue / days : 0));
+	$('[data-s="days"]').text(d.sdate + " ~ " + d.fdate + " (" + days + "일)");
+	$('[data-s="members"]').text(numberWithCommas(s.newMembers || 0) + "명");
+	$('[data-s="refundRate"]').text(revenue > 0 ? (refund / revenue * 100).toFixed(1) + "%" : "—");
+}
+
+/* ── ③ 기간별 막대 : 빈 날(달)도 0 으로 채워 칸을 맞춘다 ───────────────────── */
+function period_labels(sdate, fdate, unit) {
+	let out = [], cur = new Date(sdate + "T00:00:00"), end = new Date(fdate + "T00:00:00");
+	if (unit === "month") {
+		cur = new Date(cur.getFullYear(), cur.getMonth(), 1);
+		while (cur <= end) { out.push(cur.getFullYear() + "-" + String(cur.getMonth() + 1).padStart(2, "0")); cur.setMonth(cur.getMonth() + 1); }
+	} else {
+		while (cur <= end) { out.push(dateToStringFormat(cur)); cur.setDate(cur.getDate() + 1); }
+	}
+	return out;
+}
+
+function draw_series(d) {
+	let byLabel = {};
+	(d.series || []).forEach(function (r) { byLabel[r.label] = r; });
+	let labels = period_labels(d.sdate, d.fdate, d.unit);
+	let rows = labels.map(function (l) { return byLabel[l] || { label: l, orders: 0, revenue: 0, refund: 0 }; });
+	let max = Math.max.apply(null, rows.map(function (r) { return Number(r.revenue || 0); }).concat([0]));
+	// 눈금 글자는 넓은 화면 12개, 좁은 화면 5개쯤만
+	let every = Math.max(1, Math.ceil(rows.length / ($("[data-chart]").width() < 600 ? 5 : 12)));
+
+	$("[data-chart-unit]").text(d.unit === "month" ? "(월별)" : "(일별)");
+	$("[data-chart-empty]").prop("hidden", max > 0);
+	let $chart = $("[data-chart]").empty();
+	let $tb = $("[data-chart-rows]").empty();
+	rows.forEach(function (r, i) {
+		let v = Number(r.revenue || 0);
+		let pct = max > 0 ? Math.max(v / max * 100, v > 0 ? 2 : 0.5) : 0.5;
+		let tip = r.label + "\n결제 금액 " + money(v) + "\n주문 " + numberWithCommas(r.orders || 0) + "건" +
+		          (Number(r.refund || 0) > 0 ? "\n환불 " + money(r.refund) : "");
+		let $col = $('<div class="barv__col" tabindex="0">').attr({ "data-tip-text": tip, "aria-label": tip.replace(/\n/g, ", ") });
+		$col.append($('<span class="barv__bar">').toggleClass("is-zero", v === 0).css("height", pct + "%"));
+		let tick = (i % every === 0 || i === rows.length - 1) ? (d.unit === "month" ? r.label : r.label.substring(5).replace("-", "/")) : "";
+		$col.append($('<span class="barv__tick">').text(tick));
+		$chart.append($col);
+		$tb.append($("<tr>").append($("<td>").text(r.label))
+			.append($('<td class="num">').text(money(v)))
+			.append($('<td class="num">').text(numberWithCommas(r.orders || 0)))
+			.append($('<td class="num">').text(Number(r.refund || 0) > 0 ? money(r.refund) : "—")));
+	});
+}
+
+/* ── ④ 상품 · 카테고리 가로 막대 (판매 금액 순) ──────────────────────────── */
+function draw_items($box, list, nameOf, emptyText, share) {
+	$box.empty();
+	if (list.length === 0) { $box.append($('<p class="f__help">').text(emptyText)); return; }
+	let max = Math.max.apply(null, list.map(function (x) { return Number(x.revenue || 0); }));
+	let total = list.reduce(function (a, x) { return a + Number(x.revenue || 0); }, 0);
+	list.forEach(function (x) {
+		let v = Number(x.revenue || 0);
+		let name = nameOf(x);
+		let val = money(v) + " · " + numberWithCommas(x.qty || 0) + "개" + (share && total > 0 ? " · " + Math.round(v / total * 100) + "%" : "");
+		$box.append($('<div class="barh__row">').attr("title", name + " — " + val)
+			.append($('<span class="barh__name">').text(name))
+			.append($('<span class="barh__track">').append($('<span class="barh__fill">').css("width", (max > 0 ? Math.max(v / max * 100, 2) : 0) + "%")))
+			.append($('<span class="barh__val">').text(val)));
+	});
+}
+
+/* ── ⑤ 화면 조작 연결 ───────────────────────────────────────────────────── */
+$(function () {
+	$(document).on("click", "[data-range]", function () { set_range($(this).attr("data-range")); search_stats(); });
+	$(document).on("submit", "[data-stats-form]", function (e) {
+		e.preventDefault();
+		$("[data-range]").removeClass("btn-a--primary");
+		search_stats();
+	});
+	$(document).on("click", "[data-table-toggle]", function () {
+		let $t = $("[data-chart-table]");
+		$t.prop("hidden", !$t.prop("hidden"));
+		$(this).text($t.prop("hidden") ? "표로 보기" : "표 닫기");
+	});
+
+	// 막대 설명 상자 (마우스 · 키보드 포커스)
+	let $tip = $("[data-tip]");
+	function showTip(el, x, y) {
+		$tip.text($(el).attr("data-tip-text")).css("white-space", "pre").prop("hidden", false);
+		let w = $tip.outerWidth();
+		$tip.css({ left: Math.min(x + 12, window.innerWidth - w - 8) + "px", top: (y - $tip.outerHeight() - 12) + "px" });
+	}
+	$(document).on("mousemove", "[data-chart] .barv__col", function (e) { showTip(this, e.clientX, e.clientY); });
+	$(document).on("focus", "[data-chart] .barv__col", function () {
+		let r = this.getBoundingClientRect(); showTip(this, r.left, r.top);
+	});
+	$(document).on("mouseleave blur", "[data-chart] .barv__col", function () { $tip.prop("hidden", true); });
+});
+</script>
+
+</body>
+</html>

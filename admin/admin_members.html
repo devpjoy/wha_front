@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="../favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<meta name="robots" content="noindex, nofollow">
+	<title>회원 관리 · efilow 관리자</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="../css/base.css?v=20261103">
+	<link rel="stylesheet" href="../css/admin.css?v=20261116">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="../js/admin.js" defer></script>
+	<!-- 서버 연동: 목록 한 줄을 찍어내는 템플릿 엔진 -->
+	<script src="../assets/default/handlebars.min.js"></script>
+</head>
+<body class="admin" data-nav="admin_members.html" data-crumb="회원 관리">
+
+<!-- ============================================================================
+     [서버연동 1] 회원 목록 한 줄(<tr>)의 틀. {{id}} 자리에 서버 값이 꽂힌다.
+     ============================================================================ -->
+<script id="list_info_user" type="text/x-handlebars-template">
+	{{#resultData_user}}
+	<tr>
+		<td>M-{{id}} · {{txt name}}</td>
+		<!-- 예전 가입자는 email 칸이 비어 있어서 아이디(=이메일)로 대신 보여준다 -->
+		<td>{{#if email}}{{email}}{{else}}{{txt username}}{{/if}}</td>
+		<!-- 1000, 3400 같은 코드가 아래 select 의 글자로 자동 치환된다 -->
+		<td><font class="font_user_rfrom_{{rfrom}}">{{rfrom}}</font></td>
+		<td>{{day createdAt}}</td>
+		<!-- 상태 : 탈퇴(deleted) · 차단(blocked) · 정상. 탈퇴하면 서버가 deleted 를 true 로 바꾼다 -->
+		<td>{{#if deleted}}<span class="tag tag--off">탈퇴</span>{{else}}{{#if blocked}}<span class="tag tag--danger">차단</span>{{else}}<span class="tag tag--ok">정상</span>{{/if}}{{/if}}</td>
+		<td class="act">
+			<a href="admin_member_detail.html?id={{id}}">조회 &rarr;</a>
+			<!-- "더 보기" 가 이어서 불러올 기준점 -->
+			<span style="display:none"><input class="input_cursor_user_id" value="{{id}}"/></span>
+		</td>
+	</tr>
+	{{/resultData_user}}
+</script>
+<script>
+	Handlebars.registerHelper('txt', function (v) { return (v == null || v === '') ? '\u2014' : v; });
+	Handlebars.registerHelper('day', function (v) { return v ? String(v).substring(0, 10) : '\u2014'; });
+	var list_info_user_template = Handlebars.compile($("#list_info_user").html());
+</script>
+
+<div class="admin-shell">
+	<th:block th:replace="~{component/admin-side}" />
+
+	<div class="admin-main">
+		<header class="admin-top">
+			<button type="button" class="admin-burger" data-side-open aria-label="메뉴 열기">
+				<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+					<path d="M1 1h16M1 7h16M1 13h16"/>
+				</svg>
+			</button>
+
+			<p class="admin-top__crumb">
+				<a href="admin_main.html">efilow</a> / <span data-crumb-slot>운영 개요</span>
+			</p>
+
+			<div class="admin-top__right">
+				<a class="btn-a btn-a--sm" href="../index.html" target="_blank" rel="noopener">스토어 보기 &#8599;</a>
+				<!-- 알림: 서버에 쇼핑몰용 알림 기능이 없어 숨겨 둔다.
+				     (alarm 리소스는 다른 프로젝트용이라 여기 쓸 수 없다) -->
+				<!-- 로그인한 관리자 이름. js/admin.js 가 토큰의 회원번호로 조회해 채운다 -->
+				<a class="admin-top__me" href="admin_mypage.html" data-admin-me title="내 계정">&mdash;</a>
+			</div>
+		</header>
+
+		<main class="admin-body">
+			<div class="admin-head">
+				<div>
+					<h1 class="admin-head__title">회원 관리</h1>
+					<p class="admin-head__desc">회원 정보, 활동과 계정 상태를 확인하세요.</p>
+				</div>
+				<p class="admin-head__meta" data-today>&mdash;</p>
+			</div>
+
+			<nav class="admin-subnav">
+				<a href="admin_members.html" class="is-active">회원 목록</a>
+			</nav>
+
+			<!-- [서버연동 2] KPI - GET /api/user/pagedList 의 listsize(전체 건수)를 쓴다 -->
+			<div class="grid-a grid-a--4" data-summary>
+				<div class="kpi kpi--brand">
+					<p class="kpi__label">전체 회원</p>
+					<p class="kpi__value" data-k="total">0</p>
+					<p class="kpi__delta kpi__delta--flat">탈퇴 포함</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">오늘 가입</p>
+					<p class="kpi__value" data-k="today">0</p>
+					<p class="kpi__delta kpi__delta--flat">오늘 0시 이후</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">정상 회원</p>
+					<p class="kpi__value" data-k="normal">0</p>
+					<p class="kpi__delta kpi__delta--flat">탈퇴 제외</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">탈퇴 회원</p>
+					<p class="kpi__value" data-k="withdrawn">0</p>
+					<p class="kpi__delta kpi__delta--flat">누적</p>
+				</div>
+			</div>
+
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<!-- [서버연동 3] 상태 탭 - 서버의 deleted 값으로 거른다 -->
+				<nav class="filters__tabs" data-tabs>
+					<a class="filters__tab is-active" href="#" data-deleted="false">정상</a>
+					<a class="filters__tab" href="#" data-deleted="true">탈퇴</a>
+					<a class="filters__tab" href="#" data-deleted="">전체 회원</a>
+				</nav>
+
+				<!-- [서버연동 4] 검색 조건. id 는 search_user_○○ 규칙 - custom.js 가 이 이름으로 찾아간다 -->
+				<form class="filters__row" data-filters>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_user_name">이름</label>
+						<input class="in" id="search_user_name" type="search" placeholder="이름으로 검색">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_user_email">이메일</label>
+						<!-- 서버가 이메일은 "정확히 일치"로만 찾는다 (UserMapper.xml: user.email = #{email}) -->
+						<input class="in" id="search_user_email" type="search" placeholder="이메일 전체를 입력">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_user_rfrom">가입 경로</label>
+						<select class="sel select_search_user_keyword" id="search_user_rfrom" name="rfrom">
+							<option value="">전체</option>
+							<option value="1000">직접 가입</option>
+							<option value="2100">전화번호</option>
+							<option value="3100">구글</option>
+							<option value="3200">애플</option>
+							<option value="3300">카카오</option>
+							<option value="3400">네이버</option>
+							<option value="3500">깃허브</option>
+						</select>
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_user_deleted">상태</label>
+						<select class="sel select_search_user_keyword" id="search_user_deleted" name="deleted">
+							<!-- 첫 번째가 기본값이다. 탈퇴 회원이 목록을 덮지 않도록 "정상"을 먼저 둔다 -->
+							<option value="false">정상</option>
+							<option value="true">탈퇴</option>
+							<option value="">전체</option>
+						</select>
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_user_sdate">가입 기간</label>
+						<input class="in" id="search_user_sdate" type="date">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_user_fdate">~</label>
+						<input class="in" id="search_user_fdate" type="date">
+					</div>
+					<div class="filters__btns">
+						<button class="btn-a btn-a--primary" type="submit">검색</button>
+						<button class="btn-a" type="reset" data-reset>초기화</button>
+					</div>
+				</form>
+				<!-- 정렬 기준 (화면에 보일 필요 없음) -->
+				<input type="hidden" id="search_user_orderby" value="id">
+				<input type="hidden" id="search_user_orderway" value="DESC">
+			</section>
+
+			<!-- 서버에 "등급"과 "차단" 개념이 없어 일괄 변경 버튼은 제거했다.
+			     (User 엔티티에 grade/blocked 필드 없음 - 회원 삭제도 위험하므로 조회 전용) -->
+
+			<!-- 서버 연동 지점: GET /api/user/scrollList -->
+			<section class="card-a">
+				<div class="card-a__head">
+					<h2 class="card-a__title">회원 목록</h2>
+					<div class="card-a__tools">
+						<span class="f__help">현재 <b data-shown>0</b>건</span>
+					</div>
+				</div>
+
+				<div class="table-wrap">
+					<table class="table-a">
+						<thead>
+							<tr>
+								<th>회원번호 / 이름</th>
+								<th>이메일</th><th>가입 경로</th><th>가입일</th><th>상태</th><th>관리</th>
+							</tr>
+						</thead>
+						<!-- [서버연동 5] 여기에 목록이 그려진다. id 는 tbody_○○_list 규칙 -->
+						<tbody data-rows id="tbody_user_list"></tbody>
+					</table>
+				</div>
+
+				<div class="table-foot">
+					<span>현재 <b data-shown>0</b>건 표시</span>
+					<select class="sel btn-a btn-a--sm" id="search_user_perpage" data-size style="width:auto;font-weight:400">
+						<option value="20">20개씩 보기</option>
+						<option value="50">50개씩 보기</option>
+						<option value="100">100개씩 보기</option>
+					</select>
+					<button class="btn-a" type="button" id="btn_user_more">더 보기</button>
+				</div>
+			</section>
+
+			<p class="hint">회원 정보는 개인정보입니다. 조회·내보내기 기록은 관리자 활동 기록에 남습니다.</p>
+		</main>
+	</div>
+</div>
+
+<!-- 서버와 대화하는 공용 함수들(func_ajax 등) -->
+<script src="../assets/default/custom.js"></script>
+<!-- 로그인 안 한 상태로 들어오면 관리자 로그인 화면으로 보낸다 (custom.js 다음에 와야 함) -->
+<script src="../js/admin_guard.js"></script>
+
+<script>
+/* ============================================================================
+   회원 관리 — 서버 연동
+   서버 주소는 assets/default/custom.js 의 baseUrlForAjax 하나로 관리한다.
+   이 페이지의 API 는 모두 로그인이 필요하다. 로그인 안 했으면 admin_login.html 로.
+   ============================================================================ */
+
+$(document).ready(function () {
+	search_user();          // 목록
+	listener_user_kpi();    // 상단 KPI 4개
+});
+
+/* ── ① 목록 조회 : GET /api/user/scrollList ─────────────────────────────── */
+function search_user() {
+	let _data = new Map();
+	_data.url  = "/api/user/scrollList";
+	_data.type = "GET";
+	_data.param = {
+		perpage  : $("#search_user_perpage").val(),
+		orderby  : $("#search_user_orderby").val(),
+		orderway : $("#search_user_orderway").val(),
+		cursor   : listenerGetCursor("user"),        // 마지막으로 받은 id
+		name     : $("#search_user_name").val(),
+		email    : $("#search_user_email").val(),
+		rfrom    : $("#search_user_rfrom").val(),
+		sdate    : $("#search_user_sdate").val(),
+		fdate    : $("#search_user_fdate").val(),
+		deleted  : listenerGetBooleanFromSelect("search_user_deleted")
+	};
+
+	_data.success = function (obj_data) {
+		for (let each of obj_data) {
+			$("#tbody_user_list").append(
+				list_info_user_template({ resultData_user: [each] })
+			);
+		}
+		listenerAfterScrollList("user");   // 1000 → "직접 가입" 처럼 코드를 글자로 바꿔준다
+		listener_user_count();
+
+		let perpage = Number($("#search_user_perpage").val());
+		$("#btn_user_more").prop("disabled", obj_data.length < perpage);
+	};
+
+	_data.error = function () {
+		TMA.toast("회원 목록을 불러오지 못했습니다. 로그인 상태를 확인하세요.");
+	};
+
+	func_ajax(_data);
+}
+
+/* 검색 조건이 바뀌면 표를 비우고 처음부터 다시 */
+function listener_user_keyword_changed() {
+	$("#tbody_user_list").html("");
+	search_user();
+}
+
+function listener_user_count() {
+	$("[data-shown]").text($("#tbody_user_list tr").length);
+}
+
+/* ── ② 상단 KPI : GET /api/user/pagedList 의 listsize(전체 건수) ─────────── */
+function listener_user_kpi() {
+	let today = dateToStringFormat(new Date());       // custom.js 제공 (YYYY-MM-DD)
+
+	countUser({},                     "total");       // 전체
+	countUser({ sdate: today },       "today");       // 오늘 가입
+	countUser({ deleted: false },     "normal");      // 정상
+	countUser({ deleted: true },      "withdrawn");   // 탈퇴
+}
+
+function countUser(extraParam, kpiKey) {
+	let _param = { perpage: 1, callpage: 1, orderby: "id", orderway: "DESC" };
+	for (let k in extraParam) { _param[k] = extraParam[k]; }
+
+	let _data = new Map();
+	_data.url  = "/api/user/pagedList";
+	_data.type = "GET";
+	_data.param = _param;
+	_data.success = function (obj_data) {
+		$('[data-k="' + kpiKey + '"]').text(numberWithCommas(obj_data["listsize"]));
+	};
+	_data.error = function () { /* KPI 실패는 조용히 넘긴다 — 목록이 더 중요하다 */ };
+	func_ajax(_data);
+}
+
+/* ── ③ 화면 조작 연결 ───────────────────────────────────────────────────── */
+$(function () {
+
+	// 상태 탭 → 상태 select 를 바꾸고 다시 조회
+	$(document).on("click", "[data-tabs] .filters__tab", function (e) {
+		e.preventDefault();
+		$("[data-tabs] .filters__tab").removeClass("is-active");
+		$(this).addClass("is-active");
+		$("#search_user_deleted").val($(this).attr("data-deleted"));
+		listener_user_keyword_changed();
+	});
+
+	// 검색 버튼
+	$(document).on("submit", "[data-filters]", function (e) {
+		e.preventDefault();
+		listener_user_keyword_changed();
+	});
+
+	// 초기화 버튼
+	$(document).on("click", "[data-reset]", function (e) {
+		e.preventDefault();
+		$("#search_user_name, #search_user_email, #search_user_sdate, #search_user_fdate").val("");
+		$("#search_user_rfrom, #search_user_deleted").val("");
+		$("[data-tabs] .filters__tab").removeClass("is-active").first().addClass("is-active");
+		listener_user_keyword_changed();
+	});
+
+	// select / 날짜를 건드리면 바로 다시 조회
+	$(document).on("change",
+		"#search_user_rfrom, #search_user_deleted, #search_user_perpage, #search_user_sdate, #search_user_fdate",
+		listener_user_keyword_changed);
+
+	// 더 보기
+	$(document).on("click", "#btn_user_more", function () {
+		search_user();
+	});
+
+});
+</script>
+
+</body>
+</html>

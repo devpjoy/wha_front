@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="../favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<meta name="robots" content="noindex, nofollow">
+	<title>팝업 · 배너 · efilow 관리자</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="../css/base.css?v=20261103">
+	<link rel="stylesheet" href="../css/admin.css?v=20261116">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="../js/admin.js" defer></script>
+	<script src="../assets/default/handlebars.min.js"></script>
+</head>
+<body class="admin" data-nav="admin_content.html" data-crumb="팝업 · 배너">
+
+<!-- ============================================================================
+     [서버연동 1] 팝업 목록 한 줄(<tr>)의 틀. 서버 리소스는 popup.
+     서버의 popup 필드: cate(100 팝업 / 200 배너) / sequence(우선순위) / target(노출 대상)
+                        startat · endat(노출 기간) / closeoption(닫기 옵션) / title / content / url / img
+     ============================================================================ -->
+<script id="list_info_popup" type="text/x-handlebars-template">
+	{{#resultData_popup}}
+	<tr>
+		<td>
+			<label class="choice">
+				<input type="checkbox" data-check class="input_chk_delete_popup_each" keyword="{{id}}" value="{{id}}">
+				{{txt title}}
+			</label>
+		</td>
+		<td><span class="tag {{typeTag}}">{{typeText}}</span></td>
+		<td class="num">{{txt sequence}}</td>
+		<td>{{targetText}}</td>
+		<td>{{periodText}}{{#if notNow}}<br><span class="f__help">{{notNow}}</span>{{/if}}</td>
+		<td class="act">
+			<a href="admin_content_edit.html?id={{id}}">편집 &rarr;</a>
+			<span style="display:none"><input class="input_cursor_popup_id" value="{{id}}"/></span>
+		</td>
+	</tr>
+	{{/resultData_popup}}
+</script>
+<script>
+	Handlebars.registerHelper('txt', function (v) { return (v == null || v === '') ? '\u2014' : v; });
+	Handlebars.registerHelper('day', function (v) { return v ? String(v).substring(0, 10) : '\u2014'; });
+	Handlebars.registerHelper('cut', function (v) {
+		let t = (v == null || v === '') ? '\u2014' : String(v);
+		return t.length > 50 ? t.substring(0, 50) + '\u2026' : t;
+	});
+	var list_info_popup_template = Handlebars.compile($("#list_info_popup").html());
+</script>
+
+<div class="admin-shell">
+	<th:block th:replace="~{component/admin-side}" />
+
+	<div class="admin-main">
+		<header class="admin-top">
+			<button type="button" class="admin-burger" data-side-open aria-label="메뉴 열기">
+				<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+					<path d="M1 1h16M1 7h16M1 13h16"/>
+				</svg>
+			</button>
+
+			<p class="admin-top__crumb">
+				<a href="admin_main.html">efilow</a> / <span data-crumb-slot>운영 개요</span>
+			</p>
+
+			<div class="admin-top__right">
+				<a class="btn-a btn-a--sm" href="../index.html" target="_blank" rel="noopener">스토어 보기 &#8599;</a>
+				<!-- 알림: 서버에 쇼핑몰용 알림 기능이 없어 숨겨 둔다.
+				     (alarm 리소스는 다른 프로젝트용이라 여기 쓸 수 없다) -->
+				<!-- 로그인한 관리자 이름. js/admin.js 가 토큰의 회원번호로 조회해 채운다 -->
+				<a class="admin-top__me" href="admin_mypage.html" data-admin-me title="내 계정">&mdash;</a>
+			</div>
+		</header>
+
+		<main class="admin-body">
+			<div class="admin-head">
+				<div>
+					<h1 class="admin-head__title">팝업 · 배너</h1>
+					<p class="admin-head__desc">브랜드의 소식과 프로모션을 적절한 순간에 전하세요.</p>
+				</div>
+				<p class="admin-head__meta" data-today>&mdash;</p>
+			</div>
+
+			<nav class="admin-subnav">
+				<a href="admin_content.html" class="is-active">팝업 · 배너</a>
+				<a href="admin_boards.html">게시판 · 게시글</a>
+				<a href="admin_comments.html">댓글 관리</a>
+				<a href="admin_categories.html">카테고리 · 검색</a>
+			</nav>
+
+			<section class="card-a">
+				<!-- [서버연동 2] 탭 - 서버에는 노출 상태가 deleted(삭제/종료) 뿐이다 -->
+				<nav class="filters__tabs" data-tabs>
+					<a class="filters__tab is-active" href="#" data-deleted="false">노출 중</a>
+					<a class="filters__tab" href="#" data-deleted="true">종료됨</a>
+					<a class="filters__tab" href="#" data-deleted="">전체</a>
+				</nav>
+
+				<!-- [서버연동 3] 서버의 팝업 검색 조건은 삭제여부와 기간뿐이다 -->
+				<form class="filters__row" data-filters>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_popup_cate">유형</label>
+						<select class="sel" id="search_popup_cate">
+							<option value="">전체</option>
+							<option value="100">팝업</option>
+							<option value="200">배너</option>
+						</select>
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_popup_sdate">등록 기간</label>
+						<input class="in" id="search_popup_sdate" type="date">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_popup_fdate">~</label>
+						<input class="in" id="search_popup_fdate" type="date">
+					</div>
+					<div class="filters__btns">
+						<button class="btn-a btn-a--primary" type="submit">검색</button>
+						<button class="btn-a" type="reset" data-reset>초기화</button>
+					</div>
+				</form>
+				<input type="hidden" id="search_popup_deleted" value="false">
+			</section>
+
+			<!-- 현재 노출 중인 것 미리보기 (목록의 첫 번째 항목) -->
+			<div class="grid-a grid-a--2" style="margin-block-start:var(--admin-gap)">
+				<section class="card-a">
+					<div class="card-a__head"><h2 class="card-a__title">팝업 미리보기 <span class="f__help">(1순위)</span></h2></div>
+					<div class="prev prev--popup" data-preview-popup>
+						<p class="prev__title" data-p-title>&mdash;</p>
+						<p class="prev__desc" data-p-desc>목록의 첫 번째 팝업이 여기에 표시됩니다.</p>
+						<p class="prev__foot">
+							<label class="choice"><input type="checkbox" disabled> 오늘 하루 보지 않기</label>
+							<span>닫기 &times;</span>
+						</p>
+					</div>
+				</section>
+
+				<section class="card-a">
+					<div class="card-a__head"><h2 class="card-a__title">배너 미리보기</h2></div>
+					<div class="prev prev--banner" data-preview-banner>
+						<p class="prev__eyebrow" data-b-eyebrow></p>
+						<p class="prev__title" data-b-title>&mdash;</p>
+						<p class="prev__desc" data-b-desc>노출 중인 1순위 배너가 여기에 표시됩니다.</p>
+					</div>
+				</section>
+			</div>
+
+			<div class="actions">
+				<a class="btn-a btn-a--primary" href="admin_content_edit.html">+ 팝업 만들기</a>
+				<a class="btn-a btn-a--primary" href="admin_content_edit.html?cate=200">+ 배너 만들기</a>
+				<button class="btn-a" type="button" data-bulk="END" data-needs-pick>선택 콘텐츠 종료</button>
+			</div>
+
+			<!-- 서버 연동 지점: GET /api/popup/list -->
+			<section class="card-a">
+				<div class="card-a__head">
+					<h2 class="card-a__title">노출 스케줄</h2>
+					<div class="card-a__tools"><span class="f__help">선택 <b data-picked>0</b>건</span></div>
+				</div>
+
+				<div class="table-wrap">
+					<table class="table-a">
+						<thead>
+							<tr>
+								<th><label class="choice"><input type="checkbox" data-check-all aria-label="전체 선택"> 제목</label></th>
+								<th>유형</th><th>우선순위</th><th>노출 대상</th><th>노출 기간</th><th>관리</th>
+							</tr>
+						</thead>
+						<!-- [서버연동 4] 여기에 목록이 그려진다 -->
+						<tbody data-rows id="tbody_popup_list"></tbody>
+					</table>
+				</div>
+
+				<div class="table-foot">
+					<span>현재 <b data-shown>0</b>건 표시</span>
+				</div>
+			</section>
+
+			<p class="hint">팝업은 첫 화면에 우선순위(작은 숫자) 순서로 넘겨 보여집니다. 배너는 첫 화면 맨 위 큰 그림 자리에 1순위 하나만 보이고, 노출 중인 배너가 없으면 기본 그림이 보입니다.</p>
+
+			<style>
+			/* 이 화면에서만 쓰는 미리보기 */
+			.prev { border: 1px solid var(--border); border-radius: var(--admin-radius-sm); padding: var(--sp-md); }
+			.prev--banner { background: var(--surface); }
+			.prev--popup { background: var(--bg); box-shadow: var(--shadow); }
+			.prev__eyebrow { font-size: 12px; letter-spacing: 0.08em; color: var(--brand); font-weight: 700; }
+			.prev__title { margin-block: 8px 6px; font-size: 20px; font-weight: 700; }
+			.prev__desc { font-size: 13px; color: var(--fg-muted); }
+			.prev__foot {
+				display: flex; align-items: center; justify-content: space-between;
+				gap: var(--sp-sm); margin-block-start: var(--sp-md);
+				padding-block-start: 12px; border-top: 1px solid var(--border);
+				font-size: 12px; color: var(--fg-muted);
+			}
+			</style>
+		</main>
+	</div>
+</div>
+
+<!-- 서버와 대화하는 공용 함수들(func_ajax 등) -->
+<script src="../assets/default/custom.js"></script>
+<!-- 로그인 안 한 상태로 들어오면 관리자 로그인 화면으로 보낸다 (custom.js 다음에 와야 함) -->
+<script src="../js/admin_guard.js"></script>
+
+<script>
+/* ============================================================================
+   팝업 · 배너 — 서버 연동 (서버 리소스: popup)
+
+   서버의 팝업 목록은 GET /api/popup/list 로 한 번에 받는다.
+   (scrollList 는 ADMIN 권한이 필요한데 이 서버는 ADMIN 을 아무에게도 주지 않는다)
+   ============================================================================ */
+
+$(document).ready(function () {
+	search_popup();
+});
+
+/* ── ① 목록 조회 : GET /api/popup/list ──────────────────────────────────── */
+var POPUP_TARGET = { 0: "모든 방문자", 100: "로그인 안 한 손님", 200: "로그인한 회원" };
+
+function search_popup() {
+	let _data = new Map();
+	_data.url  = "/api/popup/list";
+	_data.type = "GET";
+	_data.param = {
+		cate    : $("#search_popup_cate").val(),
+		sdate   : $("#search_popup_sdate").val(),
+		fdate   : $("#search_popup_fdate").val(),
+		deleted : listenerGetBooleanFromSelect("search_popup_deleted")
+	};
+
+	_data.success = function (obj_data) {
+		$("#tbody_popup_list").html("");
+		let today = dateToStringFormat(new Date());
+
+		for (let each of obj_data) {
+			let banner = Number(each["cate"]) === 200;
+			each.typeText = banner ? "배너" : "팝업";
+			each.typeTag  = banner ? "tag--info" : "tag--ok";
+			each.targetText = POPUP_TARGET[Number(each["target"] || 0)] || "모든 방문자";
+			each.periodText = (!each["startat"] && !each["endat"]) ? "상시"
+				: (each["startat"] || "") + " ~ " + (each["endat"] || "");
+			each.notNow = (each["startat"] && each["startat"] > today) ? "시작 전"
+				: (each["endat"] && each["endat"] < today) ? "기간 끝남" : "";
+			each.liveNow = !each["deleted"] && !each.notNow;
+			$("#tbody_popup_list").append(list_info_popup_template({ resultData_popup: [each] }));
+		}
+		$("[data-shown]").text(obj_data.length);
+
+		if (obj_data.length === 0) {
+			$("#tbody_popup_list").html(
+				'<tr><td colspan="6"><div class="empty-a">' +
+				'<p class="empty-a__title">등록된 팝업 · 배너가 없습니다</p>' +
+				'<p class="empty-a__desc">「+ 팝업 만들기」 또는 「+ 배너 만들기」로 등록해 보세요.</p></div></td></tr>');
+		}
+
+		// 미리보기 : 지금 노출 중인 것 중 우선순위 1등 (서버가 sequence 순으로 준다)
+		let live = obj_data.filter(function (e) { return e.liveNow; });
+		let pop = live.filter(function (e) { return Number(e["cate"]) !== 200; })[0];
+		let ban = live.filter(function (e) { return Number(e["cate"]) === 200; })[0];
+		$("[data-p-title]").text(pop ? (pop["title"] || "—") : "—");
+		$("[data-p-desc]").text(pop ? (pop["content"] || "") : "지금 노출 중인 팝업이 없습니다.");
+		$("[data-b-eyebrow]").text(ban ? (ban["eyebrow"] || "") : "");
+		$("[data-b-title]").text(ban ? (ban["title"] || "—") : "—");
+		$("[data-b-desc]").text(ban ? (ban["content"] || "") : "지금 노출 중인 배너가 없습니다. 첫 화면에는 기본 그림이 보입니다.");
+	};
+
+	_data.error = function () {
+		TMA.toast("목록을 불러오지 못했습니다.");
+	};
+
+	func_ajax(_data);
+}
+
+/* ── ② 선택 종료(삭제) : DELETE /api/popup/list ─────────────────────────── */
+function delete_popup() {
+	let ids = listenerGetDeleteIds("popup");
+	if (ids.length === 0) { return; }
+
+	TMA.confirm({
+		title: "선택한 콘텐츠를 종료할까요?",
+		desc: ids.length + "건이 노출 목록에서 내려갑니다. (서버에서는 삭제 처리됩니다)",
+		confirmText: ids.length + "건 종료"
+	}, function () {
+		let _data = new Map();
+		_data.url  = "/api/popup/list";
+		_data.type = "DELETE";
+		_data.param = { ids: ids };
+		_data.success = function () {
+			TMA.toast(ids.length + "건을 종료했습니다.");
+			search_popup();
+		};
+		_data.error = function () {
+			TMA.toast("처리하지 못했습니다. 로그인 상태를 확인하세요.");
+		};
+		func_ajax(_data);
+	});
+}
+
+/* ── ③ 화면 조작 연결 ───────────────────────────────────────────────────── */
+$(function () {
+
+	$(document).on("click", "[data-tabs] .filters__tab", function (e) {
+		e.preventDefault();
+		$("[data-tabs] .filters__tab").removeClass("is-active");
+		$(this).addClass("is-active");
+		$("#search_popup_deleted").val($(this).attr("data-deleted"));
+		search_popup();
+	});
+
+	$(document).on("submit", "[data-filters]", function (e) {
+		e.preventDefault();
+		search_popup();
+	});
+
+	$(document).on("click", "[data-reset]", function (e) {
+		e.preventDefault();
+		$("#search_popup_cate, #search_popup_sdate, #search_popup_fdate").val("");
+		$("#search_popup_deleted").val("false");
+		$("[data-tabs] .filters__tab").removeClass("is-active").first().addClass("is-active");
+		search_popup();
+	});
+
+	$(document).on("change", "#search_popup_cate, #search_popup_sdate, #search_popup_fdate", search_popup);
+
+	$(document).on("click", '[data-bulk="END"]', delete_popup);
+
+});
+</script>
+
+</body>
+</html>

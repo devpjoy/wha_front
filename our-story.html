@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<title>Our Story — efilow</title>
+	<meta name="description" content="Beyond Skincare, Into Confidence. We believe beauty is more than just skincare — gentle care and thoughtful formulas, at your own pace.">
+	<link rel="stylesheet" href="css/base.css?v=20261114">
+	<link rel="stylesheet" href="css/components.css?v=20261114g">
+	<link rel="stylesheet" href="css/layout.css?v=20261116">
+	<link rel="stylesheet" href="css/story.css?v=20261114c">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="js/common.js" defer></script>
+
+<body>
+
+<th:block th:replace="~{component/header}" />
+
+<main class="story">
+
+	<!-- ① 위쪽 배너 (피그마 Our Story · Second-Section 1303×300) -->
+	<div class="container">
+		<section class="story-hero">
+			<img class="story-hero__bg" src="img/efilow/story-banner.jpg" alt="" width="1600" height="443" fetchpriority="high">
+			<p class="story-hero__sub">Beyond Skincare, Into Confidence</p>
+			<h1 class="story-hero__title">Our Story</h1>
+		</section>
+	</div>
+
+	<!-- ② 브랜드 문장 (피그마 First-Section) : 뒤에 옅은 efilow 큰 글자 -->
+	<section class="story-belief">
+		<img class="story-belief__mark" src="img/efilow/story-wordmark.png" alt="" width="1000" height="1000" loading="lazy">
+		<!-- 줄바꿈은 기획안 그대로 : br.pc 는 PC, br.m 은 모바일에서만 -->
+		<p class="story-belief__text">We believe beauty is<br class="m"> more than just skincare.<br>
+			It's about feeling<br class="m"> <em>confident in your own skin.</em><br>
+			Through <em>gentle care</em><br class="m"> and thoughtful formulas,<br>
+			we help you embrace<br class="m"> your natural beauty,<br>
+			<em>at your own pace.</em></p>
+	</section>
+
+	<!-- ③ 이야기 3칸 (피그마 Hero-Section 1920×700 · 사진 600×600 모서리 69) : 1·3 은 크림 배경, 2 는 흰 배경 -->
+	<section class="story-row story-row--cream">
+		<div class="story-row__inner">
+			<div class="story-row__media"><img src="img/efilow/story-01.jpg" alt="" width="1600" height="1072" loading="lazy"></div>
+			<div class="story-row__body">
+				<p class="story-row__label">Brand Story</p>
+				<p class="story-row__no">01</p>
+				<h2 class="story-row__title">More Than Just Skincare</h2>
+				<p class="story-row__text">We believe skincare is more than appearance. It's about feeling beautiful and confident in your own skin.</p>
+				<p class="story-row__text">At efilow, we create thoughtful skincare to help you embrace your natural beauty.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="story-row story-row--flip">
+		<div class="story-row__inner">
+			<div class="story-row__media"><img src="img/efilow/story-02.jpg" alt="" width="798" height="796" loading="lazy"></div>
+			<div class="story-row__body">
+				<p class="story-row__label">Our Approach</p>
+				<p class="story-row__no">02</p>
+				<h2 class="story-row__title">Rooted in Nature,<br> Driven by Science</h2>
+				<p class="story-row__text">Inspired by nature and guided by science, we balance gentle care with meaningful results.</p>
+				<p class="story-row__text">Every formula is thoughtfully created to care for your skin.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="story-row story-row--cream story-row--third">
+		<div class="story-row__inner">
+			<div class="story-row__media story-row__media--03"><img src="img/efilow/story-03.jpg" alt="" width="1600" height="1067" loading="lazy"></div>
+			<div class="story-row__body">
+				<p class="story-row__label">Slow Beauty</p>
+				<p class="story-row__no">03</p>
+				<h2 class="story-row__title">Glow at Your Own Pace</h2>
+				<p class="story-row__text">Beautiful skin takes time. We believe in gentle care and consistent routines.</p>
+				<p class="story-row__text">Embrace every little change and find confidence in your own journey.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ④ DISCOVER EFILOW (피그마 Third-Section) : 왼쪽 큰 사진, 오른쪽 상품 카드 슬라이드 (베스트셀러 3개, 아래 점으로 넘김) -->
+	<section class="story-journey container">
+		<p class="story-journey__eyebrow">Discover efilow</p>
+		<h2 class="story-journey__title">Your Skin, Your Journey</h2>
+		<div class="story-journey__grid">
+			<div class="story-journey__photo"><img src="img/efilow/story-journey.jpg" alt="" width="1200" height="1600" loading="lazy"></div>
+			<div class="story-slider" data-story-slider hidden>
+				<div class="story-slider__cards" data-story-cards></div>
+				<div class="story-slider__dots" data-story-dots role="tablist" aria-label="Products"></div>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<th:block th:replace="~{component/footer}" />
+<script src="assets/default/custom.js"></script>
+<script>
+/* ============================================================================
+   Our Story — 브랜드 소개 (피그마 기획안 Our Story · Our Story-mobile, WBS 2.4.4)
+   글 · 사진은 화면에 고정. 아래 상품 슬라이드만 서버에서 받는다.
+     GET /api/product/scrollList?bestseller=true   관리자가 베스트셀러로 표시한 상품 3개 (없으면 최근 상품 3개)
+   ============================================================================ */
+
+$(function () { search_story_products(false); });
+
+function search_story_products(fallback) {
+	var _data = new Map();
+	_data.url  = '/api/product/scrollList';
+	_data.type = 'GET';
+	_data.param = { perpage: 3, orderby: 'id', orderway: 'DESC', cursor: null, deleted: false };
+	if (!fallback) { _data.param.bestseller = true; }
+	_data.success = function (list) {
+		if ((list || []).length === 0 && !fallback) { search_story_products(true); return; }
+		render_story_slider(list || []);
+	};
+	_data.error = function () { };   // 못 받아오면 슬라이드 없이 사진만 둔다
+	func_ajax(_data);
+}
+
+/* 상품 카드 (피그마 Side-Product-Slider · 402×434) : 사진 · 상품명 · 할인 전 가격 · 판매가 · 태그. 누르면 상세 화면 */
+function render_story_slider(list) {
+	if (list.length === 0) { return; }
+	var $cards = $('[data-story-cards]').empty(), $dots = $('[data-story-dots]').empty();
+	list.forEach(function (p, i) {
+		shopCardPrepare(p);   // 할인 전 가격 · 태그 (js/common.js)
+		var href = 'product.html?id=' + encodeURIComponent(p['id']);
+		var $price = $('<p class="story-card__price">');
+		if (p.originprice) { $price.append($('<s>').text(usd(p.originprice)), ' '); }
+		$price.append($('<b>').text(usd(p['minPrice'] || 0)));
+		var $tags = $('<p class="story-card__tags">');
+		p.tagList.forEach(function (t) { $tags.append($('<a>').attr('href', 'shop.html?q=' + encodeURIComponent(t)).text('#' + t), ' '); });
+		$cards.append($('<article class="story-card">').toggleClass('is-active', i === 0).attr('aria-hidden', i === 0 ? 'false' : 'true').append(
+			$('<a class="story-card__media">').attr('href', href).append($('<img>').attr({ src: p['img'] || '', alt: p['title'] || '', width: 1000, height: 1000, loading: 'lazy' })),
+			$('<div class="story-card__info">').append($('<a class="story-card__title">').attr('href', href).text(p['title'] || ''), $price),
+			$tags
+		));
+		$dots.append($('<button type="button" class="story-slider__dot" role="tab">').toggleClass('is-active', i === 0)
+			.attr({ 'aria-label': 'Show product ' + (i + 1), 'aria-selected': i === 0 ? 'true' : 'false' }).attr('data-at', i));
+	});
+	$dots.prop('hidden', list.length < 2);
+	$('[data-story-slider]').prop('hidden', false);
+}
+
+$(function () {
+	$(document).on('click', '.story-slider__dot', function () {
+		var at = Number($(this).attr('data-at'));
+		$('.story-card').removeClass('is-active').attr('aria-hidden', 'true').eq(at).addClass('is-active').attr('aria-hidden', 'false');
+		$('.story-slider__dot').removeClass('is-active').attr('aria-selected', 'false').eq(at).addClass('is-active').attr('aria-selected', 'true');
+	});
+});
+</script>
+</body>
+</html>

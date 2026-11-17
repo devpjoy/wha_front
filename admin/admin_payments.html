@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="../favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<meta name="robots" content="noindex, nofollow">
+	<title>결제 내역 · efilow 관리자</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="../css/base.css?v=20261103">
+	<link rel="stylesheet" href="../css/admin.css?v=20261116">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="../js/admin.js" defer></script>
+	<!-- 서버 연동: 목록 한 줄을 찍어내는 템플릿 엔진 -->
+	<script src="../assets/default/handlebars.min.js"></script>
+</head>
+<body class="admin" data-nav="admin_payments.html" data-crumb="결제 내역">
+
+<!-- ============================================================================
+     [서버연동 1] 결제 기록 한 줄. 결제 기록은 서버가 결제 확인 · 환불 때만 남긴다.
+     주문과 연결되지 않은 기록은 "취소된 주문에 결제가 들어와 바로 환불한 건" 같은 예외다.
+     ============================================================================ -->
+<script id="list_info_payment" type="text/x-handlebars-template">
+	{{#resultData_payment}}
+	<tr>
+		<td>{{dt createdAt}}</td>
+		<td>{{#if purchaseId}}<a href="admin_order_detail.html?id={{purchaseId}}">{{txt purchaseCode}}</a>{{else}}<span class="f__help">{{txt content}}</span>{{/if}}</td>
+		<td>{{txt purchaseName}}</td>
+		<td class="num">{{money price}}</td>
+		<td class="num">{{#if refundprice}}-{{money refundprice}}{{else}}&mdash;{{/if}}</td>
+		<td>{{statusText}}</td>
+		<td class="wrap"><span class="f__help">{{txt tid}}</span></td>
+		<td style="display:none"><input class="input_cursor_payment_id" value="{{id}}"/></td>
+	</tr>
+	{{/resultData_payment}}
+</script>
+<script>
+	Handlebars.registerHelper('txt',   function (v) { return (v == null || v === '') ? '\u2014' : v; });
+	Handlebars.registerHelper('dt',    function (v) { return v ? String(v).substring(0, 16).replace('T', ' ') : '\u2014'; });
+	Handlebars.registerHelper('money', function (v) { return usd(v == null ? 0 : v); });
+	var list_info_payment_template = Handlebars.compile($("#list_info_payment").html());
+</script>
+
+<div class="admin-shell">
+	<th:block th:replace="~{component/admin-side}" />
+
+	<div class="admin-main">
+		<header class="admin-top">
+			<button type="button" class="admin-burger" data-side-open aria-label="메뉴 열기">
+				<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+					<path d="M1 1h16M1 7h16M1 13h16"/>
+				</svg>
+			</button>
+
+			<p class="admin-top__crumb">
+				<a href="admin_main.html">efilow</a> / <span data-crumb-slot>운영 개요</span>
+			</p>
+
+			<div class="admin-top__right">
+				<a class="btn-a btn-a--sm" href="../index.html" target="_blank" rel="noopener">스토어 보기 &#8599;</a>
+				<!-- 알림: 서버에 쇼핑몰용 알림 기능이 없어 숨겨 둔다.
+				     (alarm 리소스는 다른 프로젝트용이라 여기 쓸 수 없다) -->
+				<!-- 로그인한 관리자 이름. js/admin.js 가 토큰의 회원번호로 조회해 채운다 -->
+				<a class="admin-top__me" href="admin_mypage.html" data-admin-me title="내 계정">&mdash;</a>
+			</div>
+		</header>
+
+		<main class="admin-body">
+			<div class="admin-head">
+				<div>
+					<h1 class="admin-head__title">결제 내역</h1>
+					<p class="admin-head__desc">스트라이프로 들어온 결제와 환불 기록을 확인하세요.</p>
+				</div>
+
+			</div>
+			<!-- [서버연동 2] KPI - GET /api/payment/pagedList 의 listsize -->
+			<div class="grid-a grid-a--4" data-summary>
+				<div class="kpi kpi--brand">
+					<p class="kpi__label">전체 결제</p>
+					<p class="kpi__value" data-k="total">0</p>
+					<p class="kpi__delta kpi__delta--flat">누적 건수</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">환불 있음</p>
+					<p class="kpi__value" data-k="refunded">0</p>
+					<p class="kpi__delta kpi__delta--flat">전액 · 일부 환불</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">결제 금액</p>
+					<p class="kpi__value" data-sum="price">$0</p>
+					<p class="kpi__delta kpi__delta--flat" data-sum="period">&mdash;</p>
+				</div>
+				<div class="kpi">
+					<p class="kpi__label">환불 금액</p>
+					<p class="kpi__value" data-sum="refund">$0</p>
+					<p class="kpi__delta kpi__delta--flat" data-sum="net">&mdash;</p>
+				</div>
+			</div>
+
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<!-- [서버연동 3] 탭 : 환불 여부 -->
+				<nav class="filters__tabs" data-tabs>
+					<a class="filters__tab is-active" href="#" data-refunded="">전체</a>
+					<a class="filters__tab" href="#" data-refunded="false">정상 결제</a>
+					<a class="filters__tab" href="#" data-refunded="true">환불 있음</a>
+				</nav>
+				<form class="filters__row" data-filters>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_payment_code">주문번호</label>
+						<input class="in" id="search_payment_code" type="search" placeholder="주문번호">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_payment_tid">결제 번호(TID)</label>
+						<input class="in" id="search_payment_tid" type="search" placeholder="pi_...">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_payment_sdate">기간</label>
+						<input class="in" id="search_payment_sdate" type="date">
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_payment_fdate">~</label>
+						<input class="in" id="search_payment_fdate" type="date">
+					</div>
+					<div class="filters__btns">
+						<button class="btn-a btn-a--primary" type="submit">검색</button>
+						<button class="btn-a" type="reset" data-reset>초기화</button>
+					</div>
+				</form>
+				<input type="hidden" id="search_payment_refunded" value="">
+			</section>
+
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<div class="card-a__head">
+					<h2 class="card-a__title">결제 목록</h2>
+					<div class="card-a__tools"><span class="f__help">현재 <b data-shown>0</b>건</span></div>
+				</div>
+				<div class="table-wrap">
+					<table class="table-a">
+						<thead>
+							<tr><th>결제일</th><th>주문번호</th><th>주문자</th><th>결제 금액</th><th>환불</th><th>주문 상태</th><th>결제 번호(TID)</th></tr>
+						</thead>
+						<!-- [서버연동 4] 여기에 목록이 그려진다 -->
+						<tbody data-rows id="tbody_payment_list"></tbody>
+					</table>
+				</div>
+				<div class="table-foot">
+					<span>현재 <b data-shown>0</b>건 표시</span>
+					<button class="btn-a" type="button" id="btn_payment_more">더 보기</button>
+				</div>
+			</section>
+
+			<p class="hint">금액은 달러 기준입니다. 환불은 주문 상세(결제 취소 · 환불)나 취소 · 반품 화면에서 처리하고, 스트라이프 대시보드에서 직접 환불한 건도 여기에 반영됩니다.</p>
+		</main>
+	</div>
+</div>
+
+<!-- 서버 주소·토큰 처리 (admin_guard.js 가 이 파일의 함수를 쓴다) -->
+<script src="../assets/default/custom.js"></script>
+<!-- 로그인·관리자 권한 확인. custom.js 다음에 와야 한다 -->
+<script src="../js/admin_guard.js"></script>
+
+<script>
+/* ============================================================================
+   결제 내역 — 서버 연동 (관리자만 볼 수 있는 API)
+   GET /api/payment/scrollList : 결제 기록 + 연결된 주문(purchaseId, purchaseCode, purchaseProcess, purchaseName)
+     price       결제 금액 (달러)
+     refundprice 지금까지 환불된 금액 (없으면 환불 없음)
+   ============================================================================ */
+var PAYMENT_PER = 20;
+// 주문 상태 (서버 domain/Purchase.java)
+var PURCHASE_STATUS = { 0: "결제 전", 200: "결제 완료", 300: "배송중", 350: "배송완료", 400: "취소", 410: "환불",
+                        500: "반품요청", 510: "반품승인", 520: "반품완료", 590: "반품거절" };
+
+$(document).ready(function () {
+	search_payment();
+	listener_payment_kpi();
+	listener_payment_sum();
+});
+
+/* ── ① 목록 조회 : GET /api/payment/scrollList ──────────────────────────── */
+function search_payment() {
+	let _data = new Map();
+	_data.url  = "/api/payment/scrollList";
+	_data.type = "GET";
+	_data.param = {
+		perpage  : PAYMENT_PER,
+		orderby  : "id",
+		orderway : "DESC",
+		cursor   : listenerGetCursor("payment"),
+		code     : $.trim($("#search_payment_code").val()),
+		tid      : $.trim($("#search_payment_tid").val()),
+		refunded : $("#search_payment_refunded").val(),
+		sdate    : $("#search_payment_sdate").val(),
+		fdate    : $("#search_payment_fdate").val(),
+		deleted  : false
+	};
+
+	_data.success = function (obj_data) {
+		$("#tbody_payment_list tr[data-empty]").remove();
+		for (let each of obj_data) {
+			each.statusText = each["purchaseId"] ? (PURCHASE_STATUS[Number(each["purchaseProcess"])] || "\u2014") : "주문 없음 (자동 환불)";
+			$("#tbody_payment_list").append(list_info_payment_template({ resultData_payment: [each] }));
+		}
+		$("[data-shown]").text($("#tbody_payment_list tr").length);
+		$("#btn_payment_more").prop("disabled", obj_data.length < PAYMENT_PER);
+
+		if ($("#tbody_payment_list tr").length === 0) {
+			$("#tbody_payment_list").html(
+				'<tr data-empty><td colspan="7"><div class="empty-a">' +
+				'<p class="empty-a__title">결제 기록이 없습니다</p></div></td></tr>');
+			$("[data-shown]").text(0);
+		}
+	};
+
+	_data.error = function () { TMA.toast("결제 목록을 불러오지 못했습니다. 관리자 계정으로 로그인했는지 확인하세요."); };
+	func_ajax(_data);
+}
+
+function listener_payment_changed() {
+	$("#tbody_payment_list").html("");
+	search_payment();
+	listener_payment_sum();
+}
+
+/* ── ② 기간 합계 : GET /api/stats/sales ─────────────────────────────────────
+   통계 분석 · 대시보드와 같은 서버 집계 (결제일 기준). 검색한 기간 전체의 합계다.
+   (예전에는 화면에 불러온 20건 · 40건만 더해서 "더 보기"를 누를 때마다 합계가 바뀌었다)
+   기간을 비우면 서버가 최근 30일로 계산한다. 주문 없이 자동 환불된 결제는 매출이 아니라 넣지 않는다. */
+function listener_payment_sum() {
+	let _data = new Map();
+	_data.url  = "/api/stats/sales";
+	_data.type = "GET";
+	// 월 단위로 물어야 최대 5년까지 받는다 (일 단위는 1년). 합계는 단위와 상관없다.
+	_data.param = { sdate: $("#search_payment_sdate").val(), fdate: $("#search_payment_fdate").val(), unit: "month" };
+	_data.success = function (res) {
+		let s = (res && res.summary) || {};
+		let revenue = Number(s.revenue || 0), refund = Number(s.refund || 0);
+		$('[data-sum="price"]').text(usd(revenue));
+		$('[data-sum="refund"]').text(usd(refund));
+		$('[data-sum="period"]').text(res.sdate + " ~ " + res.fdate + " · 결제일 기준 " + numberWithCommas(s.orders || 0) + "건");
+		$('[data-sum="net"]').text("순매출 " + usd(revenue - refund));
+	};
+	_data.error = function (xhr) {
+		$('[data-sum="price"], [data-sum="refund"]').text("\u2014");
+		$('[data-sum="period"]').text(xhr && xhr.status === 400 ? "기간을 확인하세요 (최대 5년)" : "합계를 불러오지 못했습니다");
+		$('[data-sum="net"]').text("\u2014");
+	};
+	func_ajax(_data);
+}
+
+/* ── ③ KPI : GET /api/payment/pagedList 의 listsize ─────────────────────── */
+function listener_payment_kpi() {
+	countPayment({}, "total");
+	countPayment({ refunded: true }, "refunded");
+}
+
+function countPayment(extraParam, kpiKey) {
+	let _param = { perpage: 1, callpage: 1, orderby: "id", orderway: "DESC", deleted: false };
+	for (let k in extraParam) { _param[k] = extraParam[k]; }
+
+	let _data = new Map();
+	_data.url  = "/api/payment/pagedList";
+	_data.type = "GET";
+	_data.param = _param;
+	_data.success = function (d) { $('[data-k="' + kpiKey + '"]').text(numberWithCommas(d["listsize"])); };
+	_data.error   = function () { };
+	func_ajax(_data);
+}
+
+/* ── ④ 화면 조작 연결 ───────────────────────────────────────────────────── */
+$(function () {
+	$(document).on("click", "[data-tabs] .filters__tab", function (e) {
+		e.preventDefault();
+		$("[data-tabs] .filters__tab").removeClass("is-active");
+		$(this).addClass("is-active");
+		$("#search_payment_refunded").val($(this).attr("data-refunded"));
+		listener_payment_changed();
+	});
+
+	$(document).on("submit", "[data-filters]", function (e) {
+		e.preventDefault();
+		listener_payment_changed();
+	});
+
+	$(document).on("click", "[data-reset]", function (e) {
+		e.preventDefault();
+		$("#search_payment_code, #search_payment_tid, #search_payment_sdate, #search_payment_fdate").val("");
+		$("#search_payment_refunded").val("");
+		$("[data-tabs] .filters__tab").removeClass("is-active").first().addClass("is-active");
+		listener_payment_changed();
+	});
+
+	$(document).on("change", "#search_payment_sdate, #search_payment_fdate", listener_payment_changed);
+
+	$(document).on("click", "#btn_payment_more", function () { search_payment(); });
+});
+</script>
+
+</body>
+</html>

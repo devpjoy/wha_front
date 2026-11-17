@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<title>Say Hello — efilow</title>
+	<link rel="stylesheet" href="css/base.css?v=20261114">
+	<link rel="stylesheet" href="css/components.css?v=20261114g">
+	<link rel="stylesheet" href="css/layout.css?v=20261116">
+	<link rel="stylesheet" href="css/contact.css?v=20261116">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="js/common.js" defer></script>
+</head>
+<body>
+
+<th:block th:replace="~{component/header}" />
+
+<main class="container contact-page">
+
+	<!-- 위쪽 배너 (피그마 CONTACT · Second-Section) -->
+	<section class="shop-hero">
+		<p class="shop-hero__sub">GET IN TOUCH</p>
+		<h1 class="shop-hero__title">Contact Us</h1>
+	</section>
+
+	<!-- 피그마 Section-1 : 왼쪽 폼 650 · 오른쪽 사진 615×750 (모서리 33) -->
+	<div class="contact-layout">
+		<div class="contact-main">
+			<h2 class="contact-title">Have a question?<br><em>We'd love to hear</em><br>from you.</h2>
+
+			<p class="notice notice--success" data-done hidden>Thanks! We will get back to you soon. You can see our reply in My Account.</p>
+			<p class="notice notice--error" data-error hidden></p>
+
+			<!-- 서버 연동 지점: POST /api/qna (로그인한 회원만) -->
+			<form class="contact-form" data-contact novalidate>
+				<div class="contact-form__row">
+					<input class="contact-input" id="c-first" name="firstName" type="text" autocomplete="given-name" placeholder="First Name" aria-label="First name">
+					<input class="contact-input" id="c-last" name="lastName" type="text" autocomplete="family-name" placeholder="Last Name" aria-label="Last name">
+				</div>
+				<input class="contact-input" id="c-email" name="email" type="email" autocomplete="email" placeholder="Email Address" aria-label="Email address" required>
+				<p class="contact-form__help">Have a question? Send us a message below.</p>
+				<textarea class="contact-input contact-input--area" id="c-message" name="message" placeholder="Your Message" aria-label="Your message" required></textarea>
+				<button class="contact-form__send" type="submit">Send Message</button>
+			</form>
+		</div>
+		<div class="contact-photo"><img src="img/efilow/contact-photo.jpg" alt="" width="1200" height="1600" loading="lazy"></div>
+	</div>
+
+</main>
+
+<th:block th:replace="~{component/footer}" />
+
+<script src="assets/default/custom.js"></script>
+
+
+<script>
+/* ============================================================================
+   문의하기 — 서버 연동 (서버 리소스: qna) · 화면은 피그마 CONTACT (WBS 2.4.7)
+
+   ※ 로그인한 회원만 보낼 수 있다 (POST /api/qna 는 hasRole('USER')).
+      로그인하지 않았으면 보낼 때 로그인 화면으로 안내한다. 답변은 내 계정 > 문의에서 본다.
+   ※ 서버의 문의 데이터에는 이름 칸이 따로 없어 "Name: 이름" 을 본문 맨 앞에 붙여 저장한다.
+      기획안에 문의 종류(Topic) 칸이 없어 종류는 기타(900) 로 보낸다.
+   ※ 로그인했으면 계정의 이름 · 이메일을 미리 채운다 (고칠 수 있다).
+   ============================================================================ */
+$(function () {
+
+	prefill_contact();
+
+	$(document).on('submit', '[data-contact]', function (e) {
+		e.preventDefault();
+
+		var $form = $(this);
+		var $btn  = $form.find('[type=submit]');
+		$('[data-done], [data-error]').prop('hidden', true);
+
+		var email   = $.trim($('#c-email').val());
+		var message = $.trim($('#c-message').val());
+		var name    = $.trim($.trim($('#c-first').val()) + ' ' + $.trim($('#c-last').val()));
+
+		if (email === '' || message === '') { showError('Please enter your email and message.'); return; }
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Please enter a valid email address.'); return; }
+		if (!listener_is_login()) {
+			showError('Please sign in to send us a message.');
+			$('[data-error]').append(' ').append($('<a>').attr('href', 'login.html?redirect=' + encodeURIComponent('/contact.html')).text('Sign in →'));
+			return;
+		}
+
+		var _param = { cate: 900, email: email, content: (name ? 'Name: ' + name + '\n\n' : '') + message };
+		var formData = new FormData();
+		formData.append('params', new Blob([JSON.stringify(_param)], { type: 'application/json; charset=utf-8' }));
+
+		$btn.prop('disabled', true).text('Sending…');
+		func_ajax({
+			url: '/api/qna',
+			type: 'POST',
+			param: formData,
+			contentType: false,
+			success: function () {
+				$('#c-message').val('');
+				$('[data-done]').prop('hidden', false);
+				$btn.prop('disabled', false).text('Send Message');
+			},
+			error: function (xhr) {
+				showError(errorMessage(xhr, 'Could not send your message. Please try again.'));
+				$btn.prop('disabled', false).text('Send Message');
+			}
+		});
+	});
+
+	function showError(msg) { $('[data-error]').text(msg).prop('hidden', false); }
+});
+
+/* 로그인했으면 계정 이름 · 이메일로 미리 채운다 : GET /api/user */
+function prefill_contact() {
+	if (!listener_is_login()) { return; }
+	var myId = listener_get_my_id();
+	if (myId == null) { return; }
+	var _data = new Map();
+	_data.url = '/api/user'; _data.type = 'GET'; _data.param = { id: myId };
+	_data.success = function (d) {
+		var parts = String(d['name'] || '').trim().split(/\s+/);
+		if (!$('#c-first').val() && parts[0]) { $('#c-first').val(parts[0]); }
+		if (!$('#c-last').val() && parts.length > 1) { $('#c-last').val(parts.slice(1).join(' ')); }
+		if (!$('#c-email').val()) { $('#c-email').val(d['email'] || d['username'] || ''); }
+	};
+	_data.error = function () { };
+	func_ajax(_data);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "buildCommand": "node scripts/build.js",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/image/:file*", "destination": "https://api.zoyypakworks.xyz/image/:file*" }
+  ]
+}

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="../favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<meta name="robots" content="noindex, nofollow">
+	<title>회원 상세 · efilow 관리자</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="../css/base.css?v=20261103">
+	<link rel="stylesheet" href="../css/admin.css?v=20261116">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="../js/admin.js" defer></script>
+	<!-- 서버 연동: 최근 주문 목록을 찍어내는 템플릿 엔진 -->
+	<script src="../assets/default/handlebars.min.js"></script>
+</head>
+<body class="admin" data-nav="admin_members.html" data-crumb="회원 상세">
+
+<!-- ============================================================================
+     [서버연동 1] 이 회원의 최근 주문 한 줄
+     ============================================================================ -->
+<script id="list_info_purchase" type="text/x-handlebars-template">
+	{{#resultData_purchase}}
+	<tr>
+		<td><a href="admin_order_detail.html?id={{id}}">{{txt code}}</a></td>
+		<td class="wrap">{{txt name}}</td>
+		<td class="num">{{money price}}</td>
+		<td><font class="font_purchase_process_{{process}}">{{process}}</font></td>
+	</tr>
+	{{/resultData_purchase}}
+</script>
+<script>
+	Handlebars.registerHelper('txt',   function (v) { return (v == null || v === '') ? '\u2014' : v; });
+	Handlebars.registerHelper('money', function (v) { return usd(v == null ? 0 : v); });
+	var list_info_purchase_template = Handlebars.compile($("#list_info_purchase").html());
+</script>
+
+<div class="admin-shell">
+	<th:block th:replace="~{component/admin-side}" />
+
+	<div class="admin-main">
+		<header class="admin-top">
+			<button type="button" class="admin-burger" data-side-open aria-label="메뉴 열기">
+				<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+					<path d="M1 1h16M1 7h16M1 13h16"/>
+				</svg>
+			</button>
+
+			<p class="admin-top__crumb">
+				<a href="admin_main.html">efilow</a> / <span data-crumb-slot>운영 개요</span>
+			</p>
+
+			<div class="admin-top__right">
+				<a class="btn-a btn-a--sm" href="../index.html" target="_blank" rel="noopener">스토어 보기 &#8599;</a>
+				<!-- 알림: 서버에 쇼핑몰용 알림 기능이 없어 숨겨 둔다.
+				     (alarm 리소스는 다른 프로젝트용이라 여기 쓸 수 없다) -->
+				<!-- 로그인한 관리자 이름. js/admin.js 가 토큰의 회원번호로 조회해 채운다 -->
+				<a class="admin-top__me" href="admin_mypage.html" data-admin-me title="내 계정">&mdash;</a>
+			</div>
+		</header>
+
+		<main class="admin-body">
+			<div class="admin-head">
+				<div>
+					<h1 class="admin-head__title">회원 상세</h1>
+					<p class="admin-head__desc"><span data-who>&mdash;</span></p>
+				</div>
+				<p class="admin-head__meta" data-today>&mdash;</p>
+			</div>
+
+			<nav class="admin-subnav">
+				<a href="admin_members.html" class="is-active">회원 목록</a>
+			</nav>
+
+			<div class="grid-a grid-a--side">
+
+				<section class="card-a">
+					<div class="card-a__head">
+						<h2 class="card-a__title" data-m-name>&mdash;</h2>
+						<div class="card-a__tools"><span class="tag tag--info" data-m-grade>&mdash;</span></div>
+					</div>
+
+					<!-- 서버 연동 지점: PUT /api/user -->
+					<form data-member>
+						<input type="hidden" id="detail_user_id" value="">
+
+						<div class="f__row">
+							<div class="f">
+								<label class="f__label" for="detail_user_name">이름</label>
+								<input class="in" id="detail_user_name" name="name" type="text">
+							</div>
+							<div class="f">
+								<label class="f__label" for="detail_user_nick">닉네임</label>
+								<input class="in" id="detail_user_nick" name="nick" type="text">
+							</div>
+						</div>
+
+						<div class="f__row">
+							<div class="f">
+								<!-- 아이디가 곧 이메일이라 고칠 수 없게 보여주기만 한다 (listenerAfterDetail 이 username 으로 채움) -->
+								<label class="f__label" for="detail_user_username">아이디 (이메일)</label>
+								<input class="in" id="detail_user_username" type="text" disabled>
+							</div>
+							<div class="f">
+								<label class="f__label" for="detail_user_phone">연락처</label>
+								<input class="in" id="detail_user_phone" name="phone" type="tel">
+							</div>
+						</div>
+
+						<div class="f__row">
+							<div class="f">
+								<label class="f__label" for="detail_user_birthyear">출생연도</label>
+								<input class="in" id="detail_user_birthyear" name="birthyear" type="number" min="1900" max="2100" placeholder="예: 1998">
+							</div>
+							<div class="f">
+								<label class="f__label" for="detail_user_gender">성별</label>
+								<input class="in" id="detail_user_gender" name="gender" type="text" placeholder="서버에 자유 입력값으로 저장됩니다">
+							</div>
+						</div>
+
+						<div class="f">
+							<label class="f__label" for="detail_user_region">지역</label>
+							<input class="in" id="detail_user_region" name="region" type="text">
+						</div>
+
+						<button class="btn-a btn-a--primary" type="submit">회원 정보 저장</button>
+					</form>
+				</section>
+
+				<div>
+					<section class="card-a">
+						<div class="card-a__head"><h2 class="card-a__title">구매 정보</h2></div>
+						<p class="kpi__value" data-m-amount>$0</p>
+						<p class="f__help" data-m-stats>누적 주문 0건</p>
+
+						<dl class="dl" style="margin-block-start:var(--sp-md)">
+							<div class="dl__row"><dt style="flex:1">회원번호</dt>
+								<dd style="flex:0 0 auto"><span data-m-id>&mdash;</span></dd></div>
+							<div class="dl__row"><dt style="flex:1">아이디</dt>
+								<dd style="flex:0 0 auto"><span data-m-username>&mdash;</span></dd></div>
+							<div class="dl__row"><dt style="flex:1">가입 경로</dt>
+								<dd style="flex:0 0 auto"><span data-m-rfrom>&mdash;</span></dd></div>
+							<div class="dl__row"><dt style="flex:1">주문 내역 보기</dt>
+								<dd style="flex:0 0 auto"><a class="state-txt" href="#" data-go-orders>&rarr;</a></dd></div>
+						</dl>
+
+						<p class="f__help" style="margin-block-start:var(--sp-md)" data-m-last>가입일 &mdash;</p>
+					</section>
+
+					<section class="card-a">
+						<div class="card-a__head"><h2 class="card-a__title">계정 상태</h2></div>
+						<p class="note note--plain" data-m-state>&mdash;</p>
+						<p class="f__help" data-m-blockreason hidden></p>
+						<!-- 차단 : POST /api/user/block -->
+						<div class="actions" style="margin-block-start:var(--sp-sm)">
+							<button class="btn-a btn-a--sm" type="button" data-block hidden>회원 차단</button>
+							<button class="btn-a btn-a--sm" type="button" data-unblock hidden>차단 해제</button>
+						</div>
+						<p class="f__help" style="margin-block-start:var(--sp-xs)">
+							차단하면 바로 로그아웃되고 다시 로그인할 수 없습니다. 비밀번호를 잊은 회원은 로그인 화면의 "Lost your password?"로 직접 재설정하도록 안내해 주세요.
+						</p>
+					</section>
+				</div>
+
+			</div>
+
+			<!-- 주문 내역 : 서버 연동 지점 GET /api/purchase/scrollList?userId= -->
+			<section class="card-a" style="margin-block-start:var(--admin-gap)">
+				<div class="card-a__head">
+					<h2 class="card-a__title">최근 주문</h2>
+					<div class="card-a__tools"><a class="btn-a btn-a--sm" href="admin_orders.html">주문 전체 보기</a></div>
+				</div>
+				<div class="table-wrap">
+					<table class="table-a">
+						<thead><tr><th>주문번호</th><th>상품</th><th>금액</th><th>상태</th></tr></thead>
+						<tbody data-orders id="tbody_purchase_list"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<p class="hint">회원 정보 조회와 수정은 관리자 활동 기록에 남습니다.</p>
+		</main>
+	</div>
+</div>
+
+<!-- 서버와 대화하는 공용 함수들(func_ajax 등) -->
+<script src="../assets/default/custom.js"></script>
+<!-- 로그인 안 한 상태로 들어오면 관리자 로그인 화면으로 보낸다 (custom.js 다음에 와야 함) -->
+<script src="../js/admin_guard.js"></script>
+
+<!-- 가입 경로 코드를 글자로 바꾸기 위한 숨은 선택지 (custom.js 의 listenerSetSearchKeyword 가 읽는다) -->
+<select class="select_search_user_keyword" name="rfrom" style="display:none">
+	<option value="1000">직접 가입</option>
+	<option value="2100">전화번호</option>
+	<option value="3100">구글</option>
+	<option value="3200">애플</option>
+	<option value="3300">카카오</option>
+	<option value="3400">네이버</option>
+	<option value="3500">깃허브</option>
+</select>
+<!-- 주문 상태 코드를 글자로 바꾸기 위한 숨은 선택지 -->
+<select class="select_search_purchase_keyword" name="process" style="display:none">
+	<option value="0">진행 중</option>
+	<option value="200">결제 완료</option>
+	<option value="300">배송중</option>
+	<option value="350">배송완료</option>
+	<option value="400">취소</option>
+	<option value="410">환불</option>
+	<option value="500">반품요청</option>
+	<option value="510">반품승인</option>
+	<option value="520">반품완료</option>
+	<option value="590">반품거절</option>
+</select>
+
+<script>
+/* ============================================================================
+   회원 상세 — 서버 연동
+
+   주소의 ?id= 가 회원 번호다.
+   회원 정보 수정은 회원 정보 카드, 차단은 계정 상태 카드. (회원 등급 · 운영 메모 · 배송지는 두지 않는다)
+   ============================================================================ */
+
+var userId = null;
+
+$(document).ready(function () {
+	userId = new URLSearchParams(location.search).get("id");
+	if (!userId) { TMA.toast("회원번호가 없습니다."); return; }
+
+	detail_user();
+	search_purchase();
+
+	$(document).on("click", "[data-block]",      function () { block_user(true); });
+	$(document).on("click", "[data-unblock]",    function () { block_user(false); });
+});
+
+/* ── 차단 · 해제 : POST /api/user/block ──────────────────────────────────── */
+function block_user(blocked) {
+	let reason = null;
+	if (blocked) {
+		reason = window.prompt("차단 사유를 입력하세요 (관리자만 봅니다)");
+		if (reason == null) { return; }
+		if ($.trim(reason) === "") { TMA.toast("차단 사유를 입력해 주세요."); return; }
+	} else if (!window.confirm("차단을 해제할까요? 회원이 다시 로그인할 수 있습니다.")) {
+		return;
+	}
+	let _data = new Map();
+	_data.url  = "/api/user/block";
+	_data.type = "POST";
+	_data.param = { id: Number(userId), blocked: blocked, reason: reason };
+	_data.success = function () { TMA.toast(blocked ? "회원을 차단했습니다." : "차단을 해제했습니다."); detail_user(); };
+	_data.error = function () { TMA.toast("처리하지 못했습니다. 내 계정은 차단할 수 없습니다."); };
+	func_ajax(_data);
+}
+
+/* ── ① 회원 정보 : GET /api/user ────────────────────────────────────────── */
+function detail_user() {
+	let _data = new Map();
+	_data.url  = "/api/user";
+	_data.type = "GET";
+	_data.param = { id: userId };
+
+	_data.success = function (d) {
+		// listenerAfterDetail 이 #detail_user_○○ 입력칸을 자동으로 채워준다
+		listenerAfterDetail(d, "user");
+		$("#detail_user_id").val(d["id"]);
+
+		let name = d["name"] || d["nick"] || d["username"] || ("회원 " + d["id"]);
+		let mail = d["email"] || d["username"];
+		$("[data-who]").text(name + (mail ? " · " + mail : ""));
+		// 닉네임을 정한 적이 없으면 서버가 회원 코드를 넣어둔다. 회원이 정한 값이 아니니 비워서 보여준다.
+		if (d["nick"] && d["nick"] === d["code"]) { $("#detail_user_nick").val(""); }
+		$("[data-m-name]").text(name);
+		$("[data-m-grade]").text(d["deleted"] ? "탈퇴 회원" : "정상 회원");
+
+		$("[data-m-id]").text("M-" + d["id"]);
+		$("[data-m-username]").text(d["username"] || "—");
+		$("[data-m-rfrom]").text(
+			$('.select_search_user_keyword option[value="' + d["rfrom"] + '"]').text() || d["rfrom"] || "—");
+		$("[data-m-last]").text("가입일 " + String(d["createdAt"] || "").substring(0, 10));
+		$("[data-m-state]").text(d["deleted"] ? "탈퇴 처리된 계정입니다."
+			: d["blocked"] ? "차단된 계정입니다. 로그인할 수 없습니다." : "정상 이용 중입니다.");
+		$("[data-m-blockreason]").text(d["blocked"] ? "차단 사유: " + (d["blockreason"] || "—") : "").prop("hidden", !d["blocked"]);
+		if (d["blocked"]) { $("[data-m-grade]").text("차단 회원"); }
+
+		// 버튼 : 탈퇴 회원은 아무것도, 차단 회원은 해제만
+		$("[data-block]").prop("hidden", !!d["deleted"] || !!d["blocked"]);
+		$("[data-unblock]").prop("hidden", !!d["deleted"] || !d["blocked"]);
+	};
+
+	_data.error = function () { TMA.toast("회원 정보를 불러오지 못했습니다."); };
+	func_ajax(_data);
+}
+
+/* ── ② 회원 정보 저장 : PUT /api/user ───────────────────────────────────── */
+/* /api/user/info 는 이름·이메일·연락처를 서버가 버리므로 /api/user 를 쓴다. */
+function update_user() {
+	let _param = {
+		id        : Number(userId),
+		name      : $.trim($("#detail_user_name").val()),
+		// 비워두면 보내지 않는다 (서버가 기존 닉네임을 그대로 둔다)
+		nick      : $.trim($("#detail_user_nick").val()) || undefined,
+		// 아이디가 곧 이메일. 예전 계정처럼 email 칸이 비어 있어도 저장하면 채워진다.
+		email     : $.trim($("#detail_user_username").val()) || undefined,
+		phone     : $.trim($("#detail_user_phone").val()),
+		gender    : $.trim($("#detail_user_gender").val()),
+		region    : $.trim($("#detail_user_region").val())
+	};
+	let by = $("#detail_user_birthyear").val();
+	if (by !== "") { _param.birthyear = Number(by); }
+
+	let _data = new Map();
+	_data.url  = "/api/user";
+	_data.type = "PUT";
+	_data.param = _param;
+	_data.success = function () {
+		TMA.toast("저장했습니다.");
+		detail_user();
+	};
+	_data.error = function () {
+		TMA.toast("저장하지 못했습니다. 권한과 로그인 상태를 확인하세요.");
+	};
+	func_ajax(_data);
+}
+
+/* ── ③ 이 회원의 주문 : GET /api/purchase/scrollList ────────────────────── */
+function search_purchase() {
+	let _data = new Map();
+	_data.url  = "/api/purchase/scrollList";
+	_data.type = "GET";
+	_data.param = { perpage: 10, orderby: "id", orderway: "DESC", cursor: null, userId: userId, deleted: false };
+
+	_data.success = function (obj_data) {
+		$("#tbody_purchase_list").html("");
+		let sum = 0;
+		for (let each of obj_data) {
+			sum += Number(each["price"] || 0);
+			$("#tbody_purchase_list").append(
+				list_info_purchase_template({ resultData_purchase: [each] })
+			);
+		}
+		listenerSetSearchKeyword("purchase");   // 200 → "결제 완료" 로 치환
+
+		$("[data-m-amount]").text(usd(sum));
+		$("[data-m-stats]").text("누적 주문 " + obj_data.length + "건 (최근 10건 기준)");
+
+		if (obj_data.length === 0) {
+			$("#tbody_purchase_list").html(
+				'<tr><td colspan="4" class="wrap" style="color:var(--fg-muted)">주문 내역이 없습니다.</td></tr>');
+		}
+	};
+
+	_data.error = function () {
+		$("#tbody_purchase_list").html(
+			'<tr><td colspan="4" class="wrap" style="color:var(--fg-muted)">주문 내역을 불러오지 못했습니다.</td></tr>');
+	};
+	func_ajax(_data);
+}
+
+/* ── ④ 화면 조작 연결 ───────────────────────────────────────────────────── */
+$(function () {
+
+	$(document).on("submit", "[data-member]", function (e) {
+		e.preventDefault();
+		update_user();
+	});
+
+	$(document).on("click", "[data-go-orders]", function (e) {
+		e.preventDefault();
+		location.href = "admin_orders.html";
+	});
+
+});
+</script>
+
+</body>
+</html>

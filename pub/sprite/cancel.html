@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="../../favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Payment cancelled — efilow</title>
+	<link rel="stylesheet" href="../../css/base.css?v=20261114">
+	<link rel="stylesheet" href="../../css/components.css?v=20261114g">
+	<link rel="stylesheet" href="../../css/layout.css">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<main class="container pay-return">
+
+	<a class="pay-return__logo" href="../../index.html">
+		<img src="../../img/efilow/logo-wide.png" alt="efilow" width="959" height="281">
+	</a>
+
+	<h1 class="pay-return__title">Payment cancelled</h1>
+	<p class="pay-return__text">
+		You haven’t been charged. Your basket is still here,
+		so you can pick up where you left off whenever you’re ready.
+	</p>
+	<p class="pay-return__text pay-return__ref" data-ref hidden></p>
+
+	<div class="pay-return__actions">
+		<a class="btn btn--primary" href="../../cart.html">Back to basket</a>
+		<a class="btn btn--outline" href="../../shop.html">Keep shopping</a>
+	</div>
+
+</main>
+
+<style>
+.pay-return {
+	display: grid;
+	place-items: center;
+	align-content: center;
+	gap: var(--sp-sm);
+	min-height: 100svh;
+	text-align: center;
+}
+.pay-return__logo { display: block; width: min(180px, 55%); line-height: 0; margin-block-end: var(--sp-md); }
+.pay-return__logo img { display: block; width: 100%; height: auto; }
+.pay-return__title { margin: 0 0 8px; font-family: var(--font-point); font-weight: 800; font-size: clamp(28px, 4vw, 40px); }
+.pay-return__text { margin: 0 auto 6px; max-width: 46ch; font-size: 18px; line-height: 1.7; }
+.pay-return__ref { font-size: 13px; color: var(--fg-muted, #666); }
+.pay-return__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-block-start: var(--sp-md); }
+</style>
+
+<script src="../../assets/default/custom.js"></script>
+<script src="../../js/common.js"></script>
+
+<script>
+/* ============================================================================
+   결제 취소 복귀 화면
+
+   스트라이프 결제창에서 취소하면 이 주소로 돌아온다.
+   (주소는 서버 PaymentServiceimpl 에 하드코딩되어 있다.)
+
+   서버에 만들어둔 주문은 "결제 전"(process=0) 상태 그대로 남는다.
+   되살리려면 다시 결제해야 하므로, 장바구니는 건드리지 않고 그대로 둔다.
+   주문번호만 안내로 보여준다.
+   ============================================================================ */
+
+$(function () {
+	var order = pendingOrderGet();
+	if (order && order.code) {
+		// 결제 전 주문은 내 주문의 Pay Now 로 다시 결제할 수 있다 (WBS 4.2.1, 결제창을 연 뒤 24시간 안)
+		$('[data-ref]')
+			.text('Unpaid order: ' + order.code + ' — you can pay for it within 24 hours with “Pay Now” in My Account.')
+			.prop('hidden', false);
+	}
+	// 내 주문에서 다시 결제하다 취소했으면 장바구니가 아니라 내 주문으로 돌려보낸다
+	if (order && order.source === 'repay') {
+		$('.pay-return__text').first().text('You haven’t been charged. Your order is still waiting for payment.');
+		$('.pay-return__actions .btn--primary').attr('href', '../../mypage.html?tab=orders').text('Back to My Orders');
+	}
+
+	// 다음 결제 때 옛 주문 정보를 잘못 쓰지 않도록 지운다.
+	pendingOrderClear();
+});
+</script>
+
+</body>
+</html>

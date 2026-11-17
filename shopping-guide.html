@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<title>Shopping Guide — efilow</title>
+	<meta name="description" content="Everything you need to know about placing orders and making payments at efilow.">
+	<link rel="stylesheet" href="css/base.css?v=20261114">
+	<link rel="stylesheet" href="css/components.css?v=20261114g">
+	<link rel="stylesheet" href="css/layout.css?v=20261116">
+	<link rel="stylesheet" href="css/guide.css?v=20261114b">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="js/common.js" defer></script>
+
+<body>
+
+<th:block th:replace="~{component/header}" />
+
+<main class="guide container">
+
+	<!-- 피그마 Shopping Guide : 제목 → 소개 한 줄 → 01 ~ 05 (가운데 폭 850) -->
+	<header class="guide-head">
+		<p class="guide-head__sub">Orders &amp; Payments</p>
+		<h1 class="guide-head__title">Shopping Guide</h1>
+	</header>
+
+	<p class="guide-intro">Everything you need to know about placing orders and making payments.</p>
+
+	<section class="guide-sec">
+		<h2>01. How to Order</h2>
+		<ol>
+			<li>Browse our products and select your favorites.</li>
+			<li>Choose your preferred options and add items to your cart.</li>
+			<li>Review your cart and proceed to checkout.</li>
+			<li>Enter your shipping and payment details.</li>
+			<li>Complete your purchase and receive an order confirmation email.</li>
+		</ol>
+	</section>
+
+	<!-- 결제 수단 : 기획안의 Shop Pay · PayPal 은 쓸 수 없어 실제 결제(스트라이프 카드 결제)에 맞췄다 -->
+	<section class="guide-sec">
+		<h2>02. Payment Methods</h2>
+		<p>We accept the following payment methods:</p>
+		<ul>
+			<li>Credit &amp; Debit Cards (Visa, Mastercard, American Express and more)</li>
+			<li>Apple Pay &amp; Google Pay (on supported devices)</li>
+			<li>Other available payment options at checkout</li>
+		</ul>
+		<p>Available payment methods may vary depending on your location.</p>
+	</section>
+
+	<!-- 결제가 끝나면 서버가 주문 확인 메일을 보낸다 (OrderMailServiceimpl.sendOrderConfirmed) -->
+	<section class="guide-sec">
+		<h2>03. Order Confirmation</h2>
+		<p>Once your order is successfully placed, you'll receive a confirmation email with your order details.</p>
+		<p>Please check your spam folder if you don't see the email in your inbox.</p>
+	</section>
+
+	<section class="guide-sec">
+		<h2>04. Order Changes &amp; Cancellations</h2>
+		<p>Need to make a change? Please contact us as soon as possible.</p>
+		<p>We'll do our best to accommodate your request, but changes or cancellations may not be possible once your order has been processed.</p>
+	</section>
+
+	<section class="guide-sec">
+		<h2>05. Need Help?</h2>
+		<p>Have a question about your order or payment?</p>
+		<p>Our team is here to help.</p>
+		<p class="guide-sec__link"><a href="contact.html">Contact Us &rarr;</a></p>
+		<!-- 기획안에 없음 : FAQ 화면으로 가는 길 (푸터 · 메뉴는 기획안 그대로 두고 여기서 연결) -->
+		<p class="guide-sec__link guide-sec__link--sub"><a href="faq.html">Read our FAQ &rarr;</a></p>
+	</section>
+
+</main>
+
+<th:block th:replace="~{component/footer}" />
+<script src="assets/default/custom.js"></script>
+</body>
+</html>

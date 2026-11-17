@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- 바깥 사이트로 나갈 때 주소(주문번호 등)를 넘기지 않는다 -->
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="icon" href="favicon.ico?v=2">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+	<meta name="theme-color" content="#ff8c1f">
+	<title>Shop — efilow</title>
+	<link rel="stylesheet" href="css/base.css?v=20261114">
+	<link rel="stylesheet" href="css/components.css?v=20261114g">
+	<link rel="stylesheet" href="css/layout.css?v=20261116">
+	<link rel="stylesheet" href="css/shop.css?v=20261114b">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script src="js/common.js" defer></script>
+
+	<script src="assets/default/handlebars.min.js"></script>
+</head>
+<body>
+<!-- 상품 카드 (피그마 기획안 Shop · 카드 314×442) : 사진 · 상품명 · 할인 전 가격(취소선) · 판매가 · 태그 · 찜
+     마우스를 올리면 사진 위에 담기 버튼. 옵션이 하나면 바로 담고, 여럿이면 상세 화면으로, 재고가 없으면 품절 -->
+<script id="list_info_product" type="text/x-handlebars-template">
+	{{#resultData_product}}
+	<li class="shop-card">
+		<div class="shop-card__visual">
+		<a class="shop-card__media" href="product.html?id={{id}}"><img src="{{img}}" alt="{{title}}" width="1000" height="1000" loading="lazy"></a>
+		{{#if soldOut}}
+		<button type="button" class="shop-card__add" disabled>Sold out</button>
+		{{else}}{{#if optId}}
+		<button type="button" class="shop-card__add" onclick="listener_card_add('{{id}}')">Add to cart</button>
+		{{else}}
+		<a class="shop-card__add" href="product.html?id={{id}}">Choose options</a>
+		{{/if}}{{/if}}
+		</div>
+		<div class="shop-card__info">
+			<a class="shop-card__title" href="product.html?id={{id}}">{{title}}</a>
+			<p class="shop-card__price">{{#if originprice}}<s>{{money originprice}}</s> {{/if}}<b>{{money minPrice}}</b>{{#if range}}<span class="shop-card__from">~</span>{{/if}}</p>
+		</div>
+		<p class="shop-card__tags">{{#each tagList}}<a href="shop.html?q={{enc this}}">#{{this}}</a> {{/each}}</p>
+		<label class="shop-card__like">
+			<input type="checkbox" aria-label="Add to wishlist" id="input_productlike_{{id}}" onchange="listener_toggle_productlike('{{id}}')" />
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.6 3.2 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.6 0 5.6 3.6 4.3 6.7C19.5 16.4 12 21 12 21Z"/>
+			</svg>
+			<img src="img/efilow/card-heart.png" alt="" width="250" height="250">
+		</label>
+		<div class="hide" style="display: none">
+			<input class="input_cursor_product_id" value="{{id}}"/>
+		</div>
+	</li>
+	{{/resultData_product}}
+</script>
+<script type="text/javascript">
+	// 별점 — 서버가 주는 avgreviewpoint(평균) 와 countreviewcmt(후기 수) 를 그린다
+	Handlebars.registerHelper('stars', function (v) { return starsText(v); });
+	Handlebars.registerHelper('score', function (v) { return (Number(v) || 0).toFixed(1); });
+	// 가격 (센트 → $12.99)
+	Handlebars.registerHelper('money', function (v) { return usd(v || 0); });
+	Handlebars.registerHelper('enc', function (v) { return encodeURIComponent(v); });
+
+	var list_info_product = $("#list_info_product").html();
+	var list_info_product_template = Handlebars.compile(list_info_product);
+</script>
+
+<th:block th:replace="~{component/header}" />
+
+<main class="container">
+
+	<!-- 위쪽 배너 (피그마 Shop · Second-Section) : 보고 있는 목록(전체 · 베스트 · 신상품 · 카테고리 · 검색)에 따라 글자가 바뀐다 -->
+	<section class="shop-hero">
+		<p class="shop-hero__sub" data-sub>Explore All Products</p>
+		<h1 class="shop-hero__title" data-title>Shop All</h1>
+	</section>
+
+	<!-- 경로 (피그마 "Shop / All") -->
+	<nav class="shop-crumb" aria-label="Breadcrumb">
+		<a href="shop.html">Shop</a> / <span data-crumb>All</span>
+	</nav>
+
+	<!-- 서버 연동 지점: GET /api/product/scrollList (카테고리는 cate 숫자로 전달) -->
+	<input type="hidden" id="input_product_keyword_changed" value=""/>
+	<ul class="shop-grid" data-products id="tbody_product_list">
+	</ul>
+	<div class="shop-more">
+		<button type="button" class="btn btn--outline" id="btn_product_more" hidden onclick="search_product()">View more</button>
+	</div>
+	<!-- 결과가 없을 때 (검색 · 카테고리) -->
+	<div class="empty" data-products-empty hidden>
+		<p class="empty__title">No products found</p>
+		<p class="empty__text" data-products-empty-text></p>
+		<a class="btn btn--outline" href="shop.html">View all products</a>
+	</div>
+
+</main>
+
+<th:block th:replace="~{component/footer}" />
+<script src="assets/default/custom.js"></script>
+
+
+<script>
+/* 이 페이지 전용 — 주소의 ?category= 로 카테고리를 고른다.
+   카테고리 칩은 서버 목록(TMM.categories, js/common.js)으로 다시 그리고, 고른 칩의 data-cate(=code)를 서버에 넘긴다.
+   서버를 못 부르면 화면에 적힌 기본 칩을 그대로 쓴다. 칩을 정한 뒤에 상품을 부른다. */
+var shopCate = "";
+/* 전체 · 베스트 · 신상품 : 헤더 메뉴의 shop.html?view=best-sellers / new-arrivals (서버의 bestseller · newarrival 표시) */
+var SHOP_VIEWS = {
+	'':             { title: 'Shop All',     sub: 'Explore All Products',        crumb: 'All' },
+	'best-sellers': { title: 'Best Sellers', sub: 'Our Most Loved Products',     crumb: 'Best Sellers', param: 'bestseller' },
+	'new-arrivals': { title: 'New Arrivals', sub: 'Discover What\u2019s New',    crumb: 'New Arrivals', param: 'newarrival' }
+};
+var shopView = '';   // 화면이 열리면 주소의 view 로 정한다 (TMM 은 js/common.js 가 읽힌 뒤에 쓸 수 있다)
+
+/* 배너 · 경로 글자 : 검색 > 카테고리 > 보고 있는 목록 순서로 정한다 */
+function render_shop_head(cateLabel) {
+	var v = SHOP_VIEWS[shopView], q = $.trim(TMM.param('q') || '');
+	var title = v.title, sub = v.sub, crumb = v.crumb;
+	if (cateLabel) {
+		title = cateLabel; sub = shopView ? v.title : 'Explore ' + cateLabel;
+		crumb = shopView ? v.crumb + ' / ' + cateLabel : cateLabel;
+	}
+	if (q) { title = '\u201c' + q + '\u201d'; sub = 'Search Results'; crumb = 'Search'; }
+	$('[data-title]').text(title);
+	$('[data-sub]').text(sub);
+	$('[data-crumb]').text(crumb);
+	document.title = title.replace(/[\u201c\u201d]/g, '') + ' \u2014 efilow';
+}
+
+$(function () {
+	shopView = SHOP_VIEWS[TMM.param('view') || ''] ? (TMM.param('view') || '') : '';
+	var slug = TMM.param('category') || '';
+
+	// 카테고리 주소(shop.html?category=bath-time)로 들어오면 서버 카테고리 목록에서 번호(code)와 이름을 찾는다.
+	// (기획안에 카테고리 칩이 없어 화면에는 그리지 않는다. 없는 카테고리면 전체를 보여준다)
+	TMM.categories(function (list) {
+		var found = slug ? (list || []).find(function (c) { return String(c.slug) === slug; }) : null;
+		shopCate = found ? String(found.code) : '';
+		render_shop_head(found ? found.title : '');
+		search_product();
+	});
+});
+</script>
+
+<script>
+	// 상품 목록은 카테고리 카테고리를 정한 뒤 위 스크립트가 부른다 (search_product). "View more" 로 다음 12개.
+	var SHOP_PER = 12;
+	function search_product() {
+		let _data = new Map();
+		_data.url = "/api/product/scrollList";
+		_data.type = "GET";
+		let cursor = listenerGetCursor("product");
+		let q = $.trim(TMM.param('q') || '');
+		_data.param = {
+			perpage: SHOP_PER
+			, orderby: "id"
+			, orderway: "DESC"
+			, cursor: cursor
+			, cate: shopCate                 // 선택한 카테고리(없으면 전체)
+			, keyword: q                     // 헤더 검색어 : 상품명 또는 태그
+			, deleted: false
+		};
+		var vp = SHOP_VIEWS[shopView].param;   // 베스트만 · 신상품만
+		if (vp) { _data.param[vp] = true; }
+		$("#btn_product_more").prop("disabled", true);
+
+		_data.success = function (tempList) {
+			// 첫 페이지가 비어 있으면 안내를 보여준다
+			if (cursor == null) {
+				$("[data-products-empty]").prop("hidden", tempList.length > 0);
+				$("#tbody_product_list").prop("hidden", tempList.length === 0);
+				$("[data-products-empty-text]").text(q
+					? "We couldn\u2019t find anything for \u201c" + q + "\u201d. Try another word."
+					: "There are no products here yet. Please check back soon.");
+			}
+			for (let each of tempList) {
+				shopCardPrepare(each);   // 할인 전 가격 · 품절 · 태그 (js/common.js)
+				$("#tbody_product_list").append(list_info_product_template({"resultData_product": [each]}));
+				$("#input_productlike_" + each["id"]).prop("checked", each["liked"]);
+			}
+			listenerAfterScrollList("product");
+			// 꽉 차게 왔으면 더 있을 수 있다
+			$("#btn_product_more").prop("hidden", tempList.length < SHOP_PER).prop("disabled", false);
+		}
+		_data.error = function (xhr) {
+			$("#btn_product_more").prop("disabled", false);
+			TMM.toast(errorMessage(xhr, "Could not load products. Please try again."));
+		}
+		func_ajax(_data);
+	}
+
+	// 카드의 담기 · 찜은 js/common.js (listener_card_add · listener_toggle_productlike)
+</script>
+
+</body>
+</html>
