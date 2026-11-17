@@ -57,6 +57,10 @@ const TMM = {
 }*/
 
 /** 주소에서 파일 이름만 꺼낸다 (/a/b/shop.html?x=1 → shop.html) */
+/** 모바일 메뉴에서 고른 배송 나라 (없으면 '') */
+TMM.SHIP_TO_KEY = 'amocosplus.shipTo';
+TMM.shipTo = function () { try { return localStorage.getItem(TMM.SHIP_TO_KEY) || ''; } catch (e) { return ''; } };
+
 function pageName(url) {
 	return String(url || '').split(/[?#]/)[0].split('/').pop() || 'index.html';
 }
@@ -66,7 +70,7 @@ function pageName(url) {
 function initHeader() {
 	// 현재 페이지 메뉴 표시 (쿼리·해시가 붙은 링크는 제외)
 	const page = pageName(location.pathname);
-	$('.nav__link, .drawer__list a').each(function () {
+	$('.nav__link').each(function () {
 		const href = $(this).attr('href') || '';
 		if (href.indexOf('?') < 0 && href.indexOf('#') < 0 && pageName(href) === page) $(this).css({ 'text-decoration': 'underline', 'text-underline-offset': '6px' });	// 지금 보는 메뉴 표시 (블랙 밑줄)
 	});
@@ -79,6 +83,7 @@ function initHeader() {
 	const $drawer = $('#drawer');
 
 	$(document).on('click', '[data-drawer-open]', () => {
+		fillShipTo();
 		$drawer.prop('hidden', false);
 		requestAnimationFrame(() => $drawer.addClass('is-open'));
 		$('body').addClass('no-scroll');
@@ -95,6 +100,19 @@ function initHeader() {
 		$('[data-drawer-open]').attr('aria-expanded', 'false');
 		setTimeout(() => $drawer.prop('hidden', true), 300);
 	}
+
+	// 모바일 메뉴 아래 "Ship to" : 나라 목록(js/shipping.js)은 메뉴를 처음 열 때만 불러온다.
+	// 고른 나라는 이 브라우저에 저장해 두고 결제 화면(checkout)의 기본 나라로 쓴다.
+	function fillShipTo() {
+		const $sel = $('[data-ship-to]');
+		if (!$sel.length || $sel.children().length > 1) return;
+		const fill = () => shipFillCountrySelect($sel, TMM.shipTo(), 'Country');
+		if (typeof shipFillCountrySelect === 'function') fill();
+		else $.ajax({ url: 'js/shipping.js', dataType: 'script', cache: true }).done(fill);
+	}
+	$(document).on('change', '[data-ship-to]', function () {
+		try { localStorage.setItem(TMM.SHIP_TO_KEY, $(this).val() || ''); } catch (e) { }
+	});
 
 	// 헤더 검색창
 	const $search = $('#header-search');

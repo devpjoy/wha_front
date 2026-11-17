@@ -50,43 +50,54 @@
 	</form>
 </header>
 
-<!-- 모바일 메뉴 -->
+<!-- 모바일 메뉴 · 검색 (피그마 02 MENU · SEARCH (Mobile)) : 헤더의 ☰ 를 누르면 화면 전체로 열린다 -->
 <div class="drawer" id="drawer" hidden>
-	<div class="drawer__backdrop" data-drawer-close></div>
 	<div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
-		<div class="drawer__scroll">
-			<ul class="drawer__list">
-				<li>
-					<a href="shop.html">Shop</a>
-					<ul>
-						<li><a href="shop.html">Shop All</a></li>
-						<li><a href="shop.html?view=best-sellers">Best Sellers</a></li>
-						<li><a href="shop.html?view=new-arrivals">New Arrivals</a></li>
-					</ul>
-				</li>
-				<li><a href="contact.html">Contact</a></li>
-				<li><a href="our-story.html">Our Story</a></li>
-				<li><a href="cart.html">Cart</a></li>
-				<li>
-					<a href="mypage.html">My Account</a>
-					<ul>
-						<li><a href="mypage.html?tab=orders">Orders</a></li>
-						<li><a href="mypage.html?tab=addresses">Addresses</a></li>
-						<li><a href="mypage.html?tab=profile">Account Details</a></li>
-						<li><a href="mypage.html?tab=wishlist">Wishlist</a></li>
-					</ul>
-				</li>
-			</ul>
-			<ul class="drawer__links">
-				<li><a href="shopping-guide.html">Shopping Guide</a></li>
-				<li><a href="contact.html">Contact Us</a></li>
-			</ul>
-			<a class="menu-card menu-card--crop" href="shop.html?view=new-arrivals">
-							<span class="menu-card__tag"><span>New Arrivals</span></span>
-							<span class="menu-card__media"><img src="img/efilow/menu-new-arrivals.png" alt="" width="1000" height="1000" loading="lazy"></span>
-							<span class="menu-card__go" aria-hidden="true"><img src="img/efilow/menu-circle.svg" alt="" width="20" height="20"><img src="img/efilow/menu-arrow.svg" alt="" width="7.5" height="7.36396"></span>
-						</a>
+
+		<div class="drawer__head">
+			<a class="drawer__logo" href="index.html"><img src="img/amocosplus/logo-black.png" alt="amocosplus" width="500" height="108"></a>
+			<button type="button" class="icon-btn drawer__close" data-drawer-close aria-label="Close menu">
+				<img src="img/amocosplus/icon-close.svg" alt="" width="22" height="22">
+			</button>
 		</div>
-		<button type="button" class="drawer__tab" data-drawer-close aria-label="Close menu"><span>Explore</span></button>
+
+		<div class="drawer__scroll">
+			<form class="drawer__search" action="shop.html" method="get" role="search">
+				<label class="drawer__label" for="drawer-search">Search</label>
+				<input class="drawer__input" id="drawer-search" type="search" name="q" placeholder="Search for a product" autocomplete="off">
+				<ul class="drawer__chips">
+					<li><a href="shop.html?q=Siltarae">Siltarae</a></li>
+					<li><a href="shop.html?q=NMN">NMN</a></li>
+					<li><a href="shop.html?q=Ectoin">Ectoin</a></li>
+					<li><a href="shop.html?q=Vitamin%20C">Vitamin C</a></li>
+				</ul>
+			</form>
+
+			<nav class="drawer__nav" aria-label="Menu">
+				<details class="drawer__group" open>
+					<summary class="drawer__item">Shop</summary>
+					<ul class="drawer__sub">
+						<li><a href="shop.html">All products</a></li>
+						<li><a href="shop.html?category=firming">Firming</a></li>
+						<li><a href="shop.html?category=calming">Calming</a></li>
+						<li><a href="shop.html?category=brightening">Brightening</a></li>
+						<li><a href="shop.html?category=sets">Trio Set</a></li>
+					</ul>
+				</details>
+				<a class="drawer__item" href="our-story.html">Our Story</a>
+				<a class="drawer__item" href="index.html#how-it-works" data-drawer-close>How It Works</a>
+				<a class="drawer__item" href="contact.html">Contact</a>
+				<a class="drawer__item" href="mypage.html">Sign in / My Account</a>
+			</nav>
+		</div>
+
+		<div class="drawer__foot">
+			<label class="drawer__ship">Ship to:
+				<!-- 나라 목록은 메뉴를 처음 열 때 js/shipping.js 로 채운다. 고른 나라는 결제 화면의 기본 나라가 된다 -->
+				<select data-ship-to aria-label="Ship to country"><option value="">Country</option></select>
+			</label>
+			<a href="https://www.instagram.com/amocosplus/" target="_blank" rel="noopener">Instagram</a>
+		</div>
+
 	</div>
 </div>

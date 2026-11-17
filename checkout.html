@@ -177,8 +177,8 @@ function listener_country_changed() {
 }
 
 $(function () {
-	// 기본 나라 없음 — 손님이 직접 고른다
-	shipFillCountrySelect($('#country'), '', 'Select a country');
+	// 기본 나라 : 모바일 메뉴 "Ship to" 에서 고른 나라 (없으면 손님이 직접 고른다)
+	shipFillCountrySelect($('#country'), TMM.shipTo(), 'Select a country');
 	listener_country_changed();
 	$(document).on('change', '#country', listener_country_changed);
 	fill_default_address();
