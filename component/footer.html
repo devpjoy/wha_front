@@ -1,6 +1,7 @@
-<!-- 공통 푸터 : 모든 쇼핑몰 화면이 이 파일 하나를 쓴다 (배포(Vercel)는 scripts/build.js 가, 로컬 서버는 Thymeleaf 가 끼워 넣음). -->
+<!-- 공통 푸터 (피그마 01 HOME · ft footer / 모바일 px footer) : 모든 쇼핑몰 화면이 이 파일 하나를 쓴다 (배포(Vercel)는 scripts/build.js 가, 로컬 서버는 Thymeleaf 가 끼워 넣음).
+     회사 정보의 [ADDRESS] 는 기획안의 클라이언트 확인 값 그대로 둔다. -->
 <footer class="footer">
-	<div class="container footer__top">
+	<div class="footer__top">
 
 		<div class="footer__brand">
 			<a class="footer__logo" href="index.html">
@@ -9,41 +10,62 @@
 			<p class="footer__tagline">decode the secrets of skin concerns.</p>
 		</div>
 
-		<nav class="footer__col" aria-label="My Account">
-			<h2 class="footer__heading">My Account</h2>
+		<!-- PC : 세 줄 목록 -->
+		<nav class="footer__col" aria-label="Shop">
+			<h2 class="footer__heading">Shop</h2>
 			<ul class="footer__links">
-				<li><a href="mypage.html?tab=orders">Orders</a></li>
-				<li><a href="mypage.html?tab=addresses">Addresses</a></li>
-				<li><a href="mypage.html?tab=profile">Account Details</a></li>
-				<li><a href="mypage.html?tab=wishlist">Wishlist</a></li>
+				<li><a href="shop.html">All products</a></li>
+				<li><a href="shop.html">Deep Care Masks</a></li>
+				<li><a href="shop.html">Trio Set</a></li>
 			</ul>
 		</nav>
 
-		<nav class="footer__col" aria-label="Customer Service">
-			<h2 class="footer__heading">Customer Service</h2>
+		<nav class="footer__col" aria-label="Help">
+			<h2 class="footer__heading">Help</h2>
 			<ul class="footer__links">
-				<li><a href="shopping-guide.html">Shopping Guide</a></li>
-				<li><a href="contact.html">Contact Us</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li><a href="contact.html">Wholesale</a></li>
+				<li><a href="shopping-guide.html">Shipping &amp; returns</a></li>
+				<li><a href="privacy.html">Privacy policy</a></li>
 			</ul>
 		</nav>
 
-		<form class="footer__news" data-newsletter>
-			<h2 class="footer__news-title">Be The First To Discover<br>New Arrivals, Exclusive Offers,<br>And More.</h2>
-			<div class="footer__field">
-				<input type="email" name="email" placeholder="Enter Your Email" aria-label="Email address" autocomplete="email" required>
-				<button type="submit" aria-label="Subscribe">
-					<img src="img/efilow/footer-arrow.svg" alt="" width="35" height="35">
-				</button>
-			</div>
-		</form>
+		<div class="footer__col footer__company">
+			<h2 class="footer__heading">Jincostech Co., Ltd.</h2>
+			<ul class="footer__links">
+				<li>CEO Kim Im-jun</li>
+				<li>[ADDRESS]</li>
+				<li><a href="mailto:info@amocosplus.co.kr">info@amocosplus.co.kr</a></li>
+				<li><a href="https://www.instagram.com/amocosplus/" target="_blank" rel="noopener">Instagram</a></li>
+			</ul>
+		</div>
+
+		<!-- 모바일 : 눌러서 펼치는 Shop · Help (기획안 모바일은 제목만 보인다) -->
+		<details class="footer__acc">
+			<summary>Shop</summary>
+			<ul class="footer__links">
+				<li><a href="shop.html">All products</a></li>
+				<li><a href="shop.html">Deep Care Masks</a></li>
+				<li><a href="shop.html">Trio Set</a></li>
+			</ul>
+		</details>
+		<details class="footer__acc">
+			<summary>Help</summary>
+			<ul class="footer__links">
+				<li><a href="contact.html">Contact</a></li>
+				<li><a href="contact.html">Wholesale</a></li>
+				<li><a href="shopping-guide.html">Shipping &amp; returns</a></li>
+				<li><a href="privacy.html">Privacy policy</a></li>
+			</ul>
+		</details>
+		<p class="footer__company-m">Jincostech Co., Ltd. · [ADDRESS] · <a href="mailto:info@amocosplus.co.kr">info@amocosplus.co.kr</a></p>
 
 	</div>
 
-	<!-- 사업자 정보 : js/common.js 의 TMM.BUSINESS 값으로 채운다 (값이 없으면 숨김) -->
+	<!-- 사업자 정보 : js/common.js 의 TMM.BUSINESS 값으로 채운다 (값이 없으면 숨김. 전자상거래법 표시용) -->
 	<div class="footer__biz" data-business-info hidden></div>
 
 	<div class="footer__bottom">
-		<p>© 2026 amocosplus.</p>
-		<p class="footer__legal"><a href="notice.html">Notices</a><a href="terms.html">Terms of service</a><a href="privacy.html">Privacy policy</a></p>
+		<p><span class="footer__copy-pc">© 2026 amocosplus by Jincostech Co., Ltd. All rights reserved.</span><span class="footer__copy-m">© 2026 amocosplus</span></p>
 	</div>
 </footer>

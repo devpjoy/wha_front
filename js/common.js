@@ -71,6 +71,10 @@ function initHeader() {
 		if (href.indexOf('?') < 0 && href.indexOf('#') < 0 && pageName(href) === page) $(this).css({ 'text-decoration': 'underline', 'text-underline-offset': '6px' });	// 지금 보는 메뉴 표시 (블랙 밑줄)
 	});
 
+	// 상단 띠배너 무료배송 금액 (배송비 정책 FREE_SHIPPING_OVER 와 같은 값. 기획안 표기 "$[XX]")
+	const over = FREE_SHIPPING_OVER / 100;
+	$('[data-free-shipping]').text('$' + (over % 1 ? over.toFixed(2) : over));
+
 	// 모바일 메뉴
 	const $drawer = $('#drawer');
 

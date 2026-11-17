@@ -1,7 +1,17 @@
 <!-- 공통 헤더 · 모바일 메뉴 : 모든 쇼핑몰 화면이 이 파일 하나를 쓴다 (배포(Vercel)는 scripts/build.js 가, 로컬 서버는 Thymeleaf 가 끼워 넣음).
      고치면 모든 화면에 반영된다. 경로(img/ · shop.html 등)는 화면 기준이라 쇼핑몰 화면은 모두 맨 위 폴더에 둔다. -->
+<!-- 상단 띠배너 (피그마 01 HOME · div) : 무료배송 기준 금액은 js/common.js 의 FREE_SHIPPING_OVER 로 채운다 -->
+<div class="topbar">
+	<p class="topbar__text"><span class="topbar__pc">Free shipping on orders over</span><span class="topbar__m">Free shipping over</span> <span data-free-shipping>$50</span></p>
+</div>
+
+<!-- 헤더 (피그마 01 HOME · in header / 모바일 px header) -->
 <header class="header">
-	<div class="container header__inner">
+	<div class="header__inner">
+
+		<button type="button" class="icon-btn header__menu" data-drawer-open aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+			<img src="img/amocosplus/icon-menu.svg" alt="" width="22" height="22">
+		</button>
 
 		<a class="header__logo" href="index.html">
 			<img src="img/amocosplus/logo-black.png" alt="amocosplus" width="500" height="108">
@@ -9,51 +19,25 @@
 
 		<nav class="nav" aria-label="Primary">
 			<ul class="nav__list">
-				<li class="nav__item nav__item--mega">
-					<a class="nav__link" href="shop.html">Shop</a>
-					<div class="nav__mega">
-						<div class="nav__mega-list">
-							<p class="nav__mega-title">Shop</p>
-							<ul>
-								<li><a href="shop.html">Shop All</a></li>
-								<li><a href="shop.html?view=best-sellers">Best Sellers</a></li>
-								<li><a href="shop.html?view=new-arrivals">New Arrivals</a></li>
-							</ul>
-						</div>
-						<a class="menu-card" href="shop.html">
-							<span class="menu-card__tag"><span>Shop All</span></span>
-							<span class="menu-card__media"><img src="img/efilow/menu-shop-all.png" alt="" width="1000" height="1000" loading="lazy"></span>
-							<span class="menu-card__go" aria-hidden="true"><img src="img/efilow/menu-circle.svg" alt="" width="20" height="20"><img src="img/efilow/menu-arrow.svg" alt="" width="7.5" height="7.36396"></span>
-						</a>
-						<a class="menu-card" href="shop.html?view=best-sellers">
-							<span class="menu-card__tag"><span>Best Sellers</span></span>
-							<span class="menu-card__media"><img src="img/efilow/menu-best-sellers.png" alt="" width="1000" height="1000" loading="lazy"></span>
-							<span class="menu-card__go" aria-hidden="true"><img src="img/efilow/menu-circle.svg" alt="" width="20" height="20"><img src="img/efilow/menu-arrow.svg" alt="" width="7.5" height="7.36396"></span>
-						</a>
-						<a class="menu-card menu-card--crop" href="shop.html?view=new-arrivals">
-							<span class="menu-card__tag"><span>New Arrivals</span></span>
-							<span class="menu-card__media"><img src="img/efilow/menu-new-arrivals.png" alt="" width="1000" height="1000" loading="lazy"></span>
-							<span class="menu-card__go" aria-hidden="true"><img src="img/efilow/menu-circle.svg" alt="" width="20" height="20"><img src="img/efilow/menu-arrow.svg" alt="" width="7.5" height="7.36396"></span>
-						</a>
-					</div>
-				</li>
-				<li class="nav__item"><a class="nav__link" href="our-story.html">Our Story</a></li>
+				<li><a class="nav__link" href="shop.html">Shop</a></li>
+				<li><a class="nav__link" href="our-story.html">Our Story</a></li>
+				<li><a class="nav__link" href="index.html#how-it-works">How It Works</a></li>
+				<li><a class="nav__link" href="contact.html">Contact</a></li>
 			</ul>
 		</nav>
 
 		<div class="header__right">
-			<button type="button" class="icon-btn" data-search-toggle aria-label="Search" aria-controls="header-search" aria-expanded="false">
-				<img src="img/efilow/icon-search.svg" alt="" width="22.659" height="21.5334">
+			<button type="button" class="icon-btn header__desktop" data-search-toggle aria-label="Search" aria-controls="header-search" aria-expanded="false">
+				<img src="img/amocosplus/icon-search.svg" alt="" width="22" height="22">
 			</button>
-			<a class="icon-btn header__desktop" href="mypage.html" aria-label="My account">
-				<img src="img/efilow/icon-account.svg" alt="" width="22.6564" height="21.5199">
+			<a class="icon-btn header__desktop header__account" href="mypage.html" aria-label="My account">
+				<img src="img/amocosplus/icon-account.svg" alt="" width="22" height="22">
 			</a>
-			<a class="icon-btn header__desktop" href="cart.html" aria-label="Cart">
-				<img src="img/efilow/icon-cart.svg" alt="" width="22.6377" height="21.5199">
+			<a class="icon-btn header__cart" href="cart.html" aria-label="Cart">
+				<img src="img/amocosplus/icon-bag.svg" alt="" width="22" height="22">
 				<!-- 장바구니 개수: common.js 가 서버 값으로 채운다 -->
 				<span class="cart-count" data-cart-count hidden>0</span>
 			</a>
-			<a class="header__contact" href="contact.html">Contact</a>
 		</div>
 
 	</div>
@@ -61,11 +45,9 @@
 	<form class="header-search" id="header-search" action="shop.html" method="get" role="search" hidden>
 		<input class="header-search__input" type="search" name="q" aria-label="Search products" autocomplete="off">
 		<button type="submit" class="header-search__btn" aria-label="Search">
-			<img src="img/efilow/icon-search.svg" alt="" width="22.659" height="21.5334">
+			<img src="img/amocosplus/icon-search.svg" alt="" width="22" height="22">
 		</button>
 	</form>
-
-	<button type="button" class="header__explore" data-drawer-open aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span>Explore</span></button>
 </header>
 
 <!-- 모바일 메뉴 -->
