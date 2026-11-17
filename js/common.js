@@ -700,8 +700,8 @@ function renderBusinessInfo() {
 	});
 	$contact.prop('hidden', !$.trim(b.email || '') && !$.trim(b.phone || ''));
 
-	// 약관 등에 나오는 회사 이름 (없으면 efilow)
-	$('[data-business-name]').text($.trim(b.company || '') || 'efilow');
+	// 약관 등에 나오는 회사 이름 (없으면 amocosplus)
+	$('[data-business-name]').text($.trim(b.company || '') || 'amocosplus');
 }
 
 /* ---- 시작 ---- */

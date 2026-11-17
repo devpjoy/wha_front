@@ -9,7 +9,7 @@
 	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
 	<meta name="theme-color" content="#ff8c1f">
 	<meta name="robots" content="noindex, nofollow">
-	<title>상품 등록 · 수정 · efilow 관리자</title>
+	<title>상품 등록 · 수정 · amocosplus 관리자</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
@@ -84,7 +84,7 @@
 			</button>
 
 			<p class="admin-top__crumb">
-				<a href="admin_main.html">efilow</a> / <span data-crumb-slot>운영 개요</span>
+				<a href="admin_main.html">amocosplus</a> / <span data-crumb-slot>운영 개요</span>
 			</p>
 
 			<div class="admin-top__right">
@@ -189,7 +189,7 @@
 							<div class="f">
 								<label class="f__label" for="detail_product_seotitle">검색 결과 제목 <span class="f__help" data-seo-count="title"></span></label>
 								<input class="in" id="detail_product_seotitle" type="text" maxlength="120"
-								       placeholder="비우면: 상품명 — efilow">
+								       placeholder="비우면: 상품명 — amocosplus">
 							</div>
 							<div class="f">
 								<label class="f__label" for="detail_product_seodescription">검색 결과 설명 <span class="f__help" data-seo-count="desc"></span></label>
@@ -199,7 +199,7 @@
 							</div>
 							<!-- 구글 검색 결과 미리보기 -->
 							<div class="seo-prev" data-seo-preview>
-								<p class="seo-prev__url" data-seo-url>efilow › product</p>
+								<p class="seo-prev__url" data-seo-url>amocosplus › product</p>
 								<p class="seo-prev__title" data-seo-title>&mdash;</p>
 								<p class="seo-prev__desc" data-seo-desc>&mdash;</p>
 							</div>
@@ -470,11 +470,11 @@ function detail_product() {
 }
 
 /* ── 검색 결과 미리보기 : product.html 이 쓰는 규칙과 같다 ───────────────────
-   제목 = 검색 결과 제목 || "상품명 — efilow"
+   제목 = 검색 결과 제목 || "상품명 — amocosplus"
    설명 = 검색 결과 설명 || 상세 설명 앞부분 155자 */
 function seo_cut(t, n) { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.substring(0, n - 1) + "\u2026" : t; }
 function listener_seo_preview() {
-	let title = $.trim($("#detail_product_seotitle").val()) || (($.trim($("#detail_product_title").val()) || "상품명") + " \u2014 efilow");
+	let title = $.trim($("#detail_product_seotitle").val()) || (($.trim($("#detail_product_title").val()) || "상품명") + " \u2014 amocosplus");
 	let desc  = $.trim($("#detail_product_seodescription").val()) || seo_cut($("#detail_product_content").val(), 155) || "상세 설명이 여기에 보입니다.";
 	$("[data-seo-title]").text(seo_cut(title, 60));
 	$("[data-seo-desc]").text(seo_cut(desc, 160));

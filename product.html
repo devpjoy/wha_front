@@ -8,13 +8,13 @@
 	<link rel="icon" href="favicon.ico?v=2">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 	<meta name="theme-color" content="#ff8c1f">
-	<title>Product — efilow</title>
+	<title>Product — amocosplus</title>
 	<!-- 검색 · 공유용. 상품을 불러오면 apply_seo 가 상품별 값(관리자 상품 편집의 검색 노출)으로 바꾼다 -->
-	<meta name="description" content="Gentle skincare from efilow. Beyond Skincare, Into Confidence." data-seo-description>
+	<meta name="description" content="Gentle skincare from amocosplus. Beyond Skincare, Into Confidence." data-seo-description>
 	<meta property="og:type" content="product">
-	<meta property="og:site_name" content="efilow">
-	<meta property="og:title" content="efilow" data-seo-og-title>
-	<meta property="og:description" content="Gentle skincare from efilow. Beyond Skincare, Into Confidence." data-seo-og-description>
+	<meta property="og:site_name" content="amocosplus">
+	<meta property="og:title" content="amocosplus" data-seo-og-title>
+	<meta property="og:description" content="Gentle skincare from amocosplus. Beyond Skincare, Into Confidence." data-seo-og-description>
 	<meta property="og:image" content="" data-seo-og-image>
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261114g">
@@ -111,7 +111,7 @@
 
 	<!-- ④ 브랜드 가치 (피그마 Eighth-Section, 메인과 같은 영역) -->
 	<section class="home-values container">
-		<h2 class="home-values__title">Rediscover Your Skin Confidence with efilow</h2>
+		<h2 class="home-values__title">Rediscover Your Skin Confidence with amocosplus</h2>
 		<ul class="home-values__list">
 			<li class="home-values__item">
 				<img src="img/efilow/value-nature.png" alt="" width="250" height="250">
@@ -172,11 +172,11 @@ $(function () {
 });
 
 /* ── 검색 노출(SEO) : 상품별 검색 결과 제목 · 설명을 탭 제목과 meta 에 넣는다 ──
-   제목 = seotitle || "상품명 — efilow"
+   제목 = seotitle || "상품명 — amocosplus"
    설명 = seodescription || 상세 설명 앞부분 155자
    (관리자 상품 편집의 미리보기도 같은 규칙) */
 function apply_seo(d) {
-	var title = d["seotitle"] || ((d["title"] || "Product") + " — efilow");
+	var title = d["seotitle"] || ((d["title"] || "Product") + " — amocosplus");
 	var desc  = d["seodescription"] || String(d["content"] || "").replace(/\s+/g, " ").trim().substring(0, 155);
 	document.title = title;
 	if (desc) {
@@ -424,7 +424,7 @@ function listener_review_row(d) {
 	// 쇼핑몰 답글 (관리자가 후기 · 별점 화면에서 남긴 것)
 	if (d["reviewreply"]) {
 		$li.append($('<div class="review__reply">')
-			.append($('<p class="review__reply-who">').text("efilow" + (d["reviewreplyat"] ? " · " + String(d["reviewreplyat"]).substring(0, 10) : "")))
+			.append($('<p class="review__reply-who">').text("amocosplus" + (d["reviewreplyat"] ? " · " + String(d["reviewreplyat"]).substring(0, 10) : "")))
 			.append($('<p class="review__body">').text(d["reviewreply"])));
 	}
 	return $li;
