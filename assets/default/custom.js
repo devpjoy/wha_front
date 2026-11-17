@@ -5,7 +5,7 @@
 // (배포 전 서버 기능을 로컬에서 시험할 때, 아직 배포되지 않은 운영 서버로 요청이 가서 실패하지 않게)
 var baseUrlForAjax = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
 	? "http://localhost:8080"
-	: "https://api.zoyypakworks.xyz";	// 운영 서버 (AWS). 바꾸면 vercel.json 의 사진 주소도 같이
+	: "https://amocosplus-api.zoyypakworks.xyz";	// 운영 서버 (AWS). 바꾸면 vercel.json 의 사진 주소도 같이
 // 로그인이 필요할 때 보낼 주소. 관리자 화면은 js/admin_guard.js 에서 admin_login.html 로 바꾼다.
 var loginUrlForAjax = "/index.html";
 
