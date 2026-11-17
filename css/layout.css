@@ -23,11 +23,10 @@
 }
 @media (min-width: 900px) { .header__inner { position: relative; min-height: 84px; } }
 
-/* 로고 파일은 정사각형 안에 글자가 있어서 시안 크기로 잘라 쓴다 */
-/* 모바일 : 기획안(850 폭)의 로고 233 을 화면 폭에 맞춰 줄인 크기 (390 에서 107) */
-.header__logo { display: block; width: clamp(92px, calc(233 * 100vw / 850), 120px); aspect-ratio: 92 / 30; overflow: hidden; }
-.header__logo img { width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 900px) { .header__logo { width: 120px; height: 39px; } }
+/* amocosplus 워드마크 (img/amocosplus/logo-black.png, 500×108 · 여백 없음). 피그마 시안 : 모바일 102×22, PC 130×28 */
+.header__logo { display: block; width: 102px; line-height: 0; }
+.header__logo img { display: block; width: 100%; height: auto; }
+@media (min-width: 900px) { .header__logo { width: 130px; } }
 
 .header__right { display: flex; align-items: center; gap: 8px; }
 .header__contact { display: none; }
@@ -68,7 +67,6 @@
    1280 보다 좁으면 메뉴가 로고 · 아이콘과 부딪혀서 위의 작은 크기를 쓴다. */
 @media (min-width: 1280px) {
 	.header__inner { min-height: clamp(84px, calc(118 * 100vw / 1920), 118px); padding-top: calc(6 * 100vw / 1920); }
-	.header__logo { width: clamp(150px, calc(245 * 100vw / 1920), 245px); height: auto; aspect-ratio: 245 / 80; }
 	.nav { position: absolute; left: 50%; top: 0; bottom: 0; transform: translateX(-50%); padding-top: calc(6 * 100vw / 1920); display: flex; align-items: center; }
 	.nav__list { gap: clamp(56px, calc(87 * 100vw / 1920), 87px); }
 	.nav__link { padding-block: clamp(30px, calc(43 * 100vw / 1920), 43px); font-size: clamp(16px, calc(18 * 100vw / 1920), 18px); }
@@ -243,11 +241,11 @@
 	.contact-page, .cart-page { padding-block-end: 75px; }
 }
 
-.footer__logo { display: block; width: 180px; height: 78px; overflow: hidden; }
-.footer__logo img { width: 100%; height: 100%; object-fit: cover; }
+/* 피그마 시안 : 푸터 로고 120×26 */
+.footer__logo { display: block; width: 120px; line-height: 0; }
+.footer__logo img { display: block; width: 100%; height: auto; }
 .footer__tagline { margin-block-start: 8px; font-size: 15px; line-height: 22px; }
 @media (min-width: 900px) {
-	.footer__logo { width: 239px; height: 103px; }
 	.footer__tagline { font-size: 18px; line-height: 25px; }
 }
 
