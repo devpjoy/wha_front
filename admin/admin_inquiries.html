@@ -28,7 +28,8 @@
 	{{#resultData_qna}}
 	<button type="button" class="qa" data-id="{{id}}">
 		<p class="qa__title">{{cut content}}</p>
-		<p class="qa__meta">{{txt userNick}} · {{txt email}} · {{day createdAt}}</p>
+		<p class="qa__meta">{{#if name}}{{name}}{{else}}{{txt userNick}}{{/if}}{{#unless userId}} (비회원){{/unless}} · {{txt email}}{{#if country}} · {{country}}{{/if}}{{#if company}} · {{company}}{{/if}}{{#if ordercode}} · 주문 {{ordercode}}{{/if}} · {{day createdAt}}</p>
+		<span class="tag"><font class="font_qna_kind_{{kind}}">{{kind}}</font></span>
 		<span class="tag"><font class="font_qna_process_{{process}}">{{process}}</font></span>
 		<span class="tag tag--off"><font class="font_qna_cate_{{cate}}">{{cate}}</font></span>
 		<span style="display:none"><input class="input_cursor_qna_id" value="{{id}}"/></span>
@@ -99,6 +100,19 @@
 							<option value="300">반품 · 교환</option>
 							<option value="400">계정</option>
 							<option value="900">기타</option>
+							<!-- 도매 · 유통 문의 (contact.html 의 Wholesale 탭, WBS 4.2.1) -->
+							<option value="510">도매 · 유통</option>
+							<option value="520">도매 · 소매 입점</option>
+							<option value="530">도매 · OEM/ODM</option>
+							<option value="590">도매 · 기타</option>
+						</select>
+					</div>
+					<div class="f" style="margin:0">
+						<label class="f__label" for="search_qna_kind">구분</label>
+						<select class="sel select_search_qna_keyword" id="search_qna_kind" name="kind">
+							<option value="">전체</option>
+							<option value="100">고객 문의</option>
+							<option value="200">도매 문의</option>
 						</select>
 					</div>
 					<div class="f" style="margin:0">
@@ -228,6 +242,7 @@ function search_qna() {
 		cursor   : listenerGetCursor("qna"),
 		process  : $("#search_qna_process").val(),
 		cate     : $("#search_qna_cate").val(),
+		kind     : $("#search_qna_kind").val(),
 		sdate    : $("#search_qna_sdate").val(),
 		fdate    : $("#search_qna_fdate").val(),
 		deleted  : false
@@ -280,7 +295,7 @@ function listener_qna_detail(obj_id) {
 	let row = qnaRows[obj_id];
 	if (row == null) { return; }
 
-	$("[data-q-title]").text("문의 #" + row["id"] + " · " + (row["userNick"] || "비회원"));
+	$("[data-q-title]").text("문의 #" + row["id"] + " · " + (row["name"] || row["userNick"] || "비회원") + (row["userId"] ? "" : " (비회원)") + (Number(row["kind"]) === 200 ? " · 도매 문의" : ""));
 	$("[data-q-body]").text(row["content"] || "(내용 없음)");
 	$("#detail_qna_id").val(row["id"]);
 	$("#detail_qna_process").val(row["process"] == null ? 0 : row["process"]);
@@ -365,12 +380,13 @@ $(function () {
 		e.preventDefault();
 		$("#search_qna_sdate, #search_qna_fdate").val("");
 		$("#search_qna_cate").val("");
+		$("#search_qna_kind").val("");
 		$("#search_qna_process").val("0");
 		$("[data-tabs] .filters__tab").removeClass("is-active").first().addClass("is-active");
 		listener_qna_keyword_changed();
 	});
 
-	$(document).on("change", "#search_qna_cate, #search_qna_sdate, #search_qna_fdate",
+	$(document).on("change", "#search_qna_cate, #search_qna_kind, #search_qna_sdate, #search_qna_fdate",
 		listener_qna_keyword_changed);
 
 	$(document).on("click", "#btn_qna_more", function () { search_qna(); });
