@@ -652,9 +652,9 @@ function renderCategoryMenus(list) {
  * GA4 속성의 측정 ID("G-" 로 시작)를 아래에 넣으면 고객 화면 모든 페이지에 붙는다. 비워 두면 아무것도 하지 않는다.
  * 관리자 화면(admin/)은 이 파일을 쓰지 않아 집계되지 않는다.
  */
-// efilow 전용 GA4 속성(goodMonday 계정 > efilow). 예전 값 G-20YHQF3DF2 는 타이니무무 속성이라 바꿨다.
+// amocosplus 전용 GA4 속성 (WBS 2.2.5). 예전 값 G-V18WJNCKPE 는 efilow 속성이라 바꿨다.
 // (바꿀 때는 관리자 "통계 분석" 화면 admin/admin_analytics.html 의 안내 문구 속 측정 ID 도 같이)
-TMM.GA_MEASUREMENT_ID = 'G-V18WJNCKPE';
+TMM.GA_MEASUREMENT_ID = 'G-1YZC5E33D0';
 
 function initAnalytics() {
 	const id = TMM.GA_MEASUREMENT_ID;
