@@ -93,29 +93,29 @@
 				</div>
 			</div>
 			<ul class="h-masks__list">
-				<li class="h-mask">
-					<a class="h-mask__media h-mask__media--pink" href="shop.html"><img src="img/amocosplus/home/pouch-collagen.jpg" alt="NMN &amp; Collagen Deep Care Mask pouch" width="680" height="896" loading="lazy"></a>
+				<li class="h-mask" data-home-cate="100">
+					<a class="h-mask__media h-mask__media--pink" href="shop.html" data-home-link><img src="img/amocosplus/home/pouch-collagen.jpg" alt="NMN &amp; Collagen Deep Care Mask pouch" width="680" height="896" loading="lazy"></a>
 					<p class="h-mask__cate h-pc">FIRMING</p>
-					<a class="h-mask__name" href="shop.html">NMN &amp; Collagen Deep Care Mask</a>
+					<a class="h-mask__name" href="shop.html" data-home-link>NMN &amp; Collagen Deep Care Mask</a>
 					<p class="h-mask__desc h-pc">For skin that's lost its bounce.</p>
-					<p class="h-mask__price">$[PRICE] · 4 masks</p>
-					<a class="h-btn h-btn--line h-mask__add h-pc-flex" href="shop.html">Add to cart</a>
+					<p class="h-mask__price" data-home-price>$[PRICE] · 4 masks</p>
+					<a class="h-btn h-btn--line h-mask__add h-pc-flex" href="shop.html" data-home-add>Add to cart</a>
 				</li>
-				<li class="h-mask">
-					<a class="h-mask__media h-mask__media--mint" href="shop.html"><img src="img/amocosplus/home/pouch-ectoin.jpg" alt="Ectoin &amp; Cica Deep Care Mask pouch" width="680" height="896" loading="lazy"></a>
+				<li class="h-mask" data-home-cate="200">
+					<a class="h-mask__media h-mask__media--mint" href="shop.html" data-home-link><img src="img/amocosplus/home/pouch-ectoin.jpg" alt="Ectoin &amp; Cica Deep Care Mask pouch" width="680" height="896" loading="lazy"></a>
 					<p class="h-mask__cate h-pc">CALMING</p>
-					<a class="h-mask__name" href="shop.html">Ectoin® &amp; Cica Deep Care Mask</a>
+					<a class="h-mask__name" href="shop.html" data-home-link>Ectoin® &amp; Cica Deep Care Mask</a>
 					<p class="h-mask__desc h-pc">For red, irritated, sensitive skin.</p>
-					<p class="h-mask__price">$[PRICE] · 4 masks</p>
-					<a class="h-btn h-btn--line h-mask__add h-pc-flex" href="shop.html">Add to cart</a>
+					<p class="h-mask__price" data-home-price>$[PRICE] · 4 masks</p>
+					<a class="h-btn h-btn--line h-mask__add h-pc-flex" href="shop.html" data-home-add>Add to cart</a>
 				</li>
-				<li class="h-mask">
-					<a class="h-mask__media h-mask__media--yellow" href="shop.html"><img src="img/amocosplus/home/pouch-niacin.jpg" alt="Niacin &amp; Vitamin C Deep Care Mask pouch" width="680" height="896" loading="lazy"></a>
+				<li class="h-mask" data-home-cate="300">
+					<a class="h-mask__media h-mask__media--yellow" href="shop.html" data-home-link><img src="img/amocosplus/home/pouch-niacin.jpg" alt="Niacin &amp; Vitamin C Deep Care Mask pouch" width="680" height="896" loading="lazy"></a>
 					<p class="h-mask__cate h-pc">BRIGHTENING</p>
-					<a class="h-mask__name" href="shop.html">Niacin &amp; Vitamin C Deep Care Mask</a>
+					<a class="h-mask__name" href="shop.html" data-home-link>Niacin &amp; Vitamin C Deep Care Mask</a>
 					<p class="h-mask__desc h-pc">For dull skin and uneven tone.</p>
-					<p class="h-mask__price">$[PRICE] · 4 masks</p>
-					<a class="h-btn h-btn--line h-mask__add h-pc-flex" href="shop.html">Add to cart</a>
+					<p class="h-mask__price" data-home-price>$[PRICE] · 4 masks</p>
+					<a class="h-btn h-btn--line h-mask__add h-pc-flex" href="shop.html" data-home-add>Add to cart</a>
 				</li>
 			</ul>
 		</section>
@@ -368,7 +368,33 @@
 
 $(function () {
 	search_popup();
+	search_home_masks();
 });
+
+/* ── 제품 3종 카드 (WBS 3.2.4) : 카테고리마다 첫 상품과 연결한다 ────────────────
+   GET /api/product/scrollList. 상품이 없거나 못 불러오면 기획안 그대로($[PRICE], Shop 링크) 둔다. */
+function search_home_masks() {
+	var _data = new Map();
+	_data.url = '/api/product/scrollList'; _data.type = 'GET';
+	_data.param = { perpage: 60, orderby: 'id', orderway: 'ASC', cursor: null, deleted: false };
+	_data.success = function (list) {
+		(list || []).map(function (p) { return shopCardPrepare(p); });   // 담기용으로 기억해 둔다 (js/common.js)
+		$('[data-home-cate]').each(function () {
+			var cate = $(this).attr('data-home-cate');
+			var p = (list || []).filter(function (x) { return String(x['cate']) === cate; }).sort(function (a, b) { return a.id - b.id; })[0];
+			if (!p) { return; }
+			var href = 'product.html?id=' + encodeURIComponent(p.id);
+			$(this).find('[data-home-link]').attr('href', href);
+			$(this).find('[data-home-price]').text(usd(p['minPrice'] || 0) + (p.range ? '~' : '') + (p['composition'] ? ' \u00b7 ' + p['composition'] : ''));
+			var $add = $(this).find('[data-home-add]');
+			if (p.soldOut) { $add.removeAttr('href').addClass('is-off').text('Sold out'); }
+			else if (p['optId']) { $add.attr('href', '#').on('click', function (e) { e.preventDefault(); listener_card_add(String(p.id)); }); }
+			else { $add.attr('href', href).text('Choose options'); }
+		});
+	};
+	_data.error = function () { };
+	func_ajax(_data);
+}
 
 /* ============================================================================
    팝업 · 배너 — 관리자 화면에서 등록한 것을 첫 화면에 띄운다.
