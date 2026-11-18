@@ -79,6 +79,7 @@
 				<li>Niacin &amp; Vitamin C × 4 masks</li>
 			</ul>
 			<p class="sh-trio__price" data-trio-price>$[SET PRICE]</p>
+			<!-- 세트 상품이 있으면 가격 · 담기를 실제 상품으로 바꾼다 (render_trio) -->
 			<a class="h-btn h-btn--fill sh-trio__btn" href="shop.html?category=sets" data-trio-add>Add Set to Cart</a>
 		</div>
 	</section>
@@ -221,6 +222,7 @@ function render_list() {
 
 	// 전체 목록에서는 Sets 상품을 카드로 그리지 않고 Trio Set 배너로 보여준다 (기획안 : 카드 3장 + 세트 배너)
 	var list = shopAll.filter(function (p) {
+		if (shopCate === SETS_CODE) { return false; }   // Sets 탭 : 카드 대신 아래 Trio Set 배너
 		if (shopCate) { return String(p['cate']) === shopCate; }
 		return q || String(p['cate']) !== SETS_CODE;
 	});
@@ -234,6 +236,24 @@ function render_list() {
 	$('[data-products-empty-text]').text(q ? 'We couldn’t find anything for “' + q + '”. Try another word.' : 'There are no products here yet. Please check back soon.');
 	// Trio Set 배너 : 전체 · Sets 탭에서만 (검색 중에는 숨김)
 	$('[data-trio]').prop('hidden', !!q || (shopCate !== '' && shopCate !== SETS_CODE));
+	render_trio();
+}
+
+/* Trio Set 배너를 실제 세트 상품(Sets 카테고리의 첫 상품)과 연결한다 (WBS 4.1.3).
+   세트 상품이 없으면 기획안 그대로 $[SET PRICE] 와 Sets 탭 링크를 둔다. */
+function render_trio() {
+	var set = shopAll.filter(function (p) { return String(p['cate']) === SETS_CODE; })
+		.sort(function (a, b) { return a.id - b.id; })[0];
+	var $btn = $('[data-trio-add]');
+	if (!set) { return; }
+	$('[data-trio-price]').text(usd(set['minPrice'] || 0) + (set.range ? '~' : ''));
+	$btn.removeAttr('onclick').attr('href', 'product.html?id=' + encodeURIComponent(set['id'])).removeClass('is-off').text('Add Set to Cart');
+	if (set.soldOut) {
+		$btn.addClass('is-off').attr('aria-disabled', 'true').removeAttr('href').text('Sold out');
+	} else if (set['optId']) {
+		// 옵션이 하나면 바로 담는다 (카드 담기와 같은 함수, js/common.js)
+		$btn.attr('href', '#').attr('onclick', 'listener_card_add(' + JSON.stringify(String(set['id'])) + '); return false;');
+	}
 }
 
 /* 카드 한 장 (글은 모두 .text() 로 넣는다) */

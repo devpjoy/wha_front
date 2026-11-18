@@ -96,6 +96,7 @@
 .sh-trio__list { margin: 14px 0 0; padding-inline-start: 20px; font-size: 15px; line-height: 27px; color: #3a3a3a; }
 .sh-trio__price { margin: 16px 0 0; font-size: 22px; font-weight: 500; color: var(--ink); }
 .sh-trio__btn { width: 100%; margin-block-start: 20px; }
+.sh-trio__btn.is-off { background: #bdbdbd; border-color: #bdbdbd; cursor: not-allowed; }
 @media (min-width: 900px) {
 	.sh-trio { flex-direction: row; min-height: 520px; margin-block-start: 52px; }
 	.sh-trio__media { position: relative; flex: 0 0 50%; height: auto; }
