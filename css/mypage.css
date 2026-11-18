@@ -1,316 +1,179 @@
 /* =================================================================
- * mypage.css — 내 계정 (피그마 기획안 My Account 1920 · My Account-mobile 850, WBS 2.4.8)
- * PC : 화면 폭 주황 배너 360 (아래 60 에 탭) → 83 아래에 주황 테두리 상자 1300 (안쪽 75 · 위 53)
- * 글자 : 상자 제목 20 #121212 · 칸 이름 20 #8b8b8b · 입력칸 #fafafa 높이 62 · 버튼 높이 50 모서리 60
+ * mypage.css — 로그인 · 가입 (login.html) + 내 계정 (mypage.html)
+ * 피그마 09 MY ACCOUNT (PC) 1440
+ *   위 : Sign in 568 | Create account 568 (옅은 핑크 상자)
+ *   아래 : 회색 바탕, 왼쪽 메뉴 264 + 오른쪽 888 (Hello, 이름 · 주문 표 · 상자 2개 432)
+ * 모바일 시안이 없어 첫 화면 모바일과 같은 규칙(양옆 20 · 세로로 쌓기)으로 맞춘다.
  * ================================================================= */
 
-/* ---- 배너 + 탭 ---- */
-
-.account-hero {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	height: 360px;
-	margin-top: 16px;
-	background-image: linear-gradient(98.05deg, rgba(247, 228, 231, 0.8) 0%, rgba(242, 198, 204, 0.9) 98.709%);
+/* ---- 공통 입력칸 (결제 화면 co-input 과 같은 모양) ---- */
+.lg-field, .account-field { display: grid; gap: 8px; margin: 0 0 16px; }
+.lg-field label, .account-field > span { font-size: 13px; color: var(--ink); }
+.lg-input, .account-input {
+	width: 100%; height: 48px; padding-inline: 14px;
+	border: 1px solid #bdbdbd; border-radius: 0; background: #fff;
+	font: inherit; font-size: 15px; color: var(--ink);
 }
-/* 기획안 헤더(118)를 쓰는 넓은 화면 : 배너가 헤더 바로 아래 (My Account y 118) */
-@media (min-width: 1280px) { .account-hero { margin-top: 0; } }
-.account-hero__text { position: absolute; left: 0; right: 0; top: 109px; text-align: center; }
-.account-hero__sub { margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--ink); }
-.account-hero__title { margin: 11px 0 0; font-family: var(--font-point); font-weight: 400; font-size: 45px; line-height: normal; color: #000; text-transform: capitalize; }
-
-/* 탭 : 높이 60 · 주황 바탕 · 선택된 탭은 흰 바탕 주황 글씨 (기획안 4개 + 문의) */
-.account-tabs { display: flex; gap: 16px; justify-content: center; max-width: calc(1290px + var(--page-margin) * 2); }
-.account-tabs__btn {
-	flex: 1 1 0;
-	min-width: 0;
-	height: 60px;
-	padding: 0 8px;
-	border: 0;
-	background: var(--brand);
-	font-family: var(--font-point);
-	font-weight: 400;
-	font-size: 25px;
-	color: #fff;
-	cursor: pointer;
-	white-space: nowrap;
-	transition: background-color .2s var(--ease), color .2s var(--ease);
+.lg-input:focus, .account-input:focus { outline: none; border-color: var(--ink); }
+.account-input[readonly] { background: #f5f5f5; color: #5a5a5a; }
+select.account-input {
+	appearance: none; -webkit-appearance: none; padding-inline-end: 34px; cursor: pointer;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%231d1d1f'/%3E%3C/svg%3E") no-repeat right 14px center;
 }
-.account-tabs__btn:hover { background: var(--brand-hover); }
-.account-tabs__btn.is-active { background: #fff; color: var(--brand); }
-.account-tabs__short { display: none; }
+.account-input--area { height: auto; min-height: 96px; padding-block: 12px; resize: vertical; line-height: 1.6; }
+.lg-check, .account-check { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; font-size: 14px; color: var(--ink); cursor: pointer; }
+.lg-check input, .account-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
 
-/* ---- 내용 상자 ---- */
+/* =================================================================
+ * 로그인 · 가입 (login.html)
+ * ================================================================= */
+.lg { display: grid; gap: 40px; padding-block: 40px 64px; }
+.lg-title { margin: 0 0 20px; font-family: var(--font-point); font-weight: 400; font-size: 34px; line-height: 1.15; letter-spacing: 0; color: var(--ink); }
+.lg-msg { margin: 0 0 16px; }
+.lg-forgot { display: inline-block; margin: -4px 0 20px; font-size: 13px; color: var(--ink); }
+.lg-forgot:hover, .lg-legal a:hover { text-decoration: underline; }
+.lg-btn { width: 100%; height: 52px; }
+.lg-btn:disabled { opacity: .6; cursor: progress; }
+.lg-create { align-self: start; padding: 28px 20px; background: #f7e4e7; }
+.lg-create__lead { margin: -6px 0 20px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.lg-grid { display: grid; gap: 0 12px; }
+@media (min-width: 600px) { .lg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lg-legal { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #5a5a5a; }
+.lg-legal a { text-decoration: underline; }
+.lg-help { margin: -8px 0 16px; font-size: 12px; color: #5a5a5a; }
 
-.account-body { max-width: calc(1300px + var(--page-margin) * 2); margin-top: 83px; }
-.account-box {
-	padding: 53px 75px 45px;
-	border: 1px solid var(--brand);
-	border-radius: 33px;
-	background: #fff;
-	font-family: var(--font-body);
-	color: var(--ink);
-}
-.account-box[hidden] { display: none; }
-.account-box__title { margin: 0; font-family: var(--font-body); font-weight: 400; font-size: 20px; line-height: normal; color: var(--ink); text-transform: capitalize; }
-.account-box__label { margin: 26px 0 0; padding-bottom: 12px; border-bottom: 1px solid #c4c4c4; font-size: 20px; color: var(--fg-subtle); text-transform: capitalize; }
-.account-empty { margin: 32px 0 0; color: var(--fg-muted); }
-.account-empty p { margin: 0 0 20px; }
-.account-more { margin-top: 24px; text-align: center; }
-
-/* 버튼 : 높이 50 · 모서리 60 · 글자 20 */
-.account-btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-width: 150px;
-	height: 50px;
-	padding: 0 24px;
-	border: 1px solid transparent;
-	border-radius: 60px;
-	font-family: var(--font-body);
-	font-size: 20px;
-	line-height: 1;
-	cursor: pointer;
-	transition: opacity .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
-}
-.account-btn:hover { opacity: .85; }
-.account-btn:disabled { opacity: .5; cursor: default; }
-.account-btn--block { display: flex; width: 100%; }
-.account-btn--dark { background: #000; color: #fff; }
-.account-btn--grey { background: #d9d9d9; color: #14160d; }
-.account-btn--orange { background: var(--brand); color: #fff; font-weight: 600; }
-.account-btn--outline { border-color: var(--brand); border-radius: 26px; background: #fff; color: var(--brand); font-size: 18px; }
-.account-btn--outline-grey { border-color: var(--fg-subtle); background: #fff; color: var(--fg-subtle); font-weight: 600; }
-.account-btn--danger { background: var(--danger); color: #fff; }
-
-/* 상태 표시 150×50 : 진행 중 회색 · 배송완료 주황 연한 바탕 */
-.account-pill {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-width: 150px;
-	height: 50px;
-	padding: 0 18px;
-	border-radius: 60px;
-	font-weight: 600;
-	font-size: 20px;
-	white-space: nowrap;
-}
-.account-pill--grey { background: #d9d9d9; color: #14160d; }
-.account-pill--orange { background: var(--tone-pink-soft); color: var(--brand); }
-.account-pill--off { background: #f0f0f0; color: var(--fg-subtle); }
-.account-pill--sm { min-width: 0; height: 28px; padding: 0 12px; font-size: 13px; vertical-align: middle; }
-
-/* ---- 주문 ---- */
-
-.account-orders { margin: 0; padding: 0; list-style: none; }
-.account-order { padding: 22px 0 20px; border-bottom: 1px solid #c4c4c4; }
-.account-order__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
-.account-order__code { margin: 0; font-weight: 600; font-size: 30px; line-height: 30px; }
-.account-order__meta { margin: 30px 0 0; font-size: 20px; line-height: 30px; }
-.account-order__side { display: flex; flex-direction: column; align-items: flex-end; gap: 22px; }
-.account-order__total { margin: 0; font-weight: 700; font-size: 30px; color: var(--brand); }
-.account-order--detail { border-bottom: 0; padding-bottom: 0; }
-
-/* 주문 상세 상품 줄 : 사진 200 · 이름 · Qty · 가격 · Add to Cart (오른쪽 아래) */
-.account-items { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid #c4c4c4; }
-.account-item { display: grid; grid-template-columns: 200px 1fr auto; gap: 0 23px; padding: 17px 0 17px 15px; border-bottom: 1px solid #c4c4c4; }
-.account-item__img { width: 200px; aspect-ratio: 1; overflow: hidden; background: #c4c4c4; }
-.account-item__img img { width: 100%; height: 100%; object-fit: cover; }
-.account-item__info { display: flex; flex-direction: column; min-width: 0; font-size: 20px; }
-.account-item__name { margin-top: 10px; text-transform: capitalize; }
-.account-item__qty { margin: auto 0 0; }
-.account-item__price { margin: 8px 0 18px; }
-.account-item__actions { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding-bottom: 18px; }
-.account-item__actions .account-btn { min-width: 200px; font-size: 18px; }
-
-.account-sum { padding-top: 22px; }
-.account-sum__row { display: flex; justify-content: space-between; font-size: 20px; line-height: normal; }
-.account-sum__row + .account-sum__row { margin-top: 12px; }
-.account-sum__row--total { margin-top: 28px !important; align-items: baseline; }
-.account-sum__row--total span:last-child { font-weight: 700; font-size: 30px; color: var(--brand); }
-.account-order__more { margin-top: 28px; padding-top: 20px; border-top: 1px solid #c4c4c4; font-size: 16px; line-height: 1.6; color: var(--fg-muted); }
-.account-order__more p { margin: 0 0 6px; }
-.account-order__more b { color: var(--ink); font-weight: 600; }
-.account-order__more a { color: var(--brand); text-decoration: underline; }
-.account-order__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-
-/* ---- 배송지 ---- */
-
-.account-addresses { margin: 0; padding: 0; list-style: none; }
-.account-address { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 22px 0 20px; border-bottom: 1px solid #c4c4c4; }
-.account-address__info { font-size: 20px; line-height: 33px; }
-.account-address__info p { margin: 0; }
-.account-address__label { display: flex; align-items: center; gap: 12px; margin-bottom: 30px !important; font-weight: 600; font-size: 30px; line-height: 30px; }
-.account-address__actions { display: flex; gap: 10px; }
-[data-address-new] { margin-top: 24px; }
-
-/* ---- 입력 폼 (계정 정보 · 배송지 편집) : 두 칸 570 + 간격 14 ---- */
-
-.account-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
-.account-form[hidden] { display: none; }
-.account-form > .account-box__title { grid-column: 1 / -1; margin-bottom: 26px; }
-.account-field { display: flex; flex-direction: column; gap: 17px; margin-top: 20px; font-size: 20px; color: var(--fg-subtle); text-transform: capitalize; }
-.account-field--full { grid-column: 1 / -1; }
-.account-form > .account-field:first-of-type, .account-form > .account-field:first-of-type + .account-field { margin-top: 0; }
-.account-input {
-	width: 100%;
-	height: 62px;
-	padding: 0 21px;
-	border: 1px solid transparent;
-	border-radius: 0;
-	background: #fafafa;
-	font-family: var(--font-body);
-	font-size: 20px;
-	color: #171717;
-	text-transform: none;
-	transition: border-color .2s var(--ease);
-}
-.account-input:focus { outline: none; border-color: var(--brand); }
-.account-input[readonly] { color: #171717; }
-select.account-input { appearance: none; background: #fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cpath d='M0 0h14L7 12z' fill='%238b8b8b'/%3E%3C/svg%3E") right 21px center no-repeat; }
-.account-input--area { height: auto; padding: 16px 21px; resize: vertical; }
-.account-pw { position: relative; }
-.account-pw .account-input { padding-right: 180px; }
-.account-pw__change { position: absolute; right: 6px; top: 6px; min-width: 150px; }
-.account-pw__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
-.account-pw__fields[hidden] { display: none; }
-.account-note { margin: 0; font-size: 15px; color: var(--fg-subtle); }
-.account-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 18px; color: var(--ink); cursor: pointer; }
-.account-check input { width: 18px; height: 18px; accent-color: var(--brand); }
-.account-form > button[type=submit], .account-form__actions { grid-column: 1 / -1; margin-top: 36px; }
-.account-form__actions { display: grid; gap: 10px; }
-.account-form__error { grid-column: 1 / -1; margin: 16px 0 0; font-size: 16px; color: var(--danger); }
-.account-form__error[hidden] { display: none; }
-
-/* 로그아웃 · 탈퇴 (기획안에 없음, 작게) */
-.account-links { margin: 24px 0 0; font-size: 15px; color: var(--fg-subtle); text-align: center; }
-.account-links a { text-decoration: underline; }
-.account-links a:hover { color: var(--fg); }
-.account-close { margin-top: 20px; padding-top: 20px; border-top: 1px solid #c4c4c4; }
-.account-close[hidden] { display: none; }
-.account-close__text { margin: 0 0 10px; font-size: 16px; line-height: 1.6; color: var(--fg-muted); }
-.account-close .account-form__actions { grid-template-columns: auto auto; justify-content: start; margin-top: 20px; }
-
-/* ---- 찜 : 카드 314×430 (#f7f7f7 · 모서리 33), 사진 244 위에 하트 원 50, 아래 Add to Cart 244×50 ---- */
-
-.account-wishlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 314px)); gap: 9px; margin: 46px 0 0; padding: 0; list-style: none; }
-.account-wish { display: flex; flex-direction: column; min-height: 430px; padding: 24px 35px 20px; border-radius: 33px; background: var(--surface); }
-.account-wish__media { position: relative; aspect-ratio: 244 / 243; overflow: hidden; background: #c4c4c4; }
-.account-wish__media a { position: absolute; inset: 0; display: block; }
-.account-wish__media img { width: 100%; height: 100%; object-fit: cover; }
-.account-wish__heart { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; padding: 0; border: 1px solid var(--brand); border-radius: 50%; background: #fff; cursor: pointer; }
-.account-wish__heart img { width: 20px; height: 20px; }
-.account-wish__info { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-top: 15px; }
-.account-wish__title { max-width: 158px; font-family: var(--font-point); font-weight: 400; font-size: 20px; line-height: normal; color: var(--brand); text-transform: capitalize; }
-.account-wish__price { flex: none; margin: 4px 0 0; font-size: 15px; text-align: right; }
-.account-wish__price s { font-size: 12px; }
-.account-wish__price b { font-weight: 700; }
-.account-wish__add {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	height: 50px;
-	margin-top: auto;
-	border: 1px solid var(--brand);
-	border-radius: 26px;
-	background: #fff;
-	font-family: var(--font-body);
-	font-size: 18px;
-	color: var(--brand);
-	cursor: pointer;
-}
-.account-wish__add:hover { background: var(--brand); color: #fff; }
-.account-wish__add:disabled { border-color: var(--fg-subtle); color: var(--fg-subtle); background: #fff; cursor: default; }
-
-/* ---- 문의 ---- */
-
-.account-inquiries { margin: 0; padding: 0; list-style: none; }
-.account-inquiry { padding: 20px 0; border-bottom: 1px solid #c4c4c4; }
-.account-inquiry__head { display: flex; align-items: center; gap: 12px; }
-.account-inquiry__when { font-size: 15px; color: var(--fg-subtle); }
-.account-inquiry__body { margin: 12px 0 0; font-size: 17px; line-height: 1.6; white-space: pre-wrap; }
-
-/* ---- 배송지 삭제 확인 창 (피그마 Delete Address) ---- */
-
-.account-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; }
-.account-modal[hidden] { display: none; }
-.account-modal__backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .35); }
-.account-modal__box { position: relative; width: min(100%, 900px); padding: 44px 75px 48px; border: 1px solid var(--brand); border-radius: 33px; background: #fff; font-family: var(--font-body); text-align: center; }
-.account-modal__box > .account-box__title { text-align: left; }
-.account-modal__x { position: absolute; right: 48px; top: 40px; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-.account-modal__x img { width: 24px; height: 24px; }
-.account-modal__q { margin: 24px 0 0; font-weight: 600; font-size: 30px; line-height: 30px; color: var(--ink); text-transform: capitalize; }
-.account-modal__text { margin: 18px 0 0; font-size: 20px; color: var(--fg); text-transform: capitalize; }
-.account-modal__actions { display: flex; justify-content: center; gap: 13px; margin-top: 28px; }
-
-/* ---- 중간 폭 ---- */
-@media (max-width: 1199px) and (min-width: 900px) {
-	.account-tabs__btn { font-size: 20px; }
-	.account-box { padding: 44px 40px 40px; }
+@media (min-width: 900px) {
+	.lg { grid-template-columns: minmax(0, 568px) minmax(0, 568px); justify-content: space-between; gap: 64px; padding-block: 64px 64px; }
+	.lg-title { font-size: 44px; line-height: 1.15; margin-block-end: 24px; }
+	.lg-signin { padding-block-start: 8px; }
+	.lg-create { padding: 40px; }
+	.lg-create .lg-title { margin-block-end: 24px; }
 }
 
 /* =================================================================
- * 모바일 (기획안 My Account-mobile 850 폭) : 배너는 둥근 상자, 탭은 배너 바로 아래, 글자는 줄인다
+ * 내 계정 (mypage.html)
  * ================================================================= */
-@media (max-width: 899px) {
-	.account-hero { height: auto; margin: 16px var(--page-margin) 0; padding-top: calc(100 * 100vw / 850); background: none; }
-	.account-hero::before { content: ""; position: absolute; inset: 0 0 calc(64 * 100vw / 850); border-radius: calc(45 * 100vw / 850); background-image: linear-gradient(98.05deg, rgba(247, 228, 231, 0.8) 0%, rgba(242, 198, 204, 0.9) 98.709%); }
-	.account-hero__text { position: relative; top: auto; padding-bottom: calc(110 * 100vw / 850); }
-	.account-hero__sub { font-size: max(12px, calc(20 * 100vw / 850)); }
-	.account-hero__title { font-size: max(24px, calc(45 * 100vw / 850)); }
-	.account-tabs { position: relative; gap: 6px; padding: 0; overflow-x: auto; scrollbar-width: none; }
-	.account-tabs::-webkit-scrollbar { display: none; }
-	.account-tabs__btn { flex: 1 0 auto; height: max(36px, calc(64 * 100vw / 850)); padding: 0 10px; font-size: max(13px, calc(25 * 100vw / 850)); }
-	.account-tabs__long { display: none; }
-	.account-tabs__short { display: inline; }
+.acct { background: #fafafa; }
+.acct__wrap { display: grid; gap: 24px; padding-block: 32px 64px; }
 
-	.account-body { margin-top: calc(80 * 100vw / 850); }
-	.account-box { padding: 28px 22px 24px; border-radius: 22px; }
-	.account-box__title, .account-box__label { font-size: 15px; }
-	.account-btn { min-width: 0; height: 44px; padding: 0 16px; font-size: 15px; }
-	.account-pill { min-width: 0; height: 32px; padding: 0 12px; font-size: 13px; }
-	.account-order__code, .account-address__label { font-size: 20px; line-height: 1.2; }
-	.account-order__meta, .account-address__info { font-size: 14px; line-height: 1.6; }
-	.account-order__meta { margin-top: 12px; }
-	.account-order__total { font-size: 20px; }
-	.account-order__side { gap: 12px; }
-	.account-item { grid-template-columns: 90px 1fr; gap: 10px 14px; padding: 14px 0; }
-	.account-item__img { width: 90px; }
-	.account-item__info { font-size: 14px; }
-	.account-item__name { margin-top: 0; }
-	.account-item__price { margin-bottom: 0; }
-	.account-item__actions { grid-column: 1 / -1; flex-direction: row; padding-bottom: 0; }
-	.account-item__actions .account-btn { flex: 1; min-width: 0; font-size: 14px; }
-	.account-sum__row { font-size: 15px; }
-	.account-sum__row--total span:last-child { font-size: 22px; }
-	.account-order__more { font-size: 14px; }
-	.account-address { flex-direction: column; align-items: stretch; }
-	.account-address__label { margin-bottom: 12px !important; }
-	.account-address__actions .account-btn { flex: 1; }
-	.account-form { grid-template-columns: 1fr 1fr; gap: 0 8px; }
-	.account-field { gap: 8px; margin-top: 14px; font-size: 13px; }
-	.account-input { height: 46px; padding: 0 12px; font-size: 15px; }
-	.account-pw .account-input { padding-right: 96px; }
-	.account-pw__change { right: 4px; top: 4px; height: 38px; min-width: 84px; font-size: 14px; }
-	.account-pw__fields { grid-template-columns: 1fr; }
-	.account-note { font-size: 11px; }
-	.account-check { font-size: 14px; }
-	.account-form > button[type=submit], .account-form__actions { margin-top: 24px; }
-	.account-wishlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
-	.account-wish { min-height: 0; padding: 14px 12px; border-radius: 20px; }
-	.account-wish__heart { width: 36px; height: 36px; right: 6px; bottom: 6px; }
-	.account-wish__heart img { width: 16px; height: 16px; }
-	.account-wish__info { flex-direction: column; gap: 2px; }
-	.account-wish__title { font-size: 14px; }
-	.account-wish__price { margin: 0; text-align: left; font-size: 13px; }
-	.account-wish__add { height: 38px; margin-top: 10px; font-size: 14px; }
-	.account-modal__box { padding: 28px 20px; border-radius: 22px; }
-	.account-modal__x { right: 20px; top: 24px; }
-	.account-modal__q { font-size: 20px; }
-	.account-modal__text { font-size: 14px; }
-	.account-modal__actions .account-btn { min-width: 110px; }
+/* 왼쪽 메뉴 : 위 선, 고른 메뉴는 굵게. 모바일은 가로로 넘겨 본다 */
+.acct-nav { display: flex; gap: 20px; overflow-x: auto; padding-block: 14px; border-top: 1px solid #d9d9d9; border-bottom: 1px solid #d9d9d9; scrollbar-width: none; }
+.acct-nav::-webkit-scrollbar { display: none; }
+.acct-nav__btn { flex: none; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); white-space: nowrap; cursor: pointer; }
+.acct-nav__btn:hover { text-decoration: underline; }
+.acct-nav__btn.is-on { font-weight: 700; }
+
+.acct-main { min-width: 0; }
+.acct-welcome { margin: 0 0 20px; padding: 14px 18px; background: #f7e4e7; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.acct-welcome[hidden] { display: none; }
+.acct-hello { margin: 0 0 20px; font-family: var(--font-point); font-weight: 400; font-size: 32px; line-height: 1.2; letter-spacing: 0; color: var(--ink); }
+.acct-title { margin: 0 0 18px; font-family: var(--font-body); font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--ink); }
+.acct-link { padding: 0; border: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+.acct-link:hover { text-decoration: underline; }
+.acct-more { margin-block-start: 16px; }
+.acct-more:empty { display: none; }
+.acct-empty { margin: 16px 0 0; font-size: 15px; color: #3a3a3a; }
+.acct-empty p { margin: 0 0 14px; }
+.acct-empty[hidden] { display: none; }
+.acct-tag { display: inline-block; margin-inline-start: 8px; padding: 2px 8px; border: 1px solid #bdbdbd; font-size: 12px; font-weight: 400; color: #5a5a5a; vertical-align: middle; }
+.acct-tag.is-on { border-color: var(--ink); color: var(--ink); }
+
+/* 주문 표 : 머리 13 회색, 줄 높이 52, 구분선 #e5e5e5. 모바일은 줄마다 이름표를 붙여 쌓는다 */
+.acct-table__head { display: none; }
+.acct-table__body { margin: 0; padding: 0; list-style: none; border-top: 1px solid #e5e5e5; }
+.acct-table__row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid #e5e5e5; font-size: 14px; color: var(--ink); }
+.acct-table__row > span::before { content: attr(data-label); display: block; font-size: 12px; color: #5a5a5a; }
+.acct-table__code { font-size: 14px; text-decoration: underline; }
+
+/* 기본 배송지 · 재주문 상자 (흰 바탕 · 테두리) */
+.acct-cards { display: grid; gap: 16px; margin-block-start: 24px; }
+.acct-card { padding: 24px; border: 1px solid #e5e5e5; background: #fff; }
+.acct-card__title { margin: 0 0 14px; font-family: var(--font-body); font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--ink); }
+.acct-card__text { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: #3a3a3a; }
+.acct-card__text p { margin: 0; }
+
+/* 주문 상세 */
+.acct-back { margin-block-end: 16px; font-size: 14px; }
+.acct-detail__meta { margin: -10px 0 20px; font-size: 14px; color: #5a5a5a; }
+.account-items { margin: 0; padding: 0; list-style: none; border-top: 1px solid #e5e5e5; }
+.account-item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px 16px; padding-block: 16px; border-bottom: 1px solid #e5e5e5; }
+.account-item__img { display: block; width: 72px; aspect-ratio: 1; background: var(--soft); overflow: hidden; }
+.account-item__img img { width: 100%; height: 100%; object-fit: cover; }
+.account-item__info { min-width: 0; }
+.account-item__name { display: block; font-size: 15px; font-weight: 700; color: var(--ink); }
+.account-item__qty, .account-item__price { margin: 4px 0 0; font-size: 14px; color: #3a3a3a; }
+.account-item__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.account-item__actions .h-btn { height: 40px; min-height: 40px; padding-inline: 16px; font-size: 13px; }
+.account-sum { display: grid; gap: 10px; margin-block-start: 16px; padding: 20px; background: #fff; border: 1px solid #e5e5e5; }
+.account-sum__row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink); }
+.account-sum__row--total { padding-block-start: 10px; border-top: 1px solid #e5e5e5; font-size: 16px; font-weight: 700; }
+.account-order__more { margin-block-start: 16px; font-size: 14px; line-height: 1.7; color: #3a3a3a; }
+.account-order__more p { margin: 0 0 4px; }
+.account-order__more b { color: var(--ink); }
+.account-order__more a { text-decoration: underline; }
+.account-order__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 20px; }
+
+/* 배송지 목록 */
+.account-addresses { display: grid; gap: 12px; margin: 0 0 20px; padding: 0; list-style: none; }
+.account-address { display: flex; justify-content: space-between; gap: 16px; padding: 20px 24px; border: 1px solid #e5e5e5; background: #fff; }
+.account-address__info p { margin: 0; font-size: 14px; line-height: 1.7; color: #3a3a3a; }
+.account-address__label { margin-block-end: 4px !important; font-size: 15px !important; font-weight: 700; color: var(--ink) !important; }
+.account-address__actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+
+/* 양식 (배송지 · 계정 정보) */
+.account-form { display: grid; gap: 0 12px; max-width: 560px; }
+@media (min-width: 600px) { .account-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.account-form > .acct-title, .account-field--full, .account-check, .account-form__error, .account-form__actions { grid-column: 1 / -1; }
+.account-pw { display: flex; gap: 8px; }
+.account-pw__change { flex: none; height: 48px; min-height: 48px; padding-inline: 18px; }
+.account-pw__fields { display: grid; gap: 8px; margin-block-start: 8px; }
+.account-pw__fields[hidden] { display: none; }
+.account-note { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: #5a5a5a; }
+.account-form__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+.account-form__error { margin: 0 0 8px; font-size: 13px; color: var(--danger); }
+.account-form__error[hidden] { display: none; }
+.account-links { margin: 32px 0 0; font-size: 13px; }
+.account-links a { color: #5a5a5a; text-decoration: underline; }
+.account-close { max-width: 560px; margin-block-start: 16px; padding: 20px; border: 1px solid #e5e5e5; background: #fff; }
+.account-close[hidden] { display: none; }
+.account-close__text { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #3a3a3a; }
+.account-btn--danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.acct-news { max-width: 560px; }
+
+/* 문의 */
+.account-inquiries { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.account-inquiry { padding: 18px 20px; border: 1px solid #e5e5e5; background: #fff; }
+.account-inquiry__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 10px; }
+.account-inquiry__head .acct-tag { margin: 0; }
+.account-inquiry__when { font-size: 13px; color: #5a5a5a; }
+.account-inquiry__body { margin: 0; font-size: 14px; line-height: 1.7; color: #3a3a3a; white-space: pre-wrap; word-break: break-word; }
+
+/* 배송지 삭제 확인 */
+.account-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; }
+.account-modal[hidden] { display: none; }
+.account-modal__backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .4); }
+.account-modal__box { position: relative; width: min(420px, 100%); padding: 28px 24px; background: #fff; }
+.account-modal__q { margin: 0 0 8px; font-size: 18px; font-weight: 700; color: var(--ink); }
+.account-modal__text { margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #3a3a3a; }
+.account-modal__actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (min-width: 900px) {
+	.acct__wrap { grid-template-columns: 264px minmax(0, 888px); justify-content: space-between; gap: 48px; padding-block: 64px 96px; }
+	.acct-nav { flex-direction: column; gap: 0; overflow: visible; align-self: start; padding-block: 8px 0; border-bottom: 0; }
+	.acct-nav__btn { padding-block: 10px; font-size: 16px; line-height: 24px; text-align: start; }
+	.acct-hello { margin-block-end: 28px; font-size: 44px; line-height: 1.15; }
+	.acct-title { margin-block-end: 24px; font-size: 22px; }
+
+	.acct-table__head, .acct-table__row { display: grid; grid-template-columns: 142px 228px minmax(0, 1fr) 115px 140px; gap: 0; align-items: center; padding-inline: 12px; }
+	.acct-table__head { padding-block: 0 14px; font-size: 13px; color: #5a5a5a; }
+	.acct-table__row { min-height: 52px; padding-block: 12px; font-size: 15px; }
+	.acct-table__row > span::before { content: none; }
+	.acct-table__code { font-size: 15px; text-decoration: none; }
+	.acct-table__code:hover { text-decoration: underline; }
+
+	.acct-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-block-start: 26px; }
+	.acct-card { min-height: 205px; }
+	.account-item { grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; }
+	.account-item__img { width: 88px; }
+	.account-item__actions { grid-column: auto; }
 }

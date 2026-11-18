@@ -8,10 +8,12 @@
 	<link rel="icon" href="favicon.ico?v=2">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 	<meta name="theme-color" content="#ffffff">
-	<title>Login — amocosplus</title>
+	<title>Sign in — amocosplus</title>
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261114g">
 	<link rel="stylesheet" href="css/layout.css?v=20261116">
+	<link rel="stylesheet" href="css/home.css?v=20261118">
+	<link rel="stylesheet" href="css/mypage.css?v=20261119">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
@@ -19,43 +21,55 @@
 
 <th:block th:replace="~{component/header}" />
 
-<main class="container narrow">
+<!-- 로그인 · 가입 (피그마 09 MY ACCOUNT 위쪽 : 왼쪽 Sign in · 오른쪽 Create account)
+     "Continue with Google" 은 소셜 로그인을 쓰지 않기로 해서 두지 않는다.
+     register.html 로 오면 이 화면의 Create account 로 보낸다 (login.html#create). -->
+<main class="home h-wrap lg">
 
-	<div class="page-head">
-		<p class="page-head__sub">Welcome Back</p>
-		<h1 class="page-head__title">Login</h1>
-	</div>
-
-	<p class="notice notice--success" data-created hidden>
-		Your account has been created. Please sign in.
-	</p>
-	<p class="notice notice--error" data-error hidden></p>
-
-	<!-- 서버 연동 지점: POST /api/auth/login -->
-	<div class="card" data-login>
-		<div class="field">
-			<label class="field__label" for="email">Email Address <span class="req">*</span></label>
-			<input class="input" id="email" name="email" type="email" autocomplete="email" required>
+	<!-- 로그인 : POST /api/user/login → RefreshToken 헤더 → access token -->
+	<form class="lg-signin" data-login novalidate>
+		<h1 class="lg-title">Sign in</h1>
+		<p class="notice notice--error lg-msg" data-error hidden></p>
+		<div class="lg-field">
+			<label for="email">Email</label>
+			<input class="lg-input" id="email" name="email" type="email" autocomplete="email" required>
 		</div>
-		<div class="field">
-			<label class="field__label" for="password">Password <span class="req">*</span></label>
-			<input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+		<div class="lg-field">
+			<label for="password">Password</label>
+			<input class="lg-input" id="password" name="password" type="password" autocomplete="current-password" required>
 		</div>
+		<a class="lg-forgot" href="forgot-password.html">Forgot your password?</a>
+		<button class="h-btn h-btn--fill lg-btn" type="submit" data-login-btn>Sign in</button>
+	</form>
 
-		<label class="checkbox" style="margin-block:var(--sp-sm)">
-			<input type="checkbox" name="remember"><span>Remember me</span>
-		</label>
-
-		<button class="btn btn--primary btn--block" type="button" data-login-btn>Log in</button>
-
-		<p class="form-alt" style="margin-block:var(--sp-sm) 0">
-			<a href="forgot-password.html">Lost your password?</a>
-		</p>
-	</div>
-
-	<p class="form-alt">
-		Don't have an account? <a href="register.html">Create one</a>
-	</p>
+	<!-- 가입 : POST /api/user/signup → 바로 로그인 → 내 계정 (?welcome=1 이면 첫 주문 쿠폰 안내) -->
+	<form class="lg-create" id="create" data-register novalidate>
+		<h2 class="lg-title">Create account</h2>
+		<p class="lg-create__lead" data-create-lead>Track orders and save your addresses.</p>
+		<p class="notice notice--error lg-msg" data-reg-error hidden></p>
+		<div class="lg-grid">
+			<div class="lg-field">
+				<label for="r-first">First name</label>
+				<input class="lg-input" id="r-first" type="text" autocomplete="given-name" maxlength="60" required>
+			</div>
+			<div class="lg-field">
+				<label for="r-last">Last name</label>
+				<input class="lg-input" id="r-last" type="text" autocomplete="family-name" maxlength="60" required>
+			</div>
+		</div>
+		<div class="lg-field">
+			<label for="r-email">Email</label>
+			<input class="lg-input" id="r-email" type="email" autocomplete="email" maxlength="100" required>
+		</div>
+		<div class="lg-field">
+			<label for="r-password">Password</label>
+			<input class="lg-input" id="r-password" type="password" autocomplete="new-password" minlength="8" required>
+		</div>
+		<p class="lg-help">At least 8 characters.</p>
+		<label class="lg-check"><input type="checkbox" id="r-news"><span>Sign me up for news and offers</span></label>
+		<button class="h-btn h-btn--fill lg-btn" type="submit" data-register-btn>Create account</button>
+		<p class="lg-legal">By creating an account, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+	</form>
 
 </main>
 
@@ -64,96 +78,106 @@
 <script src="assets/default/custom.js"></script>
 
 <script>
-	function showLoginError(msg){
-		$("[data-error]").text(msg).prop("hidden", false);
-		$("[data-login-btn]").prop("disabled", false).text("Log in");
+/* ============================================================================
+   로그인 · 가입 (WBS 3.2.8)
+
+   로그인 : POST /api/user/login. 이 서버는 실패해도 200 을 주고, 성공 여부는 RefreshToken 헤더로만 알 수 있다.
+   가입   : POST /api/user/signup { username=email, email, password, name, nick, newsletter }
+            서버가 뉴스레터 신청(체크했으면)과 가입 환영 쿠폰 메일을 함께 처리한다.
+            가입이 끝나면 같은 이메일 · 비밀번호로 바로 로그인해서 내 계정(?welcome=1)으로 보낸다.
+   환영 쿠폰 문구 : GET /api/coupon/welcome { code, percent } (꺼져 있으면 할인 문구 없이)
+   로그인 전에 가려던 곳(?redirect=)이 있으면 그리로 돌아간다 (주문서의 "Sign in" 등).
+   ============================================================================ */
+var afterLogin = null;   // 로그인 다음에 갈 곳 (가입 직후면 내 계정 환영 화면)
+
+function showLoginError(msg) {
+	$('[data-error]').text(msg).prop('hidden', false);
+	$('[data-login-btn]').prop('disabled', false).text('Sign in');
+}
+function showRegError(msg) {
+	$('[data-reg-error]').text(msg).prop('hidden', false);
+	$('[data-register-btn]').prop('disabled', false).text('Create account');
+}
+
+function login_user(username, password, onFail) {
+	var _data = new Map();
+	_data.url = '/api/user/login';
+	_data.type = 'POST';
+	_data.param = { username: username, password: password };
+	_data.success = function (obj_data, obj_status, obj_xhr) {
+		var refreshToken = obj_xhr.getResponseHeader('RefreshToken');
+		if (refreshToken === null || $.trim(refreshToken + '') === '') { onFail(); return; }
+		localStorage.setItem('refreshToken', refreshToken);
+		getAccessToken(onFail);
+	};
+	// 서버 메시지를 그대로 띄우지 않는다 (가입된 아이디인지 알려주게 된다)
+	_data.error = function () { onFail(); };
+	func_ajax(_data);
+}
+
+function getAccessToken(onFail) {
+	var _data = new Map();
+	_data.success = function (obj_data, obj_status, obj_xhr) {
+		localStorage.setItem('accessToken', obj_xhr.getResponseHeader('Authorization'));
+		try { sessionStorage.removeItem('reloadedAfterLogout'); } catch (e) {}
+		// 바깥 사이트로 튕기는 것은 custom.js 의 listener_safe_redirect 가 막는다
+		location.replace(listener_safe_redirect(TMM.param('redirect'), afterLogin || 'mypage.html'));
+	};
+	_data.error = function () { onFail(); };
+	listenerGetAccessToken(_data);
+}
+
+function submit_login() {
+	var email = $.trim($('#email').val()), pw = $('#password').val();
+	$('[data-error]').prop('hidden', true);
+	if (email === '') { return showLoginError('Please enter your email.'); }
+	if (pw === '') { return showLoginError('Please enter your password.'); }
+	$('[data-login-btn]').prop('disabled', true).text('Signing in…');
+	afterLogin = null;
+	login_user(email, pw, function () { showLoginError('Email or password is incorrect.'); });
+}
+
+function submit_register() {
+	var first = $.trim($('#r-first').val()), last = $.trim($('#r-last').val());
+	var email = $.trim($('#r-email').val()), pw = $('#r-password').val();
+	$('[data-reg-error]').prop('hidden', true);
+	if (!first || !last) { return showRegError('Please enter your first and last name.'); }
+	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { return showRegError('Please enter a valid email address.'); }
+	if (pw.length < 8) { return showRegError('Your password must be at least 8 characters.'); }
+
+	var name = first + ' ' + last;
+	$('[data-register-btn]').prop('disabled', true).text('Creating account…');
+	var _data = new Map();
+	_data.url = '/api/user/signup';
+	_data.type = 'POST';
+	// 아이디가 곧 이메일. 닉네임(후기 작성자로 보임)은 이름으로 보낸다 (이미 쓰는 이름이면 서버가 코드로 대신)
+	_data.param = { username: email, email: email, password: pw, name: name, nick: name, newsletter: $('#r-news').is(':checked') };
+	_data.success = function () {
+		$('[data-register-btn]').text('Signing in…');
+		afterLogin = 'mypage.html?welcome=1';
+		login_user(email, pw, function () { location.replace('login.html?created=1'); });
+	};
+	// 이미 있는 이메일이면 400 { code: "email exists" } → "이미 가입된 이메일" (js/common.js errorMessage)
+	_data.error = function (xhr) { showRegError(errorMessage(xhr, 'Could not create your account. Please try again.')); };
+	func_ajax(_data);
+}
+
+$(function () {
+	// 가입은 됐는데 자동 로그인이 안 된 경우
+	if (TMM.param('created') === '1') {
+		$('[data-error]').removeClass('notice--error').addClass('notice--success').text('Your account has been created. Please sign in.').prop('hidden', false);
 	}
+	if (location.hash === '#create') { setTimeout(function () { $('#r-first').trigger('focus'); }, 0); }
 
-	function login_user(){
-		let input_username = $("#email").val().trim();
-		let input_password = $("#password").val();
+	// 가입 상자 안내 : 환영 쿠폰이 켜져 있으면 "get 10% off your first order" 까지
+	func_ajax({ url: '/api/coupon/welcome', type: 'GET', param: {}, success: function (w) {
+		if (w && w.code) { $('[data-create-lead]').text('Track orders, save addresses and get ' + w.percent + '% off your first order.'); }
+	}, error: function () { } });
 
-		$("[data-error]").prop("hidden", true);
-
-		if(input_username === ""){
-			showLoginError("Please enter your email.");
-			return false;
-		}
-		if(input_password === ""){
-			showLoginError("Please enter your password.");
-			return false;
-		}
-
-		$("[data-login-btn]").prop("disabled", true).text("Signing in\u2026");
-
-		let _data = new Map();
-		_data.url = "/api/user/login";
-		_data.type = "POST";
-		_data.param = { username : input_username, password: input_password };
-
-		_data.success = function (obj_data, obj_status, obj_xhr) {
-			// 이 서버는 로그인에 실패해도 200 을 준다.
-			// 성공 여부는 RefreshToken 헤더가 왔는지로만 판단할 수 있다.
-			let refreshToken = obj_xhr.getResponseHeader("RefreshToken");
-
-			if(refreshToken === null || $.trim(refreshToken + "") === ""){
-				showLoginError("Email or password is incorrect.");
-			} else {
-				localStorage.setItem("refreshToken", refreshToken);
-				getAccessToken();
-			}
-		}
-
-		_data.error = function () {
-			// 서버가 보내는 메시지를 그대로 띄우지 않는다.
-			// 내부 구현이 드러나고, 가입된 아이디인지도 알려주게 된다.
-			showLoginError("Email or password is incorrect.");
-		}
-
-		func_ajax(_data);
-	}
-
-	$(function(){
-		// 회원가입을 막 마치고 넘어온 경우 안내를 띄운다
-		if (new URLSearchParams(location.search).get("created") === "1") {
-			$("[data-created]").prop("hidden", false);
-			$("#email").trigger("focus");
-		}
-
-		$(document).on("click", "[data-login-btn]", function(){ login_user(); });
-
-		// 이 화면은 <form> 이 아니라 <div> 라서 Enter 로 제출되지 않았다.
-		// 아이디·비밀번호 칸에서 Enter 를 누르면 로그인되게 한다.
-		$(document).on("keydown", "#email, #password", function(e){
-			if(e.key === "Enter"){ e.preventDefault(); login_user(); }
-		});
-	});
+	$(document).on('submit', '[data-login]', function (e) { e.preventDefault(); submit_login(); });
+	$(document).on('submit', '[data-register]', function (e) { e.preventDefault(); submit_register(); });
+});
 </script>
-
-<script>
-	function getAccessToken(){
-		let _data = new Map();
-
-		_data.success = function (obj_data, obj_status, obj_xhr) {
-			let accessToken = obj_xhr.getResponseHeader("Authorization");
-
-			localStorage.setItem("accessToken", accessToken);
-			try { sessionStorage.removeItem("reloadedAfterLogout"); } catch (e) {}
-
-			// 로그인 전에 가려던 곳으로 돌아간다.
-			// 주문서에서 "Sign in" 을 눌러 온 손님이 첫 화면으로 떨어지지 않도록.
-			// 바깥 사이트로 튕기는 것은 custom.js 의 listener_safe_redirect 가 막는다.
-			location.replace(listener_safe_redirect(TMM.param("redirect"), "index.html"));
-		}
-
-		_data.error = function () {
-			showLoginError("Sign in failed. Please try again.");
-		}
-
-		listenerGetAccessToken(_data);
-	}
-</script>
-
 
 </body>
 </html>

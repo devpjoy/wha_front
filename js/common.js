@@ -456,7 +456,8 @@ var COUPON_REASON = {
 	min_order:    'Your order no longer meets the minimum spend for this code.',
 	sold_out:     'This code has reached its usage limit.',
 	used:         'You’ve already used this code.',
-	not_eligible: 'This code doesn’t apply to the items in your order.'
+	not_eligible: 'This code doesn’t apply to the items in your order.',
+	first_order:  'This code is for your first order only.'
 };
 
 var ERROR_TEXT = {

@@ -110,6 +110,7 @@ function couponCondition(c) {
 	if (c.minorder) { out.push(usd(c.minorder) + " 이상"); }
 	if (c.cate != null) { out.push((COUPON_CATE[c.cate] || ("카테고리 " + c.cate)) + "만"); }
 	if (c.peruser) { out.push("회원당 " + c.peruser + "번"); }
+	if (c.firstorder) { out.push("첫 주문만"); }
 	return out.length ? out.join(" · ") : "조건 없음";
 }
 function couponState(c) {

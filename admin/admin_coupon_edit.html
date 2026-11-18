@@ -120,6 +120,13 @@
 								</div>
 							</div>
 							<div class="f">
+								<label class="f__label" for="c_firstorder">첫 주문만</label>
+								<select class="sel" id="c_firstorder">
+									<option value="false">아니오 (누구나)</option>
+									<option value="true">예 (결제한 주문이 없는 회원만, 가입 환영 쿠폰 등)</option>
+								</select>
+							</div>
+							<div class="f">
 								<label class="f__label" for="c_deleted">상태</label>
 								<select class="sel" id="c_deleted">
 									<option value="false">사용 중</option>
@@ -203,6 +210,7 @@ function detail_coupon() {
 		$("#c_endat").val(c.endat || "");
 		$("#c_totallimit").val(c.totallimit || "");
 		$("#c_peruser").val(c.peruser || "");
+		$("#c_firstorder").val(c.firstorder ? "true" : "false");
 		$("#c_deleted").val(c.deleted ? "true" : "false");
 		$("[data-saved-at]").text("만든 날 " + String(c.createdAt || "").substring(0, 10) + " · 지금까지 " + numberWithCommas(c.used || 0) + "번 사용, 할인 총액 " + usd(c.discounted || 0));
 		listener_type();
@@ -228,6 +236,7 @@ function save_coupon() {
 		endat: $("#c_endat").val() || null,
 		totallimit: numOrNull("#c_totallimit"),
 		peruser: numOrNull("#c_peruser"),
+		firstorder: $("#c_firstorder").val() === "true",
 		deleted: $("#c_deleted").val() === "true"
 	};
 	// 서버가 실패 이유를 보내주지 않아서 흔한 실수는 여기서 먼저 막는다
