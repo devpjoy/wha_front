@@ -59,6 +59,8 @@
 
 .sh-grid { display: grid; gap: 40px 16px; margin: 0; padding: 28px 0 0; list-style: none; }
 @media (min-width: 600px) { .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 태블릿 (700~899) : 마스크 3종이 한 줄에 (WBS 3.2.10) */
+@media (min-width: 700px) { .sh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .sh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px 31px; padding-block-start: 37px; } }
 
 .sh-card { display: flex; flex-direction: column; }

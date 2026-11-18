@@ -23,8 +23,9 @@
 .pdp-top { display: grid; gap: 28px; padding-block: 8px 56px; }
 @media (min-width: 900px) { .pdp-top { grid-template-columns: minmax(0, 568px) minmax(0, 568px); justify-content: space-between; gap: 40px; padding-block: 16px 104px; } }
 
-.pdp-gallery__main { display: grid; place-items: center; height: 420px; padding: 28px; background: var(--tone); }
-.pdp-gallery__main img { width: 100%; height: 100%; object-fit: contain; }
+/* 큰 사진 : 틀(높이 고정) 안에 다 보이게. 태블릿 폭(600~900)에서 사진이 틀 밖으로 넘치던 문제 수정 (WBS 3.2.10) */
+.pdp-gallery__main { display: flex; align-items: center; justify-content: center; height: 420px; padding: 28px; overflow: hidden; background: var(--tone); }
+.pdp-gallery__main img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; }
 .pdp-gallery__thumbs { display: flex; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; overflow-x: auto; }
 .pdp-gallery__thumbs button { display: block; width: 72px; height: 86px; padding: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
 .pdp-gallery__thumbs button[aria-current="true"] { border: 2px solid var(--ink); background: var(--tone); }
