@@ -8,11 +8,13 @@
 	<link rel="icon" href="favicon.ico?v=2">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 	<meta name="theme-color" content="#ffffff">
-	<title>Say Hello — amocosplus</title>
+	<title>Contact us — amocosplus</title>
+	<meta name="description" content="Question about an order? Want to stock amocosplus in your store? Send us a message.">
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261114g">
 	<link rel="stylesheet" href="css/layout.css?v=20261116">
-	<link rel="stylesheet" href="css/contact.css?v=20261116">
+	<link rel="stylesheet" href="css/home.css?v=20261118">
+	<link rel="stylesheet" href="css/contact.css?v=20261119">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
@@ -20,117 +22,198 @@
 
 <th:block th:replace="~{component/header}" />
 
-<main class="container contact-page">
+<!-- Contact (피그마 06 CONTACT (PC) 1440. 모바일 시안이 없어 첫 화면 모바일과 같은 규칙으로 쌓는다) -->
+<main class="home contact">
 
-	<!-- 위쪽 배너 (피그마 CONTACT · Second-Section) -->
-	<section class="shop-hero">
-		<p class="shop-hero__sub">GET IN TOUCH</p>
-		<h1 class="shop-hero__title">Contact Us</h1>
+	<!-- ① 배너 -->
+	<section class="ct-hero">
+		<div class="h-wrap">
+			<h1 class="ct-hero__title">Contact us</h1>
+			<p class="h-text">Question about an order? Want to stock amocosplus in your store? Send us a message and we'll reply within [2] business days.</p>
+		</div>
 	</section>
 
-	<!-- 피그마 Section-1 : 왼쪽 폼 650 · 오른쪽 사진 615×750 (모서리 33) -->
-	<div class="contact-layout">
-		<div class="contact-main">
-			<h2 class="contact-title">Have a question?<br><em>We'd love to hear</em><br>from you.</h2>
+	<!-- ② 문의 양식 (고객 · 도매 두 탭) + 연락처 -->
+	<section class="h-wrap ct-main">
+		<div class="ct-formcol">
+			<div class="ct-tabs" role="tablist" aria-label="Inquiry type">
+				<button type="button" class="ct-tab is-on" role="tab" aria-selected="true" data-kind="100">Customer Support</button>
+				<button type="button" class="ct-tab" role="tab" aria-selected="false" data-kind="200" id="wholesale">Wholesale &amp; Distribution</button>
+			</div>
 
-			<p class="notice notice--success" data-done hidden>Thanks! We will get back to you soon. You can see our reply in My Account.</p>
-			<p class="notice notice--error" data-error hidden></p>
+			<p class="notice notice--success ct-msg" data-done hidden>Thanks! We received your message and will reply by email within [2] business days.</p>
+			<p class="notice notice--error ct-msg" data-error hidden></p>
 
-			<!-- 서버 연동 지점: POST /api/qna (로그인한 회원만) -->
-			<form class="contact-form" data-contact novalidate>
-				<div class="contact-form__row">
-					<input class="contact-input" id="c-first" name="firstName" type="text" autocomplete="given-name" placeholder="First Name" aria-label="First name">
-					<input class="contact-input" id="c-last" name="lastName" type="text" autocomplete="family-name" placeholder="Last Name" aria-label="Last name">
+			<!-- 회원 : POST /api/qna (내 계정 > 문의에서 답변도 본다) / 비회원 : POST /api/qna/guest (답변은 메일로) -->
+			<form class="ct-form" data-contact novalidate>
+				<div class="ct-field">
+					<label for="c-name">Full name *</label>
+					<input class="ct-input" id="c-name" name="name" type="text" autocomplete="name" maxlength="100" required>
 				</div>
-				<input class="contact-input" id="c-email" name="email" type="email" autocomplete="email" placeholder="Email Address" aria-label="Email address" required>
-				<p class="contact-form__help">Have a question? Send us a message below.</p>
-				<textarea class="contact-input contact-input--area" id="c-message" name="message" placeholder="Your Message" aria-label="Your message" required></textarea>
-				<button class="contact-form__send" type="submit">Send Message</button>
+				<div class="ct-field">
+					<label for="c-email">Email *</label>
+					<input class="ct-input" id="c-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+				</div>
+				<div class="ct-field">
+					<label for="c-company" data-company-label>Company (B2B)</label>
+					<input class="ct-input" id="c-company" name="company" type="text" autocomplete="organization" maxlength="120">
+				</div>
+				<div class="ct-field">
+					<label for="c-country">Country *</label>
+					<!-- 나라 목록 : js/shipping.js -->
+					<select class="ct-input ct-select" id="c-country" name="country" required></select>
+				</div>
+				<div class="ct-field">
+					<label for="c-type">Inquiry type *</label>
+					<select class="ct-input ct-select" id="c-type" name="cate" required data-type></select>
+				</div>
+				<div class="ct-field" data-order-field>
+					<label for="c-order">Order number</label>
+					<input class="ct-input" id="c-order" name="ordercode" type="text" maxlength="60">
+				</div>
+				<div class="ct-field ct-field--full">
+					<label for="c-message">Message *</label>
+					<textarea class="ct-input ct-area" id="c-message" name="message" maxlength="5000" required></textarea>
+				</div>
+				<!-- 스팸 방지 : 사람에게는 안 보이는 칸. 채워져 오면 서버가 저장하지 않는다 -->
+				<div class="ct-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+				<label class="ct-agree ct-field--full"><input type="checkbox" id="c-agree" required><span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
+				<div class="ct-field--full"><button class="h-btn h-btn--fill ct-send" type="submit">Send Message</button></div>
 			</form>
 		</div>
-		<div class="contact-photo"><img src="img/efilow/contact-photo.jpg" alt="" width="1200" height="1600" loading="lazy"></div>
-	</div>
+
+		<aside class="ct-info">
+			<div>
+				<h2>Customer care</h2>
+				<p class="ct-info__main"><a href="mailto:info@amocosplus.co.kr">info@amocosplus.co.kr</a></p>
+				<p class="ct-info__sub">Mon–Fri, [10:00–17:00 KST]</p>
+			</div>
+			<div>
+				<h2>Wholesale &amp; partnerships</h2>
+				<p class="ct-info__main">[B2B 전용 메일 확인]</p>
+				<p class="ct-info__sub">Distributors, retailers and OEM/ODM partners worldwide.</p>
+			</div>
+			<div>
+				<h2>Company</h2>
+				<p class="ct-info__sub">Jincostech Co., Ltd.<br>[ADDRESS, Republic of Korea]</p>
+			</div>
+			<div>
+				<h2>Follow</h2>
+				<p class="ct-info__main"><a href="https://www.instagram.com/amocosplus/" target="_blank" rel="noopener">Instagram @amocosplus</a></p>
+			</div>
+			<!-- 브랜드 소개서 PDF (WBS 4.2.4) : 파일을 받으면 img/amocosplus/brand-deck.pdf 로 넣고 hidden 을 지운다 -->
+			<p class="ct-info__deck" hidden><a href="img/amocosplus/brand-deck.pdf" download>Download brand deck (PDF)</a></p>
+		</aside>
+	</section>
+
+	<!-- ③ 자주 묻는 질문 3개 -->
+	<section class="ct-faq">
+		<div class="h-wrap">
+			<h2 class="ct-faq__title">FAQ</h2>
+			<details><summary>Do you ship to my country?</summary><p>We ship to most countries. Choose your country at checkout to see whether we deliver there and how much shipping costs.</p></details>
+			<details><summary>Is it suitable for sensitive skin?</summary><p>Our masks are tested for skin irritation. If your skin is sensitive, try the Ectoin® &amp; Cica mask and start with 20 to 40 minutes.</p></details>
+			<details><summary>Can I leave the mask on overnight?</summary><p>Yes. For intensive care you can keep it on for 60 minutes or overnight. If your skin is sensitive, start with 20 to 40 minutes.</p></details>
+		</div>
+	</section>
 
 </main>
 
 <th:block th:replace="~{component/footer}" />
 
 <script src="assets/default/custom.js"></script>
-
-
+<script src="js/shipping.js"></script>
 <script>
 /* ============================================================================
-   문의하기 — 서버 연동 (서버 리소스: qna) · 화면은 피그마 CONTACT (WBS 2.4.7)
+   Contact (WBS 3.2.5) · 도매(B2B) 문의 (WBS 4.2.1)
 
-   ※ 로그인한 회원만 보낼 수 있다 (POST /api/qna 는 hasRole('USER')).
-      로그인하지 않았으면 보낼 때 로그인 화면으로 안내한다. 답변은 내 계정 > 문의에서 본다.
-   ※ 서버의 문의 데이터에는 이름 칸이 따로 없어 "Name: 이름" 을 본문 맨 앞에 붙여 저장한다.
-      기획안에 문의 종류(Topic) 칸이 없어 종류는 기타(900) 로 보낸다.
-   ※ 로그인했으면 계정의 이름 · 이메일을 미리 채운다 (고칠 수 있다).
+   두 탭이 같은 양식을 쓰고, 문의 종류(cate)와 kind(100 고객 · 200 도매)만 다르다.
+   관리자 "상품 문의" 화면에서 고객 · 도매를 나눠 본다.
+     회원   : POST /api/qna         (multipart params) — 내 계정 > 문의에서 답변을 본다
+     비회원 : POST /api/qna/guest   (JSON) — 답변은 메일로. 서버가 같은 IP 10분 5번으로 막는다
+   주소가 contact.html#wholesale 이면 도매 탭으로 연다 (Our Story · 푸터의 Wholesale 링크).
    ============================================================================ */
-$(function () {
+// ※ 대괄호 두 개를 붙여 쓰지 않는다. 로컬 서버(Thymeleaf)가 그 부분을 자기 문법으로 읽어 지워 버린다.
+var CT_TYPES = {
+	'100': [ { v: 100, t: 'Order & shipping' }, { v: 200, t: 'Product' }, { v: 300, t: 'Returns & exchanges' }, { v: 400, t: 'Account' }, { v: 900, t: 'Other' } ],
+	'200': [ { v: 510, t: 'Distribution' }, { v: 520, t: 'Retail / stockist' }, { v: 530, t: 'OEM / ODM' }, { v: 590, t: 'Other' } ]
+};
+var ctKind = '100';
 
+$(function () {
+	shipFillCountrySelect($('#c-country'), TMM.shipTo(), 'Select country');
+	set_kind(location.hash === '#wholesale' ? '200' : '100');
 	prefill_contact();
+
+	$(document).on('click', '[data-kind]', function () { set_kind($(this).attr('data-kind')); });
+	$(window).on('hashchange', function () { if (location.hash === '#wholesale') { set_kind('200'); } });
 
 	$(document).on('submit', '[data-contact]', function (e) {
 		e.preventDefault();
-
-		var $form = $(this);
-		var $btn  = $form.find('[type=submit]');
+		var $btn = $(this).find('[type=submit]');
 		$('[data-done], [data-error]').prop('hidden', true);
 
-		var email   = $.trim($('#c-email').val());
-		var message = $.trim($('#c-message').val());
-		var name    = $.trim($.trim($('#c-first').val()) + ' ' + $.trim($('#c-last').val()));
-
-		if (email === '' || message === '') { showError('Please enter your email and message.'); return; }
-		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Please enter a valid email address.'); return; }
-		if (!listener_is_login()) {
-			showError('Please sign in to send us a message.');
-			$('[data-error]').append(' ').append($('<a>').attr('href', 'login.html?redirect=' + encodeURIComponent('/contact.html')).text('Sign in →'));
-			return;
-		}
-
-		var _param = { cate: 900, email: email, content: (name ? 'Name: ' + name + '\n\n' : '') + message };
-		var formData = new FormData();
-		formData.append('params', new Blob([JSON.stringify(_param)], { type: 'application/json; charset=utf-8' }));
+		var p = {
+			kind: Number(ctKind),
+			cate: Number($('#c-type').val()),
+			name: $.trim($('#c-name').val()),
+			email: $.trim($('#c-email').val()),
+			company: $.trim($('#c-company').val()),
+			country: $('#c-country').val() || '',
+			ordercode: ctKind === '100' ? $.trim($('#c-order').val()) : '',
+			content: $.trim($('#c-message').val()),
+			website: $('[name="website"]').val() || ''
+		};
+		if (!p.name || !p.email || !p.content || !p.country) { return show_error('Please fill in all required fields (*).'); }
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) { return show_error('Please enter a valid email address.'); }
+		if (ctKind === '200' && !p.company) { return show_error('Please enter your company name.'); }
+		if (!$('#c-agree').prop('checked')) { return show_error('Please agree to the Privacy Policy.'); }
 
 		$btn.prop('disabled', true).text('Sending…');
-		func_ajax({
-			url: '/api/qna',
-			type: 'POST',
-			param: formData,
-			contentType: false,
-			success: function () {
-				$('#c-message').val('');
-				$('[data-done]').prop('hidden', false);
-				$btn.prop('disabled', false).text('Send Message');
-			},
-			error: function (xhr) {
-				showError(errorMessage(xhr, 'Could not send your message. Please try again.'));
-				$btn.prop('disabled', false).text('Send Message');
-			}
-		});
+		var done = function () {
+			$('#c-message, #c-order').val('');
+			$('[data-done]').prop('hidden', false);
+			$btn.prop('disabled', false).text('Send Message');
+		};
+		var fail = function (xhr) {
+			show_error(xhr && xhr.status === 400 && /too many/.test(xhr.responseText || '') ? 'You’ve sent several messages already. Please try again in a few minutes.' : errorMessage(xhr, 'Could not send your message. Please try again.'));
+			$btn.prop('disabled', false).text('Send Message');
+		};
+		if (listener_is_login()) {
+			delete p.website;
+			var fd = new FormData();
+			fd.append('params', new Blob([JSON.stringify(p)], { type: 'application/json; charset=utf-8' }));
+			func_ajax({ url: '/api/qna', type: 'POST', param: fd, contentType: false, success: done, error: fail });
+		} else {
+			func_ajax({ url: '/api/qna/guest', type: 'POST', param: p, success: done, error: fail });
+		}
 	});
-
-	function showError(msg) { $('[data-error]').text(msg).prop('hidden', false); }
 });
+
+/* 탭 바꾸기 : 문의 종류 목록 · 회사(도매 필수) · 주문번호(고객만) */
+function set_kind(kind) {
+	ctKind = kind;
+	$('[data-kind]').each(function () {
+		var on = $(this).attr('data-kind') === kind;
+		$(this).toggleClass('is-on', on).attr('aria-selected', on ? 'true' : 'false');
+	});
+	var $type = $('[data-type]').empty();
+	CT_TYPES[kind].forEach(function (t) { $type.append($('<option>').val(t.v).text(t.t)); });
+	$('[data-company-label]').text(kind === '200' ? 'Company *' : 'Company (B2B)');
+	$('[data-order-field]').prop('hidden', kind !== '100');
+	$('[data-done], [data-error]').prop('hidden', true);
+}
+
+function show_error(msg) { $('[data-error]').text(msg).prop('hidden', false); return false; }
 
 /* 로그인했으면 계정 이름 · 이메일로 미리 채운다 : GET /api/user */
 function prefill_contact() {
 	if (!listener_is_login()) { return; }
 	var myId = listener_get_my_id();
 	if (myId == null) { return; }
-	var _data = new Map();
-	_data.url = '/api/user'; _data.type = 'GET'; _data.param = { id: myId };
-	_data.success = function (d) {
-		var parts = String(d['name'] || '').trim().split(/\s+/);
-		if (!$('#c-first').val() && parts[0]) { $('#c-first').val(parts[0]); }
-		if (!$('#c-last').val() && parts.length > 1) { $('#c-last').val(parts.slice(1).join(' ')); }
-		if (!$('#c-email').val()) { $('#c-email').val(d['email'] || d['username'] || ''); }
-	};
-	_data.error = function () { };
-	func_ajax(_data);
+	func_ajax({ url: '/api/user', type: 'GET', param: { id: myId }, success: function (d) {
+		if (!$('#c-name').val() && d['name']) { $('#c-name').val(d['name']); }
+		if (!$('#c-email').val() && (d['email'] || d['username'])) { $('#c-email').val(d['email'] || d['username']); }
+	}, error: function () { } });
 }
 </script>
 
