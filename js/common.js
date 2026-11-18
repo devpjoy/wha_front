@@ -33,7 +33,7 @@ const TMM = {
 		TMM._toastTimer = setTimeout(() => $t.removeClass('is-visible'), 2400);
 	},
 
-	/** 주소창의 쿼리 값 꺼내기 (?category=bath-time) */
+	/** 주소창의 쿼리 값 꺼내기 (?category=firming) */
 	param(name) {
 		return new URLSearchParams(location.search).get(name);
 	},
@@ -605,7 +605,7 @@ function setCartCount(count) {
 
 /**
  * 카테고리는 서버(GET /api/category/list)가 정한다. 관리자 "카테고리 · 검색" 화면에서 바꾼다.
- *   { code: 100, title: "Bath Time", slug: "bath-time" } — 상품의 cate 가 code, 주소는 shop.html?category=slug
+ *   { code: 100, title: "Firming", slug: "firming" } — 상품의 cate 가 code, 주소는 shop.html?category=slug
  * 같은 탭 안에서는 5분 동안 sessionStorage 에 기억해 페이지마다 다시 묻지 않는다.
  * 서버를 못 부르면(custom.js 가 없는 페이지 등) 화면에 적힌 기본 메뉴를 그대로 둔다.
  */
@@ -631,7 +631,7 @@ TMM.categories = function (done) {
  *  메뉴 목록만 바꾼다. (예전에는 모든 ul 을 뒤져서 홈 화면의 카테고리 사진 카드까지 글자 링크로 바뀌었다) */
 function renderCategoryMenus(list) {
 	if (!list || list.length === 0) { return; }
-	$('.nav__sub, .drawer__list ul, .footer__links').each(function () {
+	$('[data-category-menu]').each(function () {   // 피그마 메뉴 · 푸터는 고정 목록이라 대상 없음 (필요한 목록에만 data-category-menu)
 		const $ul = $(this);
 		const $old = $ul.children('li').filter(function () {
 			return $(this).children('a').length === 1 && /^shop\.html\?category=/.test($(this).children('a').attr('href') || '');

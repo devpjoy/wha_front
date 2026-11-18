@@ -131,7 +131,7 @@ $(function () {
 	shopView = SHOP_VIEWS[TMM.param('view') || ''] ? (TMM.param('view') || '') : '';
 	var slug = TMM.param('category') || '';
 
-	// 카테고리 주소(shop.html?category=bath-time)로 들어오면 서버 카테고리 목록에서 번호(code)와 이름을 찾는다.
+	// 카테고리 주소(shop.html?category=firming)로 들어오면 서버 카테고리 목록에서 번호(code)와 이름을 찾는다.
 	// (기획안에 카테고리 칩이 없어 화면에는 그리지 않는다. 없는 카테고리면 전체를 보여준다)
 	TMM.categories(function (list) {
 		var found = slug ? (list || []).find(function (c) { return String(c.slug) === slug; }) : null;

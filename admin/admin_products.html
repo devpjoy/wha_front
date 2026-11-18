@@ -109,11 +109,10 @@
 						<label class="f__label" for="search_product_cate">카테고리</label>
 						<select class="sel select_search_product_keyword" id="search_product_cate" name="cate">
 							<option value="">전체 카테고리</option>
-							<option value="100">Bath Time</option>
-							<option value="200">Daily Grooming</option>
-							<option value="300">Drying Essentials</option>
-							<option value="400">Eye Care</option>
-							<option value="500">기타</option>
+							<option value="100">Firming</option>
+							<option value="200">Calming</option>
+							<option value="300">Brightening</option>
+							<option value="400">Sets</option>
 						</select>
 					</div>
 					<div class="f" style="margin:0">
@@ -140,11 +139,10 @@
 				<!-- 선택한 행이 없으면 admin.js 가 자동으로 잠가둔다 (data-needs-pick) -->
 				<select class="sel btn-a btn-a--sm" id="bulk_product_cate" data-needs-pick style="width:auto;font-weight:400">
 					<option value="">카테고리 일괄 변경…</option>
-					<option value="100">Bath Time</option>
-					<option value="200">Daily Grooming</option>
-					<option value="300">Drying Essentials</option>
-					<option value="400">Eye Care</option>
-					<option value="500">기타</option>
+					<option value="100">Firming</option>
+					<option value="200">Calming</option>
+					<option value="300">Brightening</option>
+					<option value="400">Sets</option>
 				</select>
 				<button class="btn-a" type="button" data-bulk="DELETE" data-needs-pick>선택 상품 삭제</button>
 			</div>
@@ -228,7 +226,7 @@ function search_product() {
 				list_info_product_template({ resultData_product: [each] })
 			);
 		}
-		listenerAfterScrollList("product");   // 100 → "Bath Time" 처럼 코드를 글자로 바꿔준다
+		listenerAfterScrollList("product");   // 100 → "Firming" 처럼 코드를 글자로 바꿔준다
 		listener_product_count();
 
 		// 요청한 개수보다 적게 왔으면 더 불러올 게 없다는 뜻
