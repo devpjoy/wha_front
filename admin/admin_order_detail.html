@@ -330,7 +330,7 @@ function detail_purchase() {
 		let saved = Number(d["discount"] || 0) + Number(d["shippingsaved"] || 0);
 		$('[data-f="coupon"]').text(d["couponcode"] ? d["couponcode"] + " · \u2212" + usd(saved) + (Number(d["shippingsaved"] || 0) > 0 ? " (무료 배송)" : "") : "—");
 		$("[data-coupon-row]").prop("hidden", !d["couponcode"]);
-		$('[data-f="shipping"]').text(d["shipping"] == null ? "—" : (Number(d["shipping"]) > 0 ? usd(d["shipping"]) : "무료"));
+		$('[data-f="shipping"]').text((d["shipping"] == null ? "—" : (Number(d["shipping"]) > 0 ? usd(d["shipping"]) : "무료")) + (d["shipmethod"] === "express" ? " · 빠른 배송(Express)" : " · 일반 배송"));
 		$('[data-f="refundprice"]').text(d["paymentRefundprice"] != null ? usd(d["paymentRefundprice"]) : "—");
 		$("[data-refund-row]").prop("hidden", d["paymentRefundprice"] == null);
 

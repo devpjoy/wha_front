@@ -266,3 +266,92 @@
 	.bag-upsell__media { width: 90px; height: 90px; }
 	.bag-sum { gap: 18px; padding: 32px; }
 }
+
+/* =================================================================
+ * 결제 새 화면 (피그마 08 CHECKOUT (PC) 1440, WBS 3.2.7) — 접두어 co-
+ * PC : 왼쪽 양식 694 + 간격 64 + 오른쪽 요약 442 (= 1200). 머리는 로고 + Return to cart (높이 68)
+ * 모바일 시안이 없어 요약을 위로 올리고 세로로 쌓는다.
+ * ================================================================= */
+.co-top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding-inline: 20px; border-bottom: 1px solid #e5e5e5; }
+.co-top__logo { display: block; width: 102px; line-height: 0; }
+.co-top__logo img { display: block; width: 100%; height: auto; }
+.co-top__back { font-size: 14px; color: var(--ink); }
+.co-top__back:hover { text-decoration: underline; }
+
+.co { display: grid; gap: 28px; padding-block: 24px 56px; }
+.co-form { min-width: 0; }
+.co-error { margin: 0 0 20px; }
+
+.co-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.co-title { margin: 0 0 16px; font-family: var(--font-body); font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--ink); }
+.co-title--gap { margin-block-start: 36px; }
+.co-signin { font-size: 14px; color: var(--ink); }
+.co-signin:hover { text-decoration: underline; }
+
+.co-field { display: grid; gap: 8px; margin-block-end: 16px; }
+.co-field[hidden] { display: none; }
+.co-field label { font-size: 13px; color: var(--ink); }
+.co-opt { color: #5a5a5a; }
+.co-input { width: 100%; height: 48px; padding-inline: 14px; border: 1px solid #bdbdbd; border-radius: 0; background: #fff; font: inherit; font-size: 15px; color: var(--ink); }
+.co-input:focus { outline: none; border-color: var(--ink); }
+.co-select {
+	appearance: none; -webkit-appearance: none; padding-inline-end: 34px; cursor: pointer;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%231d1d1f'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+.co-grid { display: grid; gap: 0 12px; }
+@media (min-width: 600px) { .co-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .co-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 배송 방법 : 694×58 상자, 고른 것은 2px 검은 테두리 */
+.co-ship { display: grid; gap: 12px; }
+.co-ship__opt { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 14px 16px; border: 1px solid #bdbdbd; font-size: 15px; color: var(--ink); cursor: pointer; }
+.co-ship__opt:has(input:checked) { border: 2px solid var(--ink); padding: 13px 15px; }
+.co-ship__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.co-ship__opt:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.co-ship__price { flex: none; }
+
+/* 결제 : 카드 상자 (카드 번호는 Stripe 화면에서) */
+.co-pay__lead { margin: -4px 0 12px; font-size: 14px; color: var(--ink); }
+.co-pay { padding: 20px 24px; border: 1px solid #d9d9d9; background: #fafafa; }
+.co-pay__title { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.co-pay__text { margin: 0; font-size: 14px; line-height: 1.65; color: #3a3a3a; }
+
+.co-paynow { width: 100%; height: 56px; margin-block-start: 32px; font-size: 16px; }
+.co-paynow:disabled { opacity: .55; cursor: not-allowed; }
+.co-agree { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #5a5a5a; }
+.co-agree a { text-decoration: underline; }
+.co-policy { display: flex; flex-wrap: wrap; gap: 4px 0; margin-block-start: 36px; font-size: 12px; }
+.co-policy a { color: var(--ink); }
+.co-policy a:hover { text-decoration: underline; }
+.co-policy a + a::before { content: "\00b7"; display: inline-block; margin-inline: 6px; color: var(--ink); }
+
+/* 주문 요약 442 (회색) */
+.co-sum { order: -1; align-self: start; padding: 24px 20px; background: var(--soft); }
+.co-sum__items { display: grid; gap: 16px; margin: 0; padding: 0 0 20px; list-style: none; border-bottom: 1px solid #d9d9d9; }
+.co-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+.co-item__media { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: #fff; }
+.co-item__media img { width: 86%; height: 86%; object-fit: contain; }
+.co-item__media.bag-item__media--pink { background: var(--tone-pink-soft); }
+.co-item__media.bag-item__media--mint { background: var(--tone-mint-soft); }
+.co-item__media.bag-item__media--yellow { background: var(--tone-yellow-soft); }
+.co-item__name { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.co-item__qty { margin: 8px 0 0; font-size: 13px; color: var(--ink); }
+.co-item__note { margin: 4px 0 0; font-size: 13px; color: var(--danger); }
+.co-item__price { align-self: center; font-size: 14px; color: var(--ink); }
+.co-sum__rows { display: grid; gap: 12px; padding-block: 20px; border-bottom: 1px solid #d9d9d9; }
+.co-sum__row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink); }
+.co-sum__row[hidden] { display: none; }
+.co-sum__row span:last-child { text-align: right; }
+.co-sum__total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block-start: 20px; font-size: 20px; font-weight: 700; color: var(--ink); }
+.co-sum__total b { font-weight: 700; }
+.co-sum__note { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #5a5a5a; }
+.co-sum__note.is-bad { color: var(--danger); }
+
+@media (min-width: 900px) {
+	.co-top { height: 68px; padding-inline: 40px; }
+	.co-top__logo { width: 130px; }
+	.co { grid-template-columns: minmax(0, 694px) minmax(0, 442px); justify-content: space-between; gap: 64px; padding-block: 48px 96px; }
+	.co-title { font-size: 22px; }
+	.co-title--gap { margin-block-start: 44px; }
+	.co-sum { order: 0; padding: 32px; }
+	.co-sum__total { font-size: 22px; }
+}
