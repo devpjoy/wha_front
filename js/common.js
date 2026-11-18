@@ -233,6 +233,8 @@ function cartRemove(productoptId) {
 /** 장바구니를 비운다. (주문이 끝나면 호출) */
 function cartClear() {
 	cartSet([]);
+	// 장바구니 · 결제 화면에서 적용한 할인 코드도 같이 지운다 (cart.html / checkout.html)
+	try { sessionStorage.removeItem('amocosplus.coupon'); } catch (e) { }
 }
 
 /** 담긴 상품 개수(수량 합계) */

@@ -523,7 +523,9 @@ function cancel_unpaid(purchaseId) {
 /* ── 프로모션 코드 : POST /api/coupon/check ─────────────────────────────────
    담은 상품(옵션 · 수량)과 코드를 보내면 서버가 할인 · 배송비 · 합계를 계산해 준다.
    적용된 코드는 결제창을 만들 때(start_payment) 함께 보내고, 서버가 같은 계산으로 결제 금액을 정한다. */
-var appliedCoupon = null;
+// 장바구니에서 적용한 코드를 이어받는다 (sessionStorage 'amocosplus.coupon', cart.html 과 같은 키)
+var COUPON_STORE = 'amocosplus.coupon';
+var appliedCoupon = (function () { try { return sessionStorage.getItem(COUPON_STORE) || null; } catch (e) { return null; } })();
 // 코드를 쓸 수 없는 이유별 문구(COUPON_REASON)는 js/common.js 에 있다 (결제 실패 안내에도 같이 쓴다)
 
 function apply_coupon(code, quiet) {
@@ -547,6 +549,7 @@ function apply_coupon(code, quiet) {
 			return;
 		}
 		appliedCoupon = q.code;
+		try { sessionStorage.setItem(COUPON_STORE, q.code); } catch (e) { }
 		show_quote(q);
 		if (!quiet) {
 			promo_msg(q.type === 300 ? 'Free shipping applied.' : 'Code ' + q.code + ' applied \u2014 you save ' + usd(q.discount) + '.', false);
@@ -571,6 +574,7 @@ function show_quote(q) {
 
 function clear_coupon() {
 	appliedCoupon = null;
+	try { sessionStorage.removeItem(COUPON_STORE); } catch (e) { }
 	$('#promo-code').prop('readonly', false);
 	$('[data-promo-apply]').text('Apply').removeAttr('data-promo-remove');
 	$('[data-discount-row]').prop('hidden', true);

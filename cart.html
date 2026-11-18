@@ -12,252 +12,237 @@
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261114g">
 	<link rel="stylesheet" href="css/layout.css?v=20261116">
-	<link rel="stylesheet" href="css/cart.css?v=20261114d">
+	<link rel="stylesheet" href="css/home.css?v=20261118">
+	<link rel="stylesheet" href="css/cart.css?v=20261119">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
-	<script src="assets/default/handlebars.min.js"></script>
 </head>
 <body>
 
-<!-- ============================================================================
-     [장바구니] 담긴 상품 한 줄의 틀.
-     서버에 장바구니 기능이 없어서 브라우저(localStorage)에 담아둔 값을 그린다.
-     ============================================================================ -->
-<script id="list_info_cart" type="text/x-handlebars-template">
-	{{#resultData_cart}}
-	<!-- 피그마 Cart : 사진 245×245 · 상품명 / 옵션 · 수량 "- 1 +" · 찜 · 할인 전 가격 + 주황 판매가. 줄 위아래 구분선 -->
-	<li class="cart-item" data-item-id="{{productoptId}}" data-product-id="{{productId}}">
-		<a class="cart-item__media" href="product.html?id={{productId}}">
-			<img src="{{img}}" alt="{{title}}" width="245" height="245">
-		</a>
-		<div class="cart-item__info">
-			<a class="cart-item__title" href="product.html?id={{productId}}">{{title}}{{#if optTitle}} / {{optTitle}}{{/if}}</a>
-			<p class="cart-item__stock" data-stock-note></p>
-			<div class="cart-item__controls">
-				<div class="cart-qty">
-					<button type="button" data-qty="-1" aria-label="Decrease quantity">-</button>
-					<input type="number" value="{{qty}}" min="1" step="1" aria-label="Quantity">
-					<button type="button" data-qty="1" aria-label="Increase quantity">+</button>
-				</div>
-				<button type="button" class="cart-like" data-cart-like aria-label="Add to wishlist" aria-pressed="false">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.6 3.2 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.6 0 5.6 3.6 4.3 6.7C19.5 16.4 12 21 12 21Z"/></svg>
-					<img src="img/efilow/card-heart.png" alt="" width="250" height="250">
-				</button>
-			</div>
-			<p class="cart-item__price">{{#if originTotal}}<s>{{money originTotal}}</s> {{/if}}<b>{{money lineTotal}}</b></p>
-		</div>
-	</li>
-	{{/resultData_cart}}
-</script>
-<script>
-	Handlebars.registerHelper('money', function (v) { return usd(v == null ? 0 : v); });
-	var list_info_cart_template = Handlebars.compile($("#list_info_cart").html());
-</script>
-
 <th:block th:replace="~{component/header}" />
 
-<main class="container cart-page">
+<!-- 장바구니 (피그마 07 CART (PC) 1440. 모바일 시안이 없어 첫 화면 모바일과 같은 규칙으로 쌓는다) -->
+<main class="home h-wrap bag cart-page">
 
-	<!-- 위쪽 배너 (피그마 Cart · Second-Section) -->
-	<section class="shop-hero">
-		<p class="shop-hero__sub">Your Selection</p>
-		<h1 class="shop-hero__title">Shopping Cart</h1>
-	</section>
+	<h1 class="bag__title">Your Cart <span data-count></span></h1>
 
-	<!-- 장바구니는 브라우저(localStorage)에 담아둔다. 주문할 때 서버로 보낸다. -->
-	<div class="cart-layout" data-cart>
+	<div data-cart hidden>
+		<!-- 무료배송까지 남은 금액 + 막대 (배송비 정책 js/common.js FREE_SHIPPING_OVER) -->
+		<div class="bag-free">
+			<p class="bag-free__text" data-free-text></p>
+			<span class="bag-free__bar" aria-hidden="true"><i data-free-bar></i></span>
+		</div>
 
-		<!-- 담긴 상품 (폭 630) -->
-		<ul class="cart-list" id="tbody_cart_list"></ul>
+		<div class="bag-layout">
+			<div class="bag-main">
+				<div class="bag-head" aria-hidden="true"><span>Product</span><span>Quantity</span><span>Total</span></div>
+				<ul class="bag-list" data-cart-list></ul>
+				<a class="bag-continue" href="shop.html">&larr; Continue shopping</a>
 
-		<!-- 합계 상자 615 (주황 테두리 · 모서리 33) -->
-		<aside class="cart-summary">
-			<div class="cart-summary__row"><span>Subtotal</span><span data-subtotal>$0</span></div>
-			<div class="cart-summary__row" data-discount-row hidden><span>Discount</span><span data-discount>$0</span></div>
-			<div class="cart-summary__row"><span>Shipping</span><span data-shipping>Free</span></div>
-			<hr class="cart-summary__line">
-			<div class="cart-summary__row cart-summary__row--total"><span>Total</span><span data-total>$0</span></div>
-			<p class="cart-summary__saved" data-saved hidden></p>
-			<a class="cart-summary__checkout" href="checkout.html" data-checkout-link>Checkout</a>
-			<a class="cart-summary__continue" href="shop.html">Continue Shopping</a>
-			<!-- $50 이상 무료 배송 : 남은 금액 안내 (배송비 정책 js/common.js SHIPPING_FEE · FREE_SHIPPING_OVER) -->
-			<p class="cart-summary__free" data-free-ship-note hidden></p>
-			<p class="cart-summary__note">Duties and Taxes Included.</p>
-		</aside>
+				<!-- 함께 쓰면 좋은 마스크 : 장바구니에 없는 마스크 하나 -->
+				<div class="bag-upsell" data-upsell hidden>
+					<span class="bag-upsell__media" data-upsell-media><img data-upsell-img src="" alt="" width="80" height="80"></span>
+					<div class="bag-upsell__body">
+						<p class="bag-upsell__name" data-upsell-name></p>
+						<p class="bag-upsell__text">Complete your routine · <span data-upsell-price></span></p>
+					</div>
+					<button type="button" class="h-btn h-btn--line bag-upsell__add" data-upsell-add>Add</button>
+				</div>
+			</div>
 
+			<!-- 주문 요약 -->
+			<aside class="bag-sum">
+				<h2 class="bag-sum__title">Order Summary</h2>
+				<div class="bag-sum__row"><span>Subtotal</span><span data-subtotal>$0.00</span></div>
+				<div class="bag-sum__row" data-discount-row hidden><span data-discount-label>Discount</span><span data-discount></span></div>
+				<div class="bag-sum__row"><span>Shipping</span><span>Calculated at checkout</span></div>
+				<!-- 할인 코드 : POST /api/coupon/check. 적용한 코드는 결제 화면으로 넘긴다 (sessionStorage) -->
+				<form class="bag-promo" data-promo>
+					<label for="promo-code">Discount code</label>
+					<div class="bag-promo__row">
+						<input id="promo-code" type="text" maxlength="40" autocomplete="off">
+						<button type="submit" data-promo-apply>Apply</button>
+					</div>
+					<p class="bag-promo__msg" data-promo-msg hidden></p>
+				</form>
+				<div class="bag-sum__row bag-sum__row--total"><span>Total</span><span><b data-total>$0.00</b> USD</span></div>
+				<a class="h-btn h-btn--fill bag-sum__checkout" href="checkout.html" data-checkout-link>Checkout</a>
+			</aside>
+		</div>
 	</div>
 
 	<!-- 비었을 때 -->
 	<div class="empty" data-cart-empty hidden>
 		<p class="empty__title">Your cart is empty</p>
 		<p class="empty__text">Looks like you haven't added anything yet.</p>
-		<a class="btn btn--outline" href="shop.html">Continue shopping</a>
+		<a class="h-btn h-btn--line" href="shop.html">Continue shopping</a>
 	</div>
 
 </main>
 
 <th:block th:replace="~{component/footer}" />
-
-
 <script src="assets/default/custom.js"></script>
-
 <script>
 /* ============================================================================
-   장바구니
+   장바구니 (WBS 3.2.6)
 
-   서버에 장바구니 기능이 없어서, 담긴 목록은 브라우저(localStorage)에 있다.
-   읽고 쓰는 함수는 js/common.js 에 모아 두었다 (cartGet / cartSetQty / cartRemove ...).
-
-   ※ 가격과 재고는 localStorage 에 두지 않는다.
-     손님이 마음대로 고칠 수 있는 곳이라 믿을 수 없어서, 화면을 그릴 때마다
-     cartResolve() 로 서버에서 지금 값을 받아온다.
-     그래서 값이 바뀌었거나 품절된 상품이 있으면 여기서 바로 드러난다.
+   담긴 목록은 브라우저(localStorage)에 있고 (js/common.js cartGet / cartSetQty / cartRemove),
+   가격 · 재고는 그릴 때마다 서버에서 다시 받는다 (cartResolve). 손님이 고칠 수 있는 값은 믿지 않는다.
+   상품 목록(GET /api/product/scrollList)으로 카테고리 색 · 구성("4 masks") · 추천 마스크를 정한다.
+   할인 코드는 POST /api/coupon/check 로 확인하고, 적용한 코드는 결제 화면이 이어서 쓴다.
+   PayPal 버튼은 결제 수단을 Stripe(카드)만 쓰기로 해서 두지 않는다.
    ============================================================================ */
+var COUPON_STORE = 'amocosplus.coupon';
+var TONE = { '100': 'pink', '200': 'mint', '300': 'yellow' };
+var products = {};        // 상품 번호 → 상품 (카테고리 · 구성 · 담기용)
+var lastCart = null;      // 마지막으로 서버에서 받은 장바구니
+var appliedCoupon = null;
 
 $(function () {
-	render_cart();
+	try { appliedCoupon = sessionStorage.getItem(COUPON_STORE) || null; } catch (e) { }
+	load_products(render_cart);
+
+	$(document).on('click', '.bag-item [data-qty]', function () {
+		var $item = $(this).closest('.bag-item');
+		var next = Number($item.find('input').val() || 1) + Number($(this).data('qty'));
+		if (next < 1) { return remove_item($item.data('item-id')); }
+		cartSetQty($item.data('item-id'), next); render_cart();
+	});
+	$(document).on('change', '.bag-item input', function () {
+		var $item = $(this).closest('.bag-item'), n = Number($(this).val() || 0);
+		if (n < 1) { $(this).val(1); return remove_item($item.data('item-id')); }
+		cartSetQty($item.data('item-id'), n); render_cart();
+	});
+	$(document).on('click', '[data-remove]', function () { remove_item($(this).closest('.bag-item').data('item-id')); });
+	$(document).on('click', '[data-upsell-add]', function () { var id = $(this).attr('data-pid'); if (id) { listener_card_add(id); render_cart(); } });
+	$(document).on('submit', '[data-promo]', function (e) {
+		e.preventDefault();
+		if ($('[data-promo-apply]').attr('data-remove')) { clear_coupon(); render_summary(); return; }
+		apply_coupon($('#promo-code').val(), false);
+	});
+	$(document).on('click', '[data-checkout-link]', function (e) { if ($(this).hasClass('is-disabled')) { e.preventDefault(); } });
 });
 
-var cartLiked = {};   // 상품 번호 → 찜 여부 (로그인했을 때 서버에서 받아온다)
-
-function render_cart() {
-	var none = (cartGet().length === 0);
-
-	$('[data-cart]').prop('hidden', none);
-	$('[data-cart-empty]').prop('hidden', !none);
-	if (none) { return; }
-
-	// 서버에서 값을 받아오는 동안 결제 버튼을 잠가둔다
-	setCheckoutEnabled(false, 'Checking availability…');
-
-	cartResolve(function (res) {
-		var $ul = $('#tbody_cart_list').empty();
-		var subtotal = 0, sale = 0;   // 할인 전 합계 · 판매가 합계
-
-		for (var i = 0; i < res.items.length; i++) {
-			var each = res.items[i];
-			each.originTotal = each.originprice ? each.originprice * each.qty : null;
-			if (each.exists) { sale += each.lineTotal; subtotal += (each.originTotal || each.lineTotal); }
-			var $li = $(list_info_cart_template({ resultData_cart: [each] }));
-
-			// 품절 · 재고 부족 · 판매 중단을 한 줄로 알려준다
-			var $note = $li.find('[data-stock-note]');
-			if (!each.exists) {
-				$li.addClass('cart-item--off');
-				$note.addClass('is-bad').text('No longer available — please remove it.');
-			} else if (each.countstock <= 0) {
-				$li.addClass('cart-item--off');
-				$note.addClass('is-bad').text('Sold out — please remove it.');
-			} else if (each.qty > each.countstock) {
-				$note.addClass('is-bad').text('Only ' + each.countstock + ' left — please lower the quantity.');
-			} else if (each.countstock <= 5) {
-				$note.addClass('is-low').text('Only ' + each.countstock + ' left.');
-			}
-			$li.find('[data-cart-like]').toggleClass('is-liked', !!cartLiked[each.productId]).attr('aria-pressed', cartLiked[each.productId] ? 'true' : 'false');
-			$ul.append($li);
-		}
-
-		render_cart_summary(subtotal, sale);
-		load_cart_likes(res.items);
-
-		if (res.failed) {
-			setCheckoutEnabled(false, 'Unavailable');
-			TMM.toast('Could not check prices right now. Please refresh.');
-		} else {
-			setCheckoutEnabled(res.orderable, 'Checkout');
-		}
-	});
-}
-
-/* 합계 (피그마) : Subtotal = 할인 전 합계 · Discount = 아낀 금액 · Shipping = 판매가 합계 기준 ($50 이상 무료)
-   Total = 판매가 합계 + 배송비 · "You Saved" · "Add $x More For Free Shipping." 실제 결제 금액은 서버가 같은 규칙으로 정한다. */
-function render_cart_summary(subtotal, sale) {
-	var discount = Math.max(subtotal - sale, 0);
-	var ship = shippingFor(sale);
-	$('[data-subtotal]').text(usd(subtotal));
-	$('[data-discount]').text('−' + usd(discount));
-	$('[data-discount-row]').prop('hidden', discount <= 0);
-	$('[data-shipping]').text(ship > 0 ? usd(ship) : 'Free');
-	$('[data-total]').text(usd(sale + ship));
-	$('[data-saved]').text('You Saved ' + usd(discount) + '!').prop('hidden', discount <= 0);
-	var left = FREE_SHIPPING_OVER - sale;
-	$('[data-free-ship-note]').text(left > 0 ? 'Add ' + usd(left) + ' More For Free Shipping.' : 'You’ve Got Free Shipping!').prop('hidden', sale <= 0);
-}
-
-/* 찜 여부 : 로그인했으면 상품마다 GET /api/product 의 liked 를 받아 하트를 채운다 */
-function load_cart_likes(items) {
-	if (!listener_is_login()) { return; }
-	var ids = [];
-	items.forEach(function (i) { if (i.exists && ids.indexOf(String(i.productId)) < 0 && !(i.productId in cartLiked)) { ids.push(String(i.productId)); } });
-	ids.forEach(function (pid) {
-		var _data = new Map();
-		_data.url = '/api/product'; _data.type = 'GET'; _data.param = { id: pid };
-		_data.success = function (d) {
-			cartLiked[pid] = !!d['liked'];
-			$('.cart-item[data-product-id="' + pid + '"] [data-cart-like]').toggleClass('is-liked', cartLiked[pid]).attr('aria-pressed', cartLiked[pid] ? 'true' : 'false');
-		};
-		_data.error = function () { };
-		func_ajax(_data);
-	});
-}
-
-/* 찜 하트 : POST /api/productlike/toggle */
-function toggle_cart_like(pid) {
-	if (!listener_is_login()) { TMM.toast('Please sign in first.'); return; }
-	var want = !cartLiked[pid];
+function load_products(done) {
 	var _data = new Map();
-	_data.url = '/api/productlike/toggle'; _data.type = 'POST'; _data.param = { productId: Number(pid), way: want };
-	_data.success = function () {
-		cartLiked[pid] = want;
-		$('.cart-item[data-product-id="' + pid + '"] [data-cart-like]').toggleClass('is-liked', want).attr('aria-pressed', want ? 'true' : 'false');
-	};
-	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, 'Could not update your wishlist. Please try again.')); };
+	_data.url = '/api/product/scrollList'; _data.type = 'GET';
+	_data.param = { perpage: 60, orderby: 'id', orderway: 'ASC', cursor: null, deleted: false };
+	_data.success = function (list) { (list || []).forEach(function (p) { products[String(p.id)] = shopCardPrepare(p); }); done(); };
+	_data.error = function () { done(); };
 	func_ajax(_data);
 }
 
-/* 결제 버튼은 링크(a)라 disabled 가 없다. 눌리지 않게 표시를 바꿔둔다. */
-function setCheckoutEnabled(on, label) {
-	$('[data-checkout-link]')
-		.toggleClass('is-disabled', !on)
-		.attr('aria-disabled', on ? null : 'true')
-		.text(label);
+function remove_item(id) { cartRemove(id); render_cart(); TMM.toast('Removed from cart.'); return false; }
+
+function render_cart() {
+	var list = cartGet(), none = list.length === 0;
+	$('[data-cart]').prop('hidden', none);
+	$('[data-cart-empty]').prop('hidden', !none);
+	$('[data-count]').text(none ? '' : '(' + list.reduce(function (n, i) { return n + Number(i.qty || 0); }, 0) + ')');
+	if (none) { clear_coupon(); return; }
+	set_checkout(false, 'Checking availability…');
+
+	cartResolve(function (res) {
+		lastCart = res;
+		var $ul = $('[data-cart-list]').empty();
+		res.items.forEach(function (it) {
+			var p = products[String(it.productId)] || {};
+			var href = 'product.html?id=' + encodeURIComponent(it.productId);
+			var note = '';
+			if (!it.exists) { note = 'No longer available — please remove it.'; }
+			else if (it.countstock <= 0) { note = 'Sold out — please remove it.'; }
+			else if (it.qty > it.countstock) { note = 'Only ' + it.countstock + ' left — please lower the quantity.'; }
+			var unit = (p['composition'] ? p['composition'] + ' · ' : '') + usd(it.price || 0);
+			var $li = $('<li class="bag-item">').attr({ 'data-item-id': it.productoptId }).toggleClass('is-off', !it.exists || it.countstock <= 0)
+				.append($('<a class="bag-item__media">').addClass('bag-item__media--' + (TONE[String(p['cate'])] || 'soft')).attr('href', href)
+					.append($('<img>').attr({ src: it.img || p['img'] || '', alt: it.title || '' })))
+				.append($('<div class="bag-item__info">')
+					.append($('<a class="bag-item__name">').attr('href', href).text(it.title || ''))
+					.append($('<p class="bag-item__unit">').text(it.optTitle && String(p['cate']) === '400' ? it.optTitle + ' · ' + usd(it.price || 0) : unit))
+					.append(note ? $('<p class="bag-item__note">').text(note) : '')
+					.append($('<button type="button" class="bag-item__remove" data-remove>').text('Remove')))
+				.append($('<div class="bag-qty">')
+					.append($('<button type="button" data-qty="-1" aria-label="Decrease quantity">').html('&minus;'))
+					.append($('<input type="number" min="1" step="1" aria-label="Quantity">').val(it.qty))
+					.append($('<button type="button" data-qty="1" aria-label="Increase quantity">').text('+')))
+				.append($('<p class="bag-item__total">').text(usd(it.exists ? it.lineTotal : 0)));
+			$ul.append($li);
+		});
+		render_summary();
+		render_upsell();
+		if (res.failed) { set_checkout(false, 'Unavailable'); TMM.toast('Could not check prices right now. Please refresh.'); }
+		else { set_checkout(res.orderable, 'Checkout'); }
+		if (appliedCoupon) { apply_coupon(appliedCoupon, true); }
+	});
 }
 
-/* 장바구니에서 빼기 : 기획안에 삭제 버튼이 없어, 수량 1 에서 "-" 를 누르면 물어보고 뺀다 */
-function remove_cart_item(id) {
-	if (!window.confirm('Remove this item from your cart?')) { return; }
-	cartRemove(id);
-	render_cart();
-	TMM.toast('Removed from cart.');
+/* 합계 : 상품 금액(판매가 합) − 할인. 배송비는 결제 화면에서 (기획안 "Calculated at checkout") */
+function render_summary(quote) {
+	var sale = 0;
+	(lastCart ? lastCart.items : []).forEach(function (it) { if (it.exists) { sale += it.lineTotal; } });
+	var discount = quote ? Number(quote.discount || 0) : 0;
+	$('[data-subtotal]').text(usd(sale));
+	$('[data-discount-row]').prop('hidden', !(discount > 0));
+	$('[data-discount-label]').text('Discount' + (quote && quote.code ? ' (' + quote.code + ')' : ''));
+	$('[data-discount]').text('−' + usd(discount));
+	$('[data-total]').text(usd(Math.max(sale - discount, 0)));
+	// 무료배송 띠 (할인 전 상품 금액 기준, 서버 규칙과 같다)
+	var left = FREE_SHIPPING_OVER - sale;
+	$('[data-free-text]').text(left > 0 ? 'You’re ' + usd(left) + ' away from free shipping.' : 'You’ve got free shipping!');
+	$('[data-free-bar]').css('width', Math.min(100, Math.round(sale / FREE_SHIPPING_OVER * 100)) + '%');
 }
 
-$(function () {
+/* 추천 : 장바구니에 없는 마스크(세트 제외) 중 카테고리 순서로 첫 번째 */
+function render_upsell() {
+	var inCart = {};
+	(lastCart ? lastCart.items : []).forEach(function (it) { inCart[String(it.productId)] = 1; });
+	var pick = Object.keys(products).map(function (k) { return products[k]; })
+		.filter(function (p) { return String(p['cate']) !== '400' && !inCart[String(p.id)] && !p.soldOut && p['optId']; })
+		.sort(function (a, b) { return Number(a['cate']) - Number(b['cate']) || a.id - b.id; })[0];
+	$('[data-upsell]').prop('hidden', !pick);
+	if (!pick) { return; }
+	$('[data-upsell-media]').attr('class', 'bag-upsell__media bag-item__media--' + (TONE[String(pick['cate'])] || 'soft'));
+	$('[data-upsell-img]').attr({ src: pick['img'] || '', alt: pick['title'] || '' });
+	$('[data-upsell-name]').text(pick['title'] || '');
+	$('[data-upsell-price]').text(usd(pick['minPrice'] || 0));
+	$('[data-upsell-add]').attr('data-pid', String(pick.id));
+}
 
-	// 수량 +/-
-	$(document).on('click', '.cart-item [data-qty]', function () {
-		var $item = $(this).closest('.cart-item');
-		var $input = $item.find('.cart-qty input');
-		var next = Number($input.val() || 1) + Number($(this).data('qty'));
-		if (next < 1) { remove_cart_item($item.data('item-id')); return; }
-		cartSetQty($item.data('item-id'), next);
-		render_cart();
+/* ── 할인 코드 : POST /api/coupon/check ───────────────────────────────────── */
+function apply_coupon(code, quiet) {
+	code = $.trim(code || '').toUpperCase();
+	if (!code) { return; }
+	var items = (lastCart ? lastCart.items : []).filter(function (it) { return it.exists; })
+		.map(function (it) { return { productoptId: Number(it.productoptId), amount: Number(it.qty) }; });
+	if (items.length === 0) { return; }
+	func_ajax({ url: '/api/coupon/check', type: 'POST', param: { code: code, items: items },
+		success: function (q) {
+			if (!q || !q.ok) {
+				var msg = q && q.reason === 'min_order' ? 'This code needs an order of ' + usd(q.minorder) + ' or more.' : (COUPON_REASON[q && q.reason] || 'This code can’t be used.');
+				clear_coupon(); render_summary(); promo_msg(msg, true); return;
+			}
+			appliedCoupon = q.code;
+			try { sessionStorage.setItem(COUPON_STORE, q.code); } catch (e) { }
+			render_summary(q);
+			if (!quiet) { promo_msg(q.type === 300 ? 'Free shipping will be applied at checkout.' : 'Code ' + q.code + ' applied — you save ' + usd(q.discount) + '.', false); }
+			$('#promo-code').val(q.code).prop('readonly', true);
+			$('[data-promo-apply]').text('Remove').attr('data-remove', '1');
+		},
+		error: function (xhr) { promo_msg(errorMessage(xhr, 'We couldn’t check this code. Please try again.'), true); }
 	});
+}
+function clear_coupon() {
+	appliedCoupon = null;
+	try { sessionStorage.removeItem(COUPON_STORE); } catch (e) { }
+	$('#promo-code').val('').prop('readonly', false);
+	$('[data-promo-apply]').text('Apply').removeAttr('data-remove');
+	$('[data-promo-msg]').prop('hidden', true);
+}
+function promo_msg(t, bad) { $('[data-promo-msg]').text(t).toggleClass('is-bad', !!bad).prop('hidden', false); }
 
-	// 수량 직접 입력 (0 이하는 빼기)
-	$(document).on('change', '.cart-item .cart-qty input', function () {
-		var $item = $(this).closest('.cart-item');
-		var n = Number($(this).val() || 0);
-		if (n < 1) { $(this).val(1); remove_cart_item($item.data('item-id')); return; }
-		cartSetQty($item.data('item-id'), n);
-		render_cart();
-	});
-
-	// 찜
-	$(document).on('click', '[data-cart-like]', function () {
-		toggle_cart_like(String($(this).closest('.cart-item').data('product-id')));
-	});
-
-});
+function set_checkout(on, label) {
+	$('[data-checkout-link]').toggleClass('is-disabled', !on).attr('aria-disabled', on ? null : 'true').text(label);
+}
 </script>
 
 </body>

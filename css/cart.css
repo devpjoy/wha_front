@@ -169,3 +169,100 @@
 .order-done__items { margin-block: 6px; padding-block: 18px; border-top: 1px solid #c4c4c4; }
 .order-done .summary__row > :first-child { color: var(--fg-subtle); }
 .order-done .summary__row--total > :first-child { color: var(--ink); }
+
+/* =================================================================
+ * 장바구니 새 화면 (피그마 07 CART (PC) 1440, WBS 3.2.6) — 접두어 bag-
+ * PC : 목록 781 + 간격 56 + 요약 상자 363 (= 1200). 위 결제 · 주문완료 화면 클래스는 그대로 둔다.
+ * 모바일 시안이 없어 첫 화면 모바일과 같은 규칙(양옆 20 · 세로로 쌓기)으로 맞춘다.
+ * ================================================================= */
+.bag { padding-block: 32px 56px; }
+.bag__title { margin: 0 0 20px; font-family: var(--font-point); font-weight: 400; font-size: 32px; line-height: 1.2; letter-spacing: 0; }
+
+/* 무료배송 띠 (옅은 핑크 · 높이 52) */
+.bag-free { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; min-height: 52px; padding: 12px 20px; background: #f7e4e7; }
+.bag-free__text { margin: 0; font-size: 14px; color: var(--ink); }
+.bag-free__bar { position: relative; flex: 1 1 160px; max-width: 400px; height: 6px; background: #fff; }
+.bag-free__bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); transition: width .3s; }
+
+.bag-layout { display: grid; gap: 32px; margin-block-start: 28px; }
+.bag-main { min-width: 0; }
+
+/* 표 머리 : Product / Quantity / Total */
+.bag-head { display: none; }
+.bag-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #e5e5e5; }
+.bag-item {
+	display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; grid-template-areas: "media info info" "media qty total";
+	gap: 12px 16px; align-items: center; padding-block: 20px; border-bottom: 1px solid #e5e5e5;
+}
+.bag-item.is-off .bag-item__media, .bag-item.is-off .bag-item__name { opacity: .5; }
+.bag-item__media { grid-area: media; display: flex; align-items: center; justify-content: center; width: 90px; aspect-ratio: 1; background: var(--soft); align-self: start; }
+.bag-item__media img { width: 86.7%; height: 86.7%; object-fit: contain; }
+.bag-item__media--pink { background: var(--tone-pink-soft); }
+.bag-item__media--mint { background: var(--tone-mint-soft); }
+.bag-item__media--yellow { background: var(--tone-yellow-soft); }
+.bag-item__info { grid-area: info; min-width: 0; }
+.bag-item__name { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.bag-item__unit { margin: 6px 0 0; font-size: 14px; color: #3a3a3a; }
+.bag-item__note { margin: 6px 0 0; font-size: 13px; color: var(--danger, #c0392b); }
+.bag-item__remove { margin-block-start: 10px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
+.bag-item__remove:hover { text-decoration: underline; }
+.bag-item__total { grid-area: total; margin: 0; font-size: 16px; font-weight: 700; text-align: right; color: var(--ink); }
+
+/* 수량 118×46 */
+.bag-qty { grid-area: qty; display: inline-flex; align-items: center; justify-self: start; width: 118px; height: 46px; border: 1px solid #bdbdbd; background: #fff; }
+.bag-qty button { flex: none; width: 38px; height: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: 16px; color: var(--ink); cursor: pointer; }
+.bag-qty input { width: 100%; min-width: 0; border: 0; background: none; font: inherit; font-size: 15px; text-align: center; color: var(--ink); -moz-appearance: textfield; }
+.bag-qty input::-webkit-outer-spin-button, .bag-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.bag-continue { display: inline-block; margin-block-start: 20px; font-size: 14px; color: var(--ink); }
+.bag-continue:hover { text-decoration: underline; }
+
+/* 함께 쓰면 좋은 마스크 594×124 */
+.bag-upsell { display: flex; align-items: center; gap: 16px; max-width: 594px; margin-block-start: 28px; padding: 16px; border: 1px solid #e5e5e5; }
+.bag-upsell[hidden] { display: none; }
+.bag-upsell__media { flex: none; display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; background: var(--soft); }
+.bag-upsell__media.bag-item__media--pink { background: var(--tone-pink-soft); }
+.bag-upsell__media.bag-item__media--mint { background: var(--tone-mint-soft); }
+.bag-upsell__media.bag-item__media--yellow { background: var(--tone-yellow-soft); }
+.bag-upsell__media img { width: 86.7%; height: 86.7%; object-fit: contain; }
+.bag-upsell__body { flex: 1; min-width: 0; }
+.bag-upsell__name { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+.bag-upsell__text { margin: 6px 0 0; font-size: 14px; color: #3a3a3a; }
+.bag-upsell__add { flex: none; min-width: 59px; height: 44px; padding-inline: 14px; }
+
+/* 주문 요약 363 (회색) */
+.bag-sum { display: grid; gap: 16px; align-self: start; padding: 28px 24px; background: var(--soft); }
+.bag-sum__title { margin: 0 0 4px; font-family: var(--font-body); font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: 0; }
+.bag-sum__row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink); }
+.bag-sum__row[hidden] { display: none; }
+.bag-sum__row span:last-child { text-align: right; }
+.bag-sum__row--total { padding-block-start: 18px; border-top: 1px solid #d9d9d9; font-size: 16px; font-weight: 700; }
+.bag-sum__checkout { width: 100%; height: 52px; }
+.bag-sum__checkout.is-disabled { opacity: .5; pointer-events: none; }
+
+.bag-promo { display: grid; gap: 8px; }
+.bag-promo label { font-size: 14px; color: var(--ink); }
+.bag-promo__row { display: flex; gap: 0; }
+.bag-promo__row input { flex: 1; min-width: 0; height: 46px; padding-inline: 12px; border: 1px solid #bdbdbd; border-right: 0; border-radius: 0; background: #fff; font: inherit; font-size: 14px; text-transform: uppercase; }
+.bag-promo__row input:focus { outline: none; border-color: var(--ink); }
+.bag-promo__row button { flex: none; min-width: 69px; height: 46px; padding-inline: 12px; border: 1px solid var(--ink); background: #fff; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+.bag-promo__msg { margin: 0; font-size: 13px; color: #2e7d32; }
+.bag-promo__msg.is-bad { color: var(--danger, #c0392b); }
+
+@media (min-width: 900px) {
+	.bag { padding-block: 56px 96px; }
+	.bag__title { margin-block-end: 28px; font-size: 44px; line-height: 1.15; }
+	.bag-free { flex-wrap: nowrap; padding-inline: 24px; }
+	.bag-free__bar { flex: 0 0 400px; }
+	.bag-layout { grid-template-columns: minmax(0, 781px) minmax(0, 363px); justify-content: space-between; gap: 56px; margin-block-start: 40px; }
+	.bag-head { display: grid; grid-template-columns: minmax(0, 1fr) 118px 122px; gap: 24px; padding-block-end: 14px; font-size: 13px; color: #5a5a5a; }
+	.bag-head span:last-child { text-align: right; }
+	.bag-item { grid-template-columns: 120px minmax(0, 1fr) 118px 122px; grid-template-areas: "media info qty total"; gap: 24px; padding-block: 24px; }
+	.bag-item__media { width: 120px; }
+	.bag-qty { align-self: center; }
+	.bag-item__total { align-self: center; }
+	.bag-continue { margin-block-start: 28px; }
+	.bag-upsell { margin-block-start: 80px; padding: 16px; }
+	.bag-upsell__media { width: 90px; height: 90px; }
+	.bag-sum { gap: 18px; padding: 32px; }
+}
