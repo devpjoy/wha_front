@@ -13,85 +13,165 @@
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261114g">
 	<link rel="stylesheet" href="css/layout.css?v=20261116">
-	<link rel="stylesheet" href="css/story.css?v=20261114c">
+	<!-- 첫 화면과 같은 영역 모양(제목 · 본문 · 버튼 · 수치 · PC/모바일 문구 전환)을 같이 쓴다 -->
+	<link rel="stylesheet" href="css/home.css?v=20261118">
+	<link rel="stylesheet" href="css/story.css?v=20261118">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
+</head>
 
 <body>
 
 <th:block th:replace="~{component/header}" />
 
-<main class="story">
+<!-- Our Story (피그마 03 OUR STORY (PC) 1440. 모바일 시안이 없어 첫 화면 모바일과 같은 규칙으로 쌓는다) -->
+<main class="home story">
 
-	<!-- ① 위쪽 배너 (피그마 Our Story · Second-Section 1303×300) -->
-	<div class="container">
-		<section class="story-hero">
-			<img class="story-hero__bg" src="img/efilow/story-banner.jpg" alt="" width="1600" height="443" fetchpriority="high">
-			<p class="story-hero__sub">Beyond Skincare, Into Confidence</p>
-			<h1 class="story-hero__title">Our Story</h1>
-		</section>
+	<!-- ① 배너 : 사진 위 어두운 막 + 가운데 흰 글 -->
+	<section class="s-hero">
+		<img class="s-hero__bg" src="img/amocosplus/story/model-hand.jpg" alt="" width="1400" height="840" fetchpriority="high">
+		<div class="s-hero__body">
+			<p class="h-eyebrow">OUR STORY</p>
+			<h1 class="s-hero__title">decode the secrets<br>of skin concerns.</h1>
+			<p class="s-hero__text">Skincare from a manufacturer, for people who read the ingredient list.</p>
+		</div>
+	</section>
+
+	<!-- ② 브랜드 소개 -->
+	<section class="s-about">
+		<div class="h-wrap s-split">
+			<div class="s-split__body">
+				<p class="h-eyebrow">ABOUT US</p>
+				<h2 class="h-title s-title">Your skin is telling you something.</h2>
+				<p class="h-text">Redness, dullness, fine lines. Most skin problems have a cause underneath, and we think skincare should start there.</p>
+				<p class="h-text">That's where our name comes from. Amo sounds like amho, the Korean word for code. We read what your skin is signalling, then write a formula for it. Every product pairs lab-made actives with plant extracts, and every one is clinically tested before it ships.</p>
+				<p class="s-about__motto">Essence over trends.<br>Calm over irritation.</p>
+			</div>
+			<div class="s-split__media s-about__media">
+				<img src="img/amocosplus/story/model-face.jpg" alt="Model holding an amocosplus deep care mask" width="1400" height="2099" loading="lazy">
+			</div>
+		</div>
+	</section>
+
+	<!-- ③ 이름 뜻 : amo · cos · plus -->
+	<section class="s-name">
+		<div class="h-wrap">
+			<p class="h-eyebrow s-center">THE NAME</p>
+			<h2 class="h-title s-title s-center">amo · cos · plus</h2>
+			<ul class="s-name__list">
+				<li class="s-name__card">
+					<p class="s-name__word">amo</p>
+					<p class="s-name__sub">[AM-HO] · CODE</p>
+					<p class="h-text">From amho, Korean for "code." Every formula starts by working out what your skin needs.</p>
+				</li>
+				<li class="s-name__card">
+					<p class="s-name__word">cos</p>
+					<p class="s-name__sub">COLLECTION OF SKINCARE</p>
+					<p class="h-text">Our research on skin and ingredients, collected into one line.</p>
+				</li>
+				<li class="s-name__card">
+					<p class="s-name__word">plus</p>
+					<p class="s-name__sub">ADD UP</p>
+					<p class="h-text">The extra step that makes a formula work for you.</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<!-- ④ 가치 4개 -->
+	<section class="s-values">
+		<div class="h-wrap">
+			<p class="h-eyebrow">OUR VALUES</p>
+			<h2 class="h-title s-title">What we care about</h2>
+			<ul class="s-values__list">
+				<li class="s-value">
+					<span class="s-value__media"><img src="img/amocosplus/story/petri-pink.jpg" alt="" width="600" height="852" loading="lazy"></span>
+					<p class="s-value__no">01 · ORIGINALITY</p>
+					<p class="s-value__title">Decode</p>
+					<p class="s-value__text">Find the cause first. Then write the formula and design a texture you won't find anywhere else.</p>
+				</li>
+				<li class="s-value">
+					<span class="s-value__media"><img src="img/amocosplus/home/life-ectoin.jpg" alt="" width="800" height="1200" loading="lazy"></span>
+					<p class="s-value__no">02 · CLINICALLY TESTED</p>
+					<p class="s-value__title">Balance</p>
+					<p class="s-value__text">Lab-made actives and plant extracts, tested together on real skin.</p>
+				</li>
+				<li class="s-value">
+					<span class="s-value__media"><img src="img/amocosplus/home/life-collagen.jpg" alt="" width="800" height="1200" loading="lazy"></span>
+					<p class="s-value__no">03 · HONESTY</p>
+					<p class="s-value__title">Sincerity</p>
+					<p class="s-value__text">We spend on what goes inside the pouch, and skip the trends.</p>
+				</li>
+				<li class="s-value">
+					<span class="s-value__media"><img src="img/amocosplus/home/life-niacin.jpg" alt="" width="800" height="1200" loading="lazy"></span>
+					<p class="s-value__no">04 · SENSORY DESIGN</p>
+					<p class="s-value__title">Sensibility</p>
+					<p class="s-value__text">Good skincare should also look good on your shelf and feel good to use.</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<!-- ⑤ 기술 원리 -->
+	<section class="s-tech">
+		<div class="h-wrap s-split">
+			<div class="s-split__media s-tech__media">
+				<img src="img/amocosplus/home/silk-peel.jpg" alt="Siltarae hydrogel strands flowing out of a deep care mask pouch" width="1120" height="2378" loading="lazy">
+			</div>
+			<div class="s-split__body">
+				<p class="h-eyebrow">HOW IT WORKS</p>
+				<h2 class="h-title s-title">Why the mask turns clear</h2>
+				<p class="h-text">Siltarae™ hydrogel is built from fine, thread-like strands. They hold the serum and release it into your skin while you wear the mask. It stays on when you move, too.</p>
+				<p class="h-text">As the serum goes in, the gel loses its cloudiness. Once it's clear, it's done.</p>
+				<ol class="s-tech__list">
+					<li><span class="s-tech__no">01</span><div><p class="s-tech__name">Siltarae™</p><p class="s-tech__text">The thread-structured gel that helps serum absorb.</p></div></li>
+					<li><span class="s-tech__no">02</span><div><p class="s-tech__name">Most-moist</p><p class="s-tech__text">Keeps the mask wet from the moment you open it to the moment you take it off.</p></div></li>
+					<li><span class="s-tech__no">03</span><div><p class="s-tech__name">Controlled release pattern</p><p class="s-tech__text">Lets ingredients out slowly, so your skin gets them the whole time.</p></div></li>
+				</ol>
+			</div>
+		</div>
+	</section>
+
+	<!-- ⑥ 사진 띠 (사용 3단계) -->
+	<div class="s-strip" aria-hidden="true">
+		<span><img src="img/amocosplus/home/howto-prep.jpg" alt="" width="800" height="1200" loading="lazy"></span>
+		<span><img src="img/amocosplus/home/howto-wear.jpg" alt="" width="800" height="1200" loading="lazy"></span>
+		<span><img src="img/amocosplus/home/howto-peel.jpg" alt="" width="800" height="1200" loading="lazy"></span>
 	</div>
 
-	<!-- ② 브랜드 문장 (피그마 First-Section) : 뒤에 옅은 efilow 큰 글자 -->
-	<section class="story-belief">
-		<img class="story-belief__mark" src="img/efilow/story-wordmark.png" alt="" width="1000" height="1000" loading="lazy">
-		<!-- 줄바꿈은 기획안 그대로 : br.pc 는 PC, br.m 은 모바일에서만 -->
-		<p class="story-belief__text">We believe beauty is<br class="m"> more than just skincare.<br>
-			It's about feeling<br class="m"> <em>confident in your own skin.</em><br>
-			Through <em>gentle care</em><br class="m"> and thoughtful formulas,<br>
-			we help you embrace<br class="m"> your natural beauty,<br>
-			<em>at your own pace.</em></p>
-	</section>
-
-	<!-- ③ 이야기 3칸 (피그마 Hero-Section 1920×700 · 사진 600×600 모서리 69) : 1·3 은 크림 배경, 2 는 흰 배경 -->
-	<section class="story-row story-row--cream">
-		<div class="story-row__inner">
-			<div class="story-row__media"><img src="img/efilow/story-01.jpg" alt="" width="1600" height="1072" loading="lazy"></div>
-			<div class="story-row__body">
-				<p class="story-row__label">Brand Story</p>
-				<p class="story-row__no">01</p>
-				<h2 class="story-row__title">More Than Just Skincare</h2>
-				<p class="story-row__text">We believe skincare is more than appearance. It's about feeling beautiful and confident in your own skin.</p>
-				<p class="story-row__text">At amocosplus, we create thoughtful skincare to help you embrace your natural beauty.</p>
+	<!-- ⑦ 제조사 -->
+	<section class="s-maker">
+		<div class="h-wrap s-split">
+			<div class="s-split__body">
+				<p class="h-eyebrow">WHO MAKES IT</p>
+				<h2 class="h-title s-title">Made in our own factory.</h2>
+				<p class="h-text">For 16 years, Jincostech has developed and manufactured skincare for other brands around the world. Our facility has passed quality audits from companies like L'Oréal and Mary Kay.</p>
+				<p class="h-text">amocosplus is our own brand. We formulate it, test it and produce it in-house, so you get factory quality at a fair price.</p>
+				<dl class="h-stats s-maker__stats">
+					<div><dt>16</dt><dd>Years in skincare manufacturing</dd></div>
+					<div><dt>OEM/ODM</dt><dd>Partner to global beauty brands</dd></div>
+					<div><dt>In-house</dt><dd>R&amp;D and production lines</dd></div>
+				</dl>
+			</div>
+			<div class="s-split__media s-maker__media">
+				<img src="img/amocosplus/home/ectoin-tube.jpg" alt="Ectoin &amp; Cica Deep Care Mask with lab glassware" width="1400" height="2099" loading="lazy">
 			</div>
 		</div>
 	</section>
 
-	<section class="story-row story-row--flip">
-		<div class="story-row__inner">
-			<div class="story-row__media"><img src="img/efilow/story-02.jpg" alt="" width="798" height="796" loading="lazy"></div>
-			<div class="story-row__body">
-				<p class="story-row__label">Our Approach</p>
-				<p class="story-row__no">02</p>
-				<h2 class="story-row__title">Rooted in Nature,<br> Driven by Science</h2>
-				<p class="story-row__text">Inspired by nature and guided by science, we balance gentle care with meaningful results.</p>
-				<p class="story-row__text">Every formula is thoughtfully created to care for your skin.</p>
-			</div>
+	<!-- ⑧ 제품 · 도매 문의로 -->
+	<section class="s-cta">
+		<div class="s-cta__media">
+			<img src="img/amocosplus/story/trio-wide.jpg" alt="The three amocosplus deep care mask boxes" width="1400" height="934" loading="lazy">
 		</div>
-	</section>
-
-	<section class="story-row story-row--cream story-row--third">
-		<div class="story-row__inner">
-			<div class="story-row__media story-row__media--03"><img src="img/efilow/story-03.jpg" alt="" width="1600" height="1067" loading="lazy"></div>
-			<div class="story-row__body">
-				<p class="story-row__label">Slow Beauty</p>
-				<p class="story-row__no">03</p>
-				<h2 class="story-row__title">Glow at Your Own Pace</h2>
-				<p class="story-row__text">Beautiful skin takes time. We believe in gentle care and consistent routines.</p>
-				<p class="story-row__text">Embrace every little change and find confidence in your own journey.</p>
-			</div>
-		</div>
-	</section>
-
-	<!-- ④ DISCOVER EFILOW (피그마 Third-Section) : 왼쪽 큰 사진, 오른쪽 상품 카드 슬라이드 (베스트셀러 3개, 아래 점으로 넘김) -->
-	<section class="story-journey container">
-		<p class="story-journey__eyebrow">Discover amocosplus</p>
-		<h2 class="story-journey__title">Your Skin, Your Journey</h2>
-		<div class="story-journey__grid">
-			<div class="story-journey__photo"><img src="img/efilow/story-journey.jpg" alt="" width="1200" height="1600" loading="lazy"></div>
-			<div class="story-slider" data-story-slider hidden>
-				<div class="story-slider__cards" data-story-cards></div>
-				<div class="story-slider__dots" data-story-dots role="tablist" aria-label="Products"></div>
+		<div class="s-cta__body">
+			<p class="h-eyebrow">THE DEEP CARE MASKS</p>
+			<h2 class="h-title s-title">Find your mask.</h2>
+			<p class="h-text">One for firmness, one for redness, one for dull skin.</p>
+			<div class="s-cta__btns">
+				<a class="h-btn h-btn--fill" href="shop.html">Shop the Collection</a>
+				<!-- 도매(B2B) 문의 탭은 Contact 화면 개편(WBS 3.2.5)에서 만든다 -->
+				<a class="h-btn h-btn--line" href="contact.html#wholesale">Wholesale Inquiry</a>
 			</div>
 		</div>
 	</section>
@@ -99,61 +179,6 @@
 </main>
 
 <th:block th:replace="~{component/footer}" />
-<script src="assets/default/custom.js"></script>
-<script>
-/* ============================================================================
-   Our Story — 브랜드 소개 (피그마 기획안 Our Story · Our Story-mobile, WBS 2.4.4)
-   글 · 사진은 화면에 고정. 아래 상품 슬라이드만 서버에서 받는다.
-     GET /api/product/scrollList?bestseller=true   관리자가 베스트셀러로 표시한 상품 3개 (없으면 최근 상품 3개)
-   ============================================================================ */
 
-$(function () { search_story_products(false); });
-
-function search_story_products(fallback) {
-	var _data = new Map();
-	_data.url  = '/api/product/scrollList';
-	_data.type = 'GET';
-	_data.param = { perpage: 3, orderby: 'id', orderway: 'DESC', cursor: null, deleted: false };
-	if (!fallback) { _data.param.bestseller = true; }
-	_data.success = function (list) {
-		if ((list || []).length === 0 && !fallback) { search_story_products(true); return; }
-		render_story_slider(list || []);
-	};
-	_data.error = function () { };   // 못 받아오면 슬라이드 없이 사진만 둔다
-	func_ajax(_data);
-}
-
-/* 상품 카드 (피그마 Side-Product-Slider · 402×434) : 사진 · 상품명 · 할인 전 가격 · 판매가 · 태그. 누르면 상세 화면 */
-function render_story_slider(list) {
-	if (list.length === 0) { return; }
-	var $cards = $('[data-story-cards]').empty(), $dots = $('[data-story-dots]').empty();
-	list.forEach(function (p, i) {
-		shopCardPrepare(p);   // 할인 전 가격 · 태그 (js/common.js)
-		var href = 'product.html?id=' + encodeURIComponent(p['id']);
-		var $price = $('<p class="story-card__price">');
-		if (p.originprice) { $price.append($('<s>').text(usd(p.originprice)), ' '); }
-		$price.append($('<b>').text(usd(p['minPrice'] || 0)));
-		var $tags = $('<p class="story-card__tags">');
-		p.tagList.forEach(function (t) { $tags.append($('<a>').attr('href', 'shop.html?q=' + encodeURIComponent(t)).text('#' + t), ' '); });
-		$cards.append($('<article class="story-card">').toggleClass('is-active', i === 0).attr('aria-hidden', i === 0 ? 'false' : 'true').append(
-			$('<a class="story-card__media">').attr('href', href).append($('<img>').attr({ src: p['img'] || '', alt: p['title'] || '', width: 1000, height: 1000, loading: 'lazy' })),
-			$('<div class="story-card__info">').append($('<a class="story-card__title">').attr('href', href).text(p['title'] || ''), $price),
-			$tags
-		));
-		$dots.append($('<button type="button" class="story-slider__dot" role="tab">').toggleClass('is-active', i === 0)
-			.attr({ 'aria-label': 'Show product ' + (i + 1), 'aria-selected': i === 0 ? 'true' : 'false' }).attr('data-at', i));
-	});
-	$dots.prop('hidden', list.length < 2);
-	$('[data-story-slider]').prop('hidden', false);
-}
-
-$(function () {
-	$(document).on('click', '.story-slider__dot', function () {
-		var at = Number($(this).attr('data-at'));
-		$('.story-card').removeClass('is-active').attr('aria-hidden', 'true').eq(at).addClass('is-active').attr('aria-hidden', 'false');
-		$('.story-slider__dot').removeClass('is-active').attr('aria-selected', 'false').eq(at).addClass('is-active').attr('aria-selected', 'true');
-	});
-});
-</script>
 </body>
 </html>
