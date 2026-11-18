@@ -9,11 +9,11 @@
 	gap: var(--sp-sm);
 	padding: var(--sp-sm);
 	margin-block-end: var(--sp-md);
-	background: var(--surface);
-	border-radius: var(--radius-sm);
+	background: var(--soft);
+	border-radius: 0;
 }
-.review-product img { width: 80px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; flex: none; }
-.review-product__name { margin: 0; font-weight: 600; }
+.review-product img { width: 80px; height: 80px; border-radius: 0; object-fit: cover; flex: none; }
+.review-product__name { margin: 0; font-weight: 700; color: var(--ink); }
 .review-product__meta { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--fg-muted); }
 
 /* 별점 */
@@ -31,7 +31,7 @@
 .stars label:has(~ label:hover) { color: var(--accent); }
 
 /* 키보드 포커스 표시 */
-.stars input:focus-visible + label { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.stars input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 
 /* 버튼 줄 */
 .review-actions { display: flex; gap: 10px; flex-wrap: wrap; }

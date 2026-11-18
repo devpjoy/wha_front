@@ -1,39 +1,31 @@
 /* =================================================================
- * guide.css — 쇼핑 가이드 (피그마 기획안 Shopping Guide 1920 · Shopping Guide-mobile 850, WBS 2.4.9)
- * PC : 제목 "Orders & Payments / Shopping Guide" → 소개 한 줄 → 01 ~ 05 (가운데 폭 850, 제목 40 · 본문 20/30)
+ * guide.css — 쇼핑 가이드 (WBS 3.2.9 : 피그마에 없는 화면이라 다른 글 화면(text.css)과 같은 규칙)
+ * 소제목 12 대문자 · 제목 Noto Serif 44 · 본문 15/27 · 소제목 Serif 26 · 가운데 폭 850
  * ================================================================= */
 
-.guide { max-width: calc(1102px + var(--page-margin) * 2); }
+.guide { max-width: calc(850px + var(--page-margin) * 2); padding-bottom: 72px; }
 
-.guide-head { margin-top: 125px; text-align: center; }
-/* 기획안 헤더(118)를 쓰는 넓은 화면 : 'Orders & Payments' 가 y 227 (헤더 아래 109) */
-@media (min-width: 1280px) { .guide-head { margin-top: 109px; } }
-.guide-head__sub { margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 24px; color: var(--ink); }
-.guide-head__title { margin: 11px 0 0; font-family: var(--font-point); font-weight: 400; font-size: 45px; line-height: normal; color: #000; text-transform: capitalize; }
+.guide-head { margin-top: 64px; text-align: center; }
+.guide-head__sub { margin: 0; font-family: var(--font-body); font-size: 12px; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: #5a5a5a; }
+.guide-head__title { margin: 12px 0 0; font-family: var(--font-point); font-weight: 400; font-size: 44px; line-height: 1.15; letter-spacing: 0; color: var(--ink); }
 
-.guide-intro { margin: 108px 0 0; font-family: var(--font-body); font-size: 20px; line-height: 60px; color: var(--fg); text-align: center; }
+.guide-intro { margin: 16px 0 0; font-family: var(--font-body); font-size: 15px; line-height: 1.7; color: #3a3a3a; text-align: center; }
 
-.guide-sec { max-width: 850px; margin: 76px auto 0; font-family: var(--font-body); font-size: 20px; line-height: 30px; color: var(--fg); }
-.guide-sec:first-of-type { margin-top: 65px; }
-.guide-sec h2 { margin: 0 0 32px; font-family: var(--font-point); font-weight: 400; font-size: 40px; line-height: 30px; color: var(--fg); }
+.guide-sec { margin: 48px 0 0; padding-top: 40px; border-top: 1px solid #e5e5e5; font-family: var(--font-body); font-size: 15px; line-height: 1.8; color: #3a3a3a; }
+.guide-sec:first-of-type { margin-top: 48px; }
+.guide-sec h2 { margin: 0 0 16px; font-family: var(--font-point); font-weight: 400; font-size: 26px; line-height: 1.3; letter-spacing: 0; color: var(--ink); }
 .guide-sec p { margin: 0; }
-.guide-sec ol { margin: 0; padding-left: 30px; list-style: decimal; }
-.guide-sec ul { margin: 0; padding-left: 60px; list-style: disc; }
-.guide-sec__link { margin-top: 30px !important; }
-.guide-sec__link a { font-weight: 600; text-decoration: underline; text-decoration-skip-ink: none; }
-.guide-sec__link a:hover { color: var(--brand); }
-.guide-sec__link--sub { margin-top: 10px !important; }
+.guide-sec ol { margin: 0; padding-left: 22px; list-style: decimal; }
+.guide-sec ul { margin: 0; padding-left: 22px; list-style: disc; }
+.guide-sec__link { margin-top: 18px !important; }
+.guide-sec__link a { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-skip-ink: none; }
+.guide-sec__link--sub { margin-top: 8px !important; }
 
-/* 모바일 (기획안 850 폭) : 같은 순서, 글자를 줄인다 */
 @media (max-width: 899px) {
-	.guide-head { margin-top: calc(125 * 100vw / 850); }
-	.guide-head__sub { font-size: max(12px, calc(20 * 100vw / 850)); }
-	.guide-head__title { font-size: max(24px, calc(45 * 100vw / 850)); }
-	.guide-intro { margin-top: calc(100 * 100vw / 850); font-size: 14px; line-height: 1.5; }
-	.guide-sec { margin-top: 36px; font-size: 14px; line-height: 1.6; }
+	.guide-head { margin-top: 40px; }
+	.guide-head__title { font-size: 32px; }
+	.guide-intro { font-size: 14px; }
+	.guide-sec { margin-top: 32px; padding-top: 28px; font-size: 14px; line-height: 1.75; }
 	.guide-sec:first-of-type { margin-top: 32px; }
-	.guide-sec h2 { margin-bottom: 14px; font-size: 22px; line-height: 1.3; }
-	.guide-sec ol { padding-left: 20px; }
-	.guide-sec ul { padding-left: 36px; }
-	.guide-sec__link { margin-top: 16px !important; }
+	.guide-sec h2 { margin-bottom: 12px; font-size: 22px; }
 }

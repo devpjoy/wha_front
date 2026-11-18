@@ -276,32 +276,28 @@
 }
 @media (min-width: 990px) { .split { grid-template-columns: minmax(0, 1fr) 460px; gap: 48px; } }
 
-/* 요약 상자 (주문서 · 주문 완료) : 기획안 장바구니 합계 상자 — 주황 테두리 · 모서리 33 · 글자 20 · 합계 주황 30 */
+/* 요약 상자 (주문 완료) : 피그마 결제 화면 요약처럼 회색 바탕 · 모서리 없음 (WBS 3.2.9) */
 .summary {
-	border: 1px solid var(--brand);
-	border-radius: 33px;
-	padding: 40px 44px;
+	border: 0;
+	border-radius: 0;
+	padding: 32px;
 	display: grid;
 	gap: 18px;
 	position: sticky;
 	top: 92px;
-	background: #fff;
+	background: var(--soft);
 	font-family: var(--font-body);
 }
-.summary__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-sm); font-size: 18px; color: var(--ink); }
+.summary__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-sm); font-size: 14px; color: var(--ink); }
 .summary__row > :last-child { text-align: right; }
-.summary__row--total { padding-block-start: 22px; border-top: 1px solid #c4c4c4; font-size: 20px; }
-.summary__row--total > :last-child { font-weight: 700; font-size: 30px; color: var(--brand); }
-.summary__note { margin: 0; font-size: 15px; color: var(--fg-subtle); line-height: 1.6; }
+.summary__row--total { padding-block-start: 18px; border-top: 1px solid #d9d9d9; font-size: 16px; font-weight: 700; }
+.summary__row--total > :last-child { font-weight: 700; font-size: 20px; color: var(--ink); }
+.summary__note { margin: 0; font-size: 12px; color: #5a5a5a; line-height: 1.6; }
 /* 무료 배송까지 남은 금액 안내 — 기획안처럼 주황 굵게 */
-.summary__note--ship { font-size: 18px; color: var(--brand); font-weight: 600; }
+.summary__note--ship { font-size: 14px; color: var(--ink); font-weight: 600; }
 .summary__note--ship:empty { display: none; }
 @media (max-width: 899px) {
-	.summary { position: static; padding: 26px 22px; border-radius: 22px; gap: 14px; }
-	.summary__row { font-size: 15px; }
-	.summary__row--total { font-size: 16px; }
-	.summary__row--total > :last-child { font-size: 22px; }
-	.summary__note--ship { font-size: 15px; }
+	.summary { position: static; padding: 24px 20px; gap: 14px; }
 }
 /* 프로모션 코드 (checkout) */
 .promo { display: grid; gap: 10px; padding-block: 18px; border-block: 1px solid #c4c4c4; }

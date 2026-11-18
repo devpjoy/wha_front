@@ -166,8 +166,8 @@
 
 /* ---- 주문 완료 (기획안에 없음 · 장바구니 합계 상자와 같은 줄 모양, WBS 2.4.11) ---- */
 .order-done { display: grid; gap: 18px; font-family: var(--font-body); }
-.order-done__items { margin-block: 6px; padding-block: 18px; border-top: 1px solid #c4c4c4; }
-.order-done .summary__row > :first-child { color: var(--fg-subtle); }
+.order-done__items { margin-block: 6px; padding-block: 18px; border-top: 1px solid #d9d9d9; font-size: 14px; }
+.order-done .summary__row > :first-child { color: #5a5a5a; }
 .order-done .summary__row--total > :first-child { color: var(--ink); }
 
 /* =================================================================
