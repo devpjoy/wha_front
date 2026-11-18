@@ -157,6 +157,39 @@
 						</div>
 					</section>
 
+					<!-- 피그마 기준 카드 · 상세 표시 정보 (WBS 4.1.1). 비우면 화면에 안 나온다. -->
+					<section class="card-a">
+						<div class="card-a__head"><h2 class="card-a__title">카드 · 상세 표시</h2></div>
+
+						<div class="f">
+							<label class="f__label" for="detail_product_summary">짧은 설명</label>
+							<input class="in" id="detail_product_summary" type="text" maxlength="200"
+							       placeholder="예: For skin that's lost its bounce.">
+							<p class="f__help">메인 · Shop 상품 카드에 상품명 아래 한 줄로 나옵니다 (영어).</p>
+						</div>
+
+						<div class="f">
+							<label class="f__label" for="detail_product_composition">구성 (짧게)</label>
+							<input class="in" id="detail_product_composition" type="text" maxlength="60"
+							       placeholder="예: 4 masks">
+							<p class="f__help">상품 카드의 가격 옆에 나옵니다. 예: $24.00 · 4 masks</p>
+						</div>
+
+						<div class="f">
+							<label class="f__label" for="detail_product_compositiondetail">구성 (자세히)</label>
+							<input class="in" id="detail_product_compositiondetail" type="text" maxlength="120"
+							       placeholder="예: 4 hydrogel masks · 35g each">
+							<p class="f__help">상품 상세 화면의 상품명 바로 아래에 나옵니다.</p>
+						</div>
+
+						<div class="f">
+							<label class="f__label" for="detail_product_badge">배지 문구</label>
+							<input class="in" id="detail_product_badge" type="text" maxlength="30"
+							       placeholder="예: SENSITIVE SKIN">
+							<p class="f__help">Shop 상품 카드 왼쪽 위에 나옵니다. 비워 두고 "베스트셀러"에 체크하면 BEST 가 나옵니다.</p>
+						</div>
+					</section>
+
 					<section class="card-a">
 						<div class="card-a__head"><h2 class="card-a__title">판매 설정</h2></div>
 
@@ -504,6 +537,11 @@ function create_product() {
 		seotitle       : $.trim($("#detail_product_seotitle").val()),
 		seodescription : $.trim($("#detail_product_seodescription").val()),
 		tags           : $.trim($("#detail_product_tags").val()),
+		// 카드 · 상세 표시 (빈칸으로 보내면 서버가 지운다)
+		summary           : $.trim($("#detail_product_summary").val()),
+		composition       : $.trim($("#detail_product_composition").val()),
+		compositiondetail : $.trim($("#detail_product_compositiondetail").val()),
+		badge             : $.trim($("#detail_product_badge").val()),
 		bestseller     : $("#detail_product_bestseller").prop("checked"),
 		newarrival     : $("#detail_product_newarrival").prop("checked")
 	};
@@ -547,6 +585,11 @@ function update_product() {
 		seodescription : $.trim($("#detail_product_seodescription").val()),
 		// 빈칸으로 보내면 서버가 태그를 지운다
 		tags           : $.trim($("#detail_product_tags").val()),
+		// 카드 · 상세 표시 (빈칸으로 보내면 서버가 지운다)
+		summary           : $.trim($("#detail_product_summary").val()),
+		composition       : $.trim($("#detail_product_composition").val()),
+		compositiondetail : $.trim($("#detail_product_compositiondetail").val()),
+		badge             : $.trim($("#detail_product_badge").val()),
 		bestseller     : $("#detail_product_bestseller").prop("checked"),
 		newarrival     : $("#detail_product_newarrival").prop("checked")
 	};
