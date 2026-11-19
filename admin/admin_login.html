@@ -249,8 +249,9 @@ $(function () {
 			localStorage.setItem('refreshToken', refreshToken);
 			getAccessToken($btn);
 		})
-		.fail(function () {
-			showError('서버에 연결하지 못했습니다. 서버(8080)가 켜져 있는지 확인하세요.');
+		.fail(function (xhr) {
+			// 429 : 10분 동안 너무 많이 틀림 (서버 LoginLimiter, WBS 4.4.2)
+			showError(xhr && xhr.status === 429 ? '비밀번호를 여러 번 틀려 10분 동안 로그인이 막혔습니다. 잠시 후 다시 시도해 주세요.' : '서버에 연결하지 못했습니다. 서버(8080)가 켜져 있는지 확인하세요.');
 			resetButton($btn);
 		});
 	});

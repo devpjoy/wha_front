@@ -110,8 +110,12 @@ function login_user(username, password, onFail) {
 		localStorage.setItem('refreshToken', refreshToken);
 		getAccessToken(onFail);
 	};
-	// 서버 메시지를 그대로 띄우지 않는다 (가입된 아이디인지 알려주게 된다)
-	_data.error = function () { onFail(); };
+	// 서버 메시지를 그대로 띄우지 않는다 (가입된 아이디인지 알려주게 된다).
+	// 429 = 10분 동안 너무 많이 틀림 (서버 LoginLimiter, WBS 4.4.2)
+	_data.error = function (xhr) {
+		if (xhr && xhr.status === 429) { showLoginError('Too many attempts. Please wait 10 minutes and try again, or reset your password.'); return; }
+		onFail();
+	};
 	func_ajax(_data);
 }
 
