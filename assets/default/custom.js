@@ -633,7 +633,8 @@ function listenerGetArrayData(obj_target){
 function listenerAfterDetail(obj_data, obj){
     let detailKeys = Object.keys(obj_data)
     for (let eachKey of detailKeys){
-        $(".font_"+obj+"_" + eachKey).html(obj_data[eachKey]);
+        // 서버 값은 글자로만 넣는다 (HTML 로 넣으면 고객이 쓴 내용의 스크립트가 관리자 화면에서 실행될 수 있음, WBS 6.1 보안 점검)
+        $(".font_"+obj+"_" + eachKey).text(obj_data[eachKey] == null ? "" : obj_data[eachKey]);
 
         let eachType = $("#detail_"+obj+"_" + eachKey).attr("type");
         if(eachType === "checkbox"){
