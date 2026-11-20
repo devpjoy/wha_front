@@ -125,7 +125,15 @@ function initHeader() {
 	});
 	$search.find('input').val(TMM.param('q') || '');
 
+	// 뉴스레터 제목의 할인율 : 서버 환영 쿠폰(WELCOME10) 값. 쿠폰이 꺼져 있으면 할인 문구 없이 (WBS 4.3.4)
+	if ($('[data-news-title]').length) {
+		func_ajax({ url: '/api/coupon/welcome', type: 'GET', param: {}, success: function (w) {
+			$('[data-news-title]').text(w && w.code ? 'Get ' + w.percent + '% off your first order' : 'Join our newsletter');
+		}, error: function () { } });
+	}
+
 	// 하단 구독란 (기획안 "Be The First To Discover…") : POST /api/subscriber (WBS 4.1.6)
+	// 새로 구독하면 서버가 첫 주문 쿠폰 코드 메일을 보낸다 (WBS 4.3.4)
 	// 이미 구독 중인 이메일도 같은 안내 (다른 사람이 구독 여부를 알 수 없게). 해지는 메일의 링크 → unsubscribe.html
 	$(document).on('submit', '[data-newsletter]', function (e) {
 		e.preventDefault();
@@ -139,7 +147,7 @@ function initHeader() {
 		_data.success = function () {
 			$in.val('');
 			$btn.prop('disabled', false);
-			TMM.toast('Thanks for subscribing! You can unsubscribe anytime from any of our emails.');
+			TMM.toast($('[data-news-title]').text().indexOf('% off') > 0 ? 'Thanks for subscribing! If you\u2019re new here, your welcome code is on its way to your inbox.' : 'Thanks for subscribing! You can unsubscribe anytime from any of our emails.');
 		};
 		_data.error = function (xhr) {
 			$btn.prop('disabled', false);
