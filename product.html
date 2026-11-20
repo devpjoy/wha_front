@@ -18,10 +18,10 @@
 	<meta property="og:image" content="" data-seo-og-image>
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261119">
-	<link rel="stylesheet" href="css/layout.css?v=20261119">
+	<link rel="stylesheet" href="css/layout.css?v=20261120">
 	<!-- 제목 · 본문 · 버튼 · .h-wrap 은 첫 화면(home.css)과 같이 쓴다 -->
 	<link rel="stylesheet" href="css/home.css?v=20261118">
-	<link rel="stylesheet" href="css/product.css?v=20261119">
+	<link rel="stylesheet" href="css/product.css?v=20261120">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
@@ -191,6 +191,11 @@
 		<div class="h-wrap pdp-cross__list" data-cross-list></div>
 	</section>
 
+	<!-- 모바일 아래 고정 담기 버튼 (피그마 05 SHOP-PDP (Mobile) sticky buy bar). 위 양식(옵션 · 수량)을 그대로 담는다 -->
+	<div class="pdp-sticky" data-sticky>
+		<button class="h-btn h-btn--fill pdp-sticky__btn" type="button" data-sticky-add>Add to Cart<span data-sticky-price></span></button>
+	</div>
+
 </main>
 
 <th:block th:replace="~{component/footer}" />
@@ -260,7 +265,9 @@ function detail_product() {
 		$("main.pdp").attr("data-tone", TONE[cate] || "soft");
 		$(".product__title").text(d["title"] || "");
 		$("[data-crumb-title]").text(d["title"] || "");
-		$("[data-eyebrow]").text(d["eyebrow"] || "").prop("hidden", !d["eyebrow"]);
+		// 소제목 "SILTARAE™ DEEP CARE · FIRMING & ELASTICITY" : 모바일 시안은 고민 부분만 보여서 앞부분을 따로 감싼다 (WBS 6.1.3)
+		var eb = String(d["eyebrow"] || ""), cut = eb.lastIndexOf(" \u00b7 ");
+		$("[data-eyebrow]").empty().append(cut > 0 ? [$('<span class="pdp-info__brand">').text(eb.slice(0, cut + 3)), document.createTextNode(eb.slice(cut + 3))] : document.createTextNode(eb)).prop("hidden", !eb);
 		$("[data-comp]").text(d["compositiondetail"] || "").prop("hidden", !d["compositiondetail"]);
 		$("[data-intro]").text(d["intro"] || "").prop("hidden", !d["intro"]);
 		$("[data-desc]").text(d["content"] || "");
@@ -292,6 +299,7 @@ function detail_product() {
 function listener_price(price, origin) {
 	if (price == null) { $("[data-price]").text("—"); return; }
 	$("[data-price]").text(usd(price));
+	sticky_price();
 	var hasOrigin = origin != null && Number(origin) > Number(price);
 	$("[data-origin]").text(hasOrigin ? usd(origin) : "").prop("hidden", !hasOrigin);
 }
@@ -389,6 +397,14 @@ function render_options() {
 	listener_option_changed();
 }
 
+/* 모바일 고정 버튼 금액 : 고른 옵션 가격 × 수량 */
+function sticky_price() {
+	var opt = selected_opt();
+	var qty = Math.max(1, Number($('[name="quantity"]').val() || 1));
+	var price = opt ? Number(opt["price"] || 0) : null;
+	$("[data-sticky-price]").text(price != null && price > 0 ? "\u00a0\u00b7\u00a0" + usd(price * qty) : "");
+}
+
 function selected_opt() {
 	var i = $('input[name="productoptId"]:checked').val();
 	return i == null ? null : productOpts[Number(i)] || null;
@@ -403,6 +419,7 @@ function listener_option_changed() {
 	$("[data-stock]").prop("hidden", !(stock > 0 && stock <= LOW_STOCK));
 	if (!productEnded) {
 		$(".product__add").prop("disabled", stock <= 0).text(stock <= 0 ? "Sold Out" : "Add to Cart");
+		$("[data-sticky-add]").prop("disabled", stock <= 0).contents().first()[0].nodeValue = stock <= 0 ? "Sold Out" : "Add to Cart";
 		$("[data-buy-now]").prop("disabled", stock <= 0);
 	}
 }
@@ -543,6 +560,20 @@ $(function () {
 	$(document).on("click", "[data-qty]", function () {
 		var $q = $('[name="quantity"]');
 		$q.val(Math.max(1, Number($q.val() || 1) + Number($(this).data("qty"))));
+		sticky_price();
+	});
+	$(document).on("input change", '[name="quantity"]', sticky_price);
+	$(document).on("click", "[data-sticky-add]", listener_add_to_cart);
+	// 모바일 : 큰 사진을 옆으로 밀면 다음 · 이전 사진 (사진이 두 장 이상일 때, 아래 점 표시와 같이 움직인다)
+	var touchX = null;
+	$(document).on("touchstart", ".pdp-gallery__main", function (e) { touchX = e.originalEvent.touches[0].clientX; });
+	$(document).on("touchend", ".pdp-gallery__main", function (e) {
+		if (touchX == null) { return; }
+		var dx = e.originalEvent.changedTouches[0].clientX - touchX; touchX = null;
+		var $b = $("[data-thumbs] button"); if ($b.length < 2 || Math.abs(dx) < 40) { return; }
+		var i = $b.index($b.filter('[aria-current="true"]'));
+		i = (i + (dx < 0 ? 1 : -1) + $b.length) % $b.length;
+		listener_show_image($b.eq(i).attr("data-src"));
 	});
 	$(document).on("change", 'input[name="productoptId"]', listener_option_changed);
 	$(document).on("click", "[data-thumbs] button", function () { listener_show_image($(this).attr("data-src")); });

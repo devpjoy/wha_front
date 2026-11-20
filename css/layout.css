@@ -71,6 +71,8 @@
 	white-space: nowrap;
 }
 .nav__link:hover { color: var(--fg-muted); }
+/* 지금 보는 메뉴 : 굵게 (피그마 03 OUR STORY · 04 SHOP · 05 PDP 헤더) */
+.nav__link.is-current { font-weight: 700; }
 
 /* 헤더 검색창 */
 .header-search {

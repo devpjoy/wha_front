@@ -72,7 +72,8 @@ function initHeader() {
 	const page = pageName(location.pathname);
 	$('.nav__link').each(function () {
 		const href = $(this).attr('href') || '';
-		if (href.indexOf('?') < 0 && href.indexOf('#') < 0 && pageName(href) === page) $(this).css({ 'text-decoration': 'underline', 'text-underline-offset': '6px' });	// 지금 보는 메뉴 표시 (블랙 밑줄)
+		// 지금 보는 메뉴 표시 : 피그마처럼 굵게 (WBS 6.1.3, 예전 efilow 는 밑줄). 상품 상세는 Shop 메뉴를 굵게
+		if (href.indexOf('?') < 0 && href.indexOf('#') < 0 && (pageName(href) === page || (page === 'product.html' && pageName(href) === 'shop.html'))) $(this).addClass('is-current').attr('aria-current', 'page');
 	});
 
 	// 상단 띠배너 무료배송 금액 (배송비 정책 FREE_SHIPPING_OVER 와 같은 값. 기획안 표기 "$[XX]")
