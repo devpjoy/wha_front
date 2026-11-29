@@ -98,6 +98,8 @@ function initHeader() {
 
 	$(document).on('click', '[data-drawer-open]', () => {
 		fillShipTo();
+		// 아래 버튼 : 로그인했으면 "My account", 아니면 "Sign in" (피그마 02 MENU)
+		$('[data-drawer-account]').text(listener_get_my_id() != null ? 'My account' : 'Sign in');
 		$drawer.prop('hidden', false);
 		requestAnimationFrame(() => $drawer.addClass('is-open'));
 		$('body').addClass('no-scroll');

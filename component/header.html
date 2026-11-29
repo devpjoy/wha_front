@@ -57,10 +57,17 @@
 		<button type="submit" class="header-search__btn" aria-label="Search">
 			<img src="img/wha/icon-search.svg" alt="" width="22" height="22">
 		</button>
+		<ul class="search-chips">
+			<li><a href="shop.html?q=PDRN">PDRN</a></li>
+			<li><a href="shop.html?q=Centella">Centella</a></li>
+			<li><a href="shop.html?q=Peptide">Peptide</a></li>
+			<li><a href="shop.html?q=SPF50%2B">SPF50+</a></li>
+		</ul>
 	</form>
 </header>
 
-<!-- 모바일 메뉴 · 검색 (피그마 02 MENU · SEARCH (Mobile)) : 헤더의 ☰ 를 누르면 화면 전체로 열린다 -->
+<!-- 모바일 메뉴 · 검색 (피그마 02 MENU · SEARCH (Mobile)) : 헤더의 ☰ 를 누르면 화면 전체로 열린다.
+     하위 메뉴가 있는 줄(Skin Care · Brand)은 눌러서 펼치고(−/+), 나머지 줄은 바로 이동(›). 카테고리 주소는 WBS 4.1.2 와 같게 -->
 <div class="drawer" id="drawer" hidden>
 	<div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
 
@@ -73,32 +80,41 @@
 
 		<div class="drawer__scroll">
 			<form class="drawer__search" action="shop.html" method="get" role="search">
-				<label class="drawer__label" for="drawer-search">Search</label>
-				<input class="drawer__input" id="drawer-search" type="search" name="q" placeholder="Search for a product" autocomplete="off">
-				<ul class="drawer__chips">
-					<li><a href="shop.html?q=Siltarae">Siltarae</a></li>
-					<li><a href="shop.html?q=NMN">NMN</a></li>
-					<li><a href="shop.html?q=Ectoin">Ectoin</a></li>
-					<li><a href="shop.html?q=Vitamin%20C">Vitamin C</a></li>
+				<input class="drawer__input" id="drawer-search" type="search" name="q" placeholder="Search products or ingredients" aria-label="Search products or ingredients" autocomplete="off">
+				<ul class="search-chips">
+					<li><a href="shop.html?q=PDRN">PDRN</a></li>
+					<li><a href="shop.html?q=Centella">Centella</a></li>
+					<li><a href="shop.html?q=Peptide">Peptide</a></li>
+					<li><a href="shop.html?q=SPF50%2B">SPF50+</a></li>
 				</ul>
 			</form>
 
 			<nav class="drawer__nav" aria-label="Menu">
+				<a class="drawer__item drawer__item--link" href="shop.html?sort=best">Best Sellers</a>
 				<details class="drawer__group" open>
-					<summary class="drawer__item">Shop</summary>
+					<summary class="drawer__item">Skin Care</summary>
 					<ul class="drawer__sub">
-						<li><a href="shop.html">All products</a></li>
-						<li><a href="shop.html?category=firming">Firming</a></li>
-						<li><a href="shop.html?category=calming">Calming</a></li>
-						<li><a href="shop.html?category=brightening">Brightening</a></li>
-						<li><a href="shop.html?category=sets">Trio Set</a></li>
+						<li><a href="shop.html?category=toners">Toners</a></li>
+						<li><a href="shop.html?category=ampoules">Ampoules</a></li>
+						<li><a href="shop.html?category=creams">Creams</a></li>
+						<li><a href="shop.html?category=eye-care">Eye Care</a></li>
 					</ul>
 				</details>
-				<a class="drawer__item" href="our-story.html">Our Story</a>
-				<a class="drawer__item" href="index.html#how-it-works" data-drawer-close>How It Works</a>
-				<a class="drawer__item" href="contact.html">Contact</a>
-				<a class="drawer__item" href="mypage.html">Sign in / My Account</a>
+				<a class="drawer__item drawer__item--link" href="shop.html?category=sun-care">Sun Care</a>
+				<a class="drawer__item drawer__item--link" href="shop.html?category=cleansing">Cleansing</a>
+				<a class="drawer__item drawer__item--link" href="shop.html?category=masks-patches">Masks &amp; Patches</a>
+				<details class="drawer__group" open>
+					<summary class="drawer__item">Brand</summary>
+					<ul class="drawer__sub">
+						<li><a href="our-story.html">Our Story</a></li>
+					</ul>
+				</details>
 			</nav>
+
+			<div class="drawer__account">
+				<a class="drawer__btn" href="mypage.html" data-drawer-account>Sign in</a>
+				<a class="drawer__btn" href="mypage.html?tab=wishlist">Wishlist</a>
+			</div>
 		</div>
 
 		<div class="drawer__foot">
@@ -106,7 +122,7 @@
 				<!-- 나라 목록은 메뉴를 처음 열 때 js/shipping.js 로 채운다. 고른 나라는 결제 화면의 기본 나라가 된다 -->
 				<select data-ship-to aria-label="Ship to country"><option value="">Country</option></select>
 			</label>
-			<a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener">Instagram</a>
+			<a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener">@whayunsul_official</a>
 		</div>
 
 	</div>

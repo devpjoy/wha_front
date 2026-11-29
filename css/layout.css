@@ -84,16 +84,16 @@
 .header-search {
 	position: absolute;
 	top: 100%; left: 50%;
-	display: flex; align-items: center;
+	display: flex; flex-wrap: wrap; align-items: center;
 	width: min(1200px, calc(100vw - 40px));
-	height: 60px;
-	padding-inline: 24px 16px;
+	padding: 10px 16px 16px 24px;
 	background: #fff;
 	border: 1px solid var(--border);
 	transform: translateX(-50%);
 }
 .header-search[hidden] { display: none; }
-.header-search__input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-family: var(--font-body); font-size: var(--fs-base); }
+.header-search__input { flex: 1; height: 40px; min-width: 0; border: 0; outline: 0; background: none; font-family: var(--font-body); font-size: var(--fs-base); }
+.header-search .search-chips { flex-basis: 100%; }
 .header-search__btn { display: inline-flex; padding: 6px; border: 0; background: none; cursor: pointer; }
 
 /* 아이콘 버튼 */
@@ -121,7 +121,9 @@
 	font-size: 10px; line-height: 1;
 }
 
-/* ---- 모바일 메뉴 · 검색 (피그마 02 MENU · SEARCH (Mobile) : 화면 전체 흰 바탕 · 왼쪽 20 · 메뉴 17px 줄 높이 57 · 아래 핑크 띠 59) ---- */
+/* ---- 모바일 메뉴 · 검색 (피그마 02 MENU · SEARCH (Mobile))
+       화면 전체 흰 바탕 · 위 56 (로고 왼쪽 20 · 닫기 오른쪽 19) · 검색창 50 · 추천 검색어 29 (Warm Ivory)
+       메뉴 17px 줄 높이 56 + 구분선 · 하위 메뉴 14px #545454 줄 42 왼쪽 36 · Sign in · Wishlist 버튼 170×40 · 아래 검은 띠 59 ---- */
 
 .drawer { position: fixed; inset: 0; z-index: 100; }
 .drawer__panel {
@@ -138,54 +140,59 @@
 .drawer__head {
 	display: flex; align-items: center; justify-content: space-between;
 	flex: none;
-	height: 57px;
-	padding-inline: 20px 22px;   /* 닫기 아이콘 22 를 40 버튼에 넣어 오른쪽 31 (시안) */
+	height: 56px;
+	padding-inline: 20px 10px;   /* 닫기 아이콘 22 를 40 버튼에 넣어 오른쪽 19 (시안) */
 	border-bottom: 1px solid var(--border);
 }
 .drawer__logo { display: block; width: 72px; line-height: 0; }
 .drawer__logo img { width: 100%; height: auto; }
-.drawer__close { margin-inline-end: -9px; }
 
-.drawer__scroll { flex: 1; overflow-y: auto; padding: 16px 20px 24px; }
+.drawer__scroll { flex: 1; overflow-y: auto; padding: 16px 20px 20px; }
 
-.drawer__label { display: block; font-size: 12px; color: var(--fg-muted); }
 .drawer__input {
-	display: block; width: 100%; height: 48px;
-	margin-block-start: 8px;
+	display: block; width: 100%; height: 50px;
 	padding-inline: 14px;
 	border: 1px solid var(--ink); border-radius: 0;
 	background: #fff;
 	font-family: inherit; font-size: 15px; color: var(--ink);
 }
 .drawer__input::placeholder { color: #8a8a8a; }
-.drawer__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
-.drawer__chips a { display: inline-flex; align-items: center; height: 29px; padding-inline: 10px; background: var(--soft); font-size: 12px; color: var(--ink); }
 
-.drawer__nav { margin-block-start: 14px; }
+/* 추천 검색어 (모바일 메뉴 · PC 검색창 공통) */
+.search-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 10px; }
+.search-chips a { display: inline-flex; align-items: center; height: 29px; padding-inline: 10px; background: var(--warm-ivory); font-size: 12px; color: var(--ink); }
+.search-chips a:hover { background: var(--light-gray); }
+
+.drawer__nav { margin-block-start: 16px; }
 .drawer__item {
 	display: flex; align-items: center; justify-content: space-between;
-	min-height: 57px;
+	height: 56px;
 	border-bottom: 1px solid var(--border);
 	font-size: 17px; color: var(--ink);
 	list-style: none; cursor: pointer;
 }
 .drawer__item::-webkit-details-marker { display: none; }
-.drawer__group > .drawer__item::after { content: "+"; font-size: 17px; }
+.drawer__item::after { font-size: 18px; color: var(--dark-gray); }
+.drawer__item--link::after { content: "\203A"; }                 /* › */
+.drawer__group > .drawer__item::after { content: "+"; }
 .drawer__group[open] > .drawer__item::after { content: "\2212"; }   /* − */
-.drawer__group[open] > .drawer__item { border-bottom: 1px solid var(--border); }
-.drawer__sub { padding-block: 0 12px; }
-.drawer__sub a { display: flex; align-items: center; min-height: 44px; padding-inline-start: 16px; font-size: 14px; color: #545454; }
+.drawer__sub a { display: flex; align-items: center; height: 42px; padding-inline-start: 16px; font-size: 14px; color: var(--dark-gray); }
+
+.drawer__account { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 20px; }
+.drawer__btn { display: flex; align-items: center; justify-content: center; height: 40px; border: 1px solid var(--ink); font-size: 13px; font-weight: 500; color: var(--ink); }
 
 .drawer__foot {
 	display: flex; align-items: center; justify-content: space-between;
 	flex: none;
 	min-height: 59px;
 	padding-inline: 20px 14px;
-	background: var(--tone-pink-soft);
+	background: var(--soft-black);
+	color: #fff;
 	font-size: 13px;
 }
 .drawer__ship { display: flex; align-items: center; gap: 4px; }
 .drawer__ship select { max-width: 160px; padding: 4px 2px; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }
+.drawer__ship option { color: var(--ink); }
 .drawer__foot a { padding: 10px 6px; }
 
 @media (min-width: 900px) { .drawer { display: none; } }
