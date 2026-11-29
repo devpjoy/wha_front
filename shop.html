@@ -15,7 +15,8 @@
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
 	<!-- 제목 · 본문 · 버튼 · PC/모바일 전환은 첫 화면(home.css)과 같이 쓴다 -->
 	<link rel="stylesheet" href="css/home.css?v=20261118">
-	<link rel="stylesheet" href="css/shop.css?v=20261119">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
+	<link rel="stylesheet" href="css/shop.css?v=20261130">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
@@ -23,269 +24,204 @@
 
 <th:block th:replace="~{component/header}" />
 
-<!-- Shop (피그마 04 SHOP (PC) 1440. 모바일 시안이 없어 첫 화면 모바일과 같은 규칙으로 쌓는다) -->
-<main class="home shop">
+<!-- 상품 목록 (피그마 04 SHOP (PC) · 04 SHOP (Mobile), WBS 3.2.3). 모양은 css/shop.css
+     카테고리 탭 · Concern 필터 · 정렬은 서버에서 한 번 받은 목록을 화면에서 거른다. 주소 : ?category= · ?concern= · ?sort= · ?q= -->
+<main class="shop">
 
-	<!-- ① 위쪽 배너 : 보고 있는 목록(전체 · 카테고리 · 검색 · 베스트 · 신상품)에 따라 제목이 바뀐다 -->
-	<section class="sh-hero">
-		<div class="sh-hero__body">
-			<p class="h-eyebrow" data-sub>DEEP CARE MASKS</p>
-			<h1 class="sh-hero__title" data-title>Shop all</h1>
-			<p class="h-text" data-desc>Three hydrogel masks, each made for a different skin concern.</p>
-		</div>
-		<div class="sh-hero__media">
-			<img src="img/wha/story/trio-wide.jpg" alt="The three amocosplus deep care mask boxes" width="1400" height="934" fetchpriority="high">
+	<!-- ① 머리 (Warm Ivory) : 경로 · 제목 · 설명 -->
+	<section class="sp-head">
+		<div class="hm-wrap">
+			<p class="sp-crumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a><span data-crumb-more></span></p>
+			<h1 class="sp-title" data-title>Shop All</h1>
+			<p class="sp-desc hm-pc" data-desc>Browse all WHA' YUNSUL skincare by category or skin concern.</p>
 		</div>
 	</section>
 
-	<!-- ② 카테고리 탭 · 정렬 (4.1.5) -->
-	<div class="h-wrap sh-bar">
-		<nav class="sh-tabs" aria-label="Categories" data-tabs>
-			<a class="sh-tab is-on" href="shop.html" data-cate="">All <span data-count></span></a>
-		</nav>
-		<label class="sh-sort">
-			<span>Sort by</span>
-			<select data-sort aria-label="Sort products">
-				<option value="best">Best selling</option>
-				<option value="new">Newest</option>
-				<option value="low">Price: low to high</option>
-				<option value="high">Price: high to low</option>
-			</select>
-		</label>
+	<div class="hm-wrap">
+		<!-- ② 카테고리 탭 (개수) · Concern · 정렬 -->
+		<div class="sp-bar">
+			<nav class="sp-tabs" data-tabs aria-label="Categories">
+				<a class="sp-tab is-on" href="shop.html" data-cate="">All<span class="sp-tab__n" data-count></span></a>
+			</nav>
+			<div class="sp-tools">
+				<label class="sp-concern"><span class="hm-pc">Concern:</span>
+					<select data-concern aria-label="Filter by skin concern">
+						<option value="">All</option>
+						<option value="calm-soothe">Calm &amp; Soothe</option>
+						<option value="deep-hydration">Deep Hydration</option>
+						<option value="firming-care">Firming Care</option>
+						<option value="daily-sun-care">Daily Sun Care</option>
+					</select>
+				</label>
+				<label class="sp-sort"><span class="hm-pc">Sort:</span>
+					<select data-sort aria-label="Sort products">
+						<option value="best">Best selling</option>
+						<option value="new">Newest</option>
+						<option value="price-asc">Price: low to high</option>
+						<option value="price-desc">Price: high to low</option>
+						<option value="name">Name: A–Z</option>
+					</select>
+				</label>
+			</div>
+		</div>
+
+		<!-- ③ 상품 카드 : PC 4열 12개씩 페이지 / 모바일 2열 8개씩 LOAD MORE -->
+		<ul class="sp-grid" data-list></ul>
+		<p class="sp-empty" data-empty hidden>No products found. <a href="shop.html">See all products</a></p>
+		<nav class="sp-pages hm-pc" data-pages aria-label="Pages"></nav>
+		<button type="button" class="sp-more hm-m" data-more hidden>LOAD MORE</button>
 	</div>
-
-	<!-- ③ 상품 카드 (서버 연동 : GET /api/product/scrollList 로 한 번에 받아 화면에서 고르고 정렬한다) -->
-	<div class="h-wrap">
-		<ul class="sh-grid" data-products></ul>
-		<div class="empty" data-products-empty hidden>
-			<p class="empty__title">No products found</p>
-			<p class="empty__text" data-products-empty-text></p>
-			<a class="h-btn h-btn--line" href="shop.html">View all products</a>
-		</div>
-	</div>
-
-	<!-- ④ Trio Set 배너 (Sets 상품과의 연결은 WBS 4.1.3) -->
-	<section class="h-wrap sh-trio" data-trio>
-		<div class="sh-trio__media">
-			<img src="img/wha/shop/trio-pink.jpg" alt="Siltarae Trio Set boxes" width="1200" height="1800" loading="lazy">
-		</div>
-		<div class="sh-trio__body">
-			<p class="h-eyebrow">VALUE SET</p>
-			<h2 class="sh-trio__title">Siltarae Trio Set</h2>
-			<p class="h-text">One box of each mask. Use whichever one your skin needs that day.</p>
-			<ul class="sh-trio__list">
-				<li>NMN &amp; Collagen × 4 masks</li>
-				<li>Ectoin® &amp; Cica × 4 masks</li>
-				<li>Niacin &amp; Vitamin C × 4 masks</li>
-			</ul>
-			<p class="sh-trio__price" data-trio-price>$[SET PRICE]</p>
-			<!-- 세트 상품이 있으면 가격 · 담기를 실제 상품으로 바꾼다 (render_trio) -->
-			<a class="h-btn h-btn--fill sh-trio__btn" href="shop.html?category=sets" data-trio-add>Add Set to Cart</a>
-		</div>
-	</section>
-
-	<!-- ⑤ Why Siltarae™ -->
-	<section class="sh-why">
-		<div class="h-wrap">
-			<h2 class="sh-why__title">Why Siltarae™</h2>
-			<ul class="sh-why__list">
-				<li>
-					<span class="sh-why__media sh-why__media--silk"><img src="img/wha/home/silk-peel.jpg" alt="" width="1120" height="2378" loading="lazy"></span>
-					<p class="sh-why__name">Keeps working while you wear it</p>
-					<p class="sh-why__text">The thread-like gel holds serum and keeps releasing it into your skin.</p>
-				</li>
-				<li>
-					<span class="sh-why__media sh-why__media--wear"><img src="img/wha/home/howto-wear.jpg" alt="" width="800" height="1200" loading="lazy"></span>
-					<p class="sh-why__name">You know when it's done</p>
-					<p class="sh-why__text">The sheet turns see-through once the serum has gone in. No guessing.</p>
-				</li>
-				<li>
-					<span class="sh-why__media"><img src="img/wha/home/ectoin-tube.jpg" alt="" width="1400" height="2099" loading="lazy"></span>
-					<p class="sh-why__name">Straight from the factory</p>
-					<p class="sh-why__text">Developed and produced in-house by Jincostech, a skincare manufacturer for 16 years.</p>
-				</li>
-			</ul>
-		</div>
-	</section>
-
 </main>
 
 <th:block th:replace="~{component/footer}" />
 <script src="assets/default/custom.js"></script>
 <script>
 /* ============================================================================
-   Shop — 상품 목록 (WBS 3.2.3) · 정렬 (WBS 4.1.5)
-
-   상품 수가 많지 않아 한 번에 받아(최대 SHOP_MAX 개) 화면에서 카테고리를 고르고 정렬한다.
-   탭을 눌러도 다시 부르지 않고 바로 바뀐다. 주소는 shop.html?category=firming 처럼 바꿔 둔다(새로고침 · 공유용).
-     GET /api/product/scrollList   (검색어 q · 베스트 · 신상품은 서버에서 거른다)
-     GET /api/category/list        (TMM.categories, js/common.js)
-
-   정렬 : Best selling = 관리자가 "베스트셀러"로 표시한 상품 먼저, 그다음 카테고리 순서
-          Newest = 최근 등록 순 / Price = 가장 싼 옵션 가격 기준
-   카드 : 배지(배지 문구, 없으면 베스트셀러면 BEST) · 카테고리 + 첫 태그 · 상품명 · 짧은 설명 · 가격 · 구성(짧게) · 담기
+   상품 목록 (WBS 3.2.3)
+     GET /api/category/list   (TMM.categories, js/common.js) : 위 단계 탭 + 하위 카테고리 (Skin Care › Toners …)
+     GET /api/product/scrollList                               : 한 번에 받아 화면에서 거르고 정렬한다 (검색어 q 는 서버에서)
+   ?category=skin-care 는 하위(Toners · Ampoules …) 상품까지, ?category=toners 는 그 하위만.
+   ?sort=best 는 베스트셀러만 (헤더 Best Sellers 메뉴), ?concern= 은 고민 분류 (상품의 concerns).
    ============================================================================ */
-
-var SHOP_MAX = 60;
-var SHOP_VIEWS = {   // 헤더 · 예전 링크의 shop.html?view=best-sellers / new-arrivals
-	'best-sellers': { title: 'Best sellers', param: 'bestseller' },
-	'new-arrivals': { title: 'New arrivals', param: 'newarrival' }
-};
-var SHOP_TONE = { '100': 'pink', '200': 'mint', '300': 'yellow' };   // 카테고리별 카드 배경 (기획안 제품 색)
-var SETS_CODE = '400';   // Sets 카테고리 : 전체 목록에서는 카드 대신 아래 Trio Set 배너로 보여준다 (WBS 4.1.3)
-
-var shopAll = [];          // 받은 상품 전부
-var shopCates = [];        // 서버 카테고리 목록
-var shopCate = '';         // 고른 카테고리 code ('' = 전체)
-var shopView = null, shopQ = '';   // 베스트 · 신상품 보기, 검색어 (주소에서)
+var SHOP_MAX = 200, PAGE_PC = 12, PAGE_M = 8;
+var CONCERN_TITLE = { 'calm-soothe': 'Calm & Soothe', 'deep-hydration': 'Deep Hydration', 'firming-care': 'Firming Care', 'daily-sun-care': 'Daily Sun Care' };
+var shopAll = [], shopCates = [], shopCate = null, shopBest = false, shopQ = '', shopPage = 1, shopShown = PAGE_M;
 
 $(function () {
-	var view = shopView = SHOP_VIEWS[TMM.param('view') || ''] || null;
-	var q = shopQ = $.trim(TMM.param('q') || '');
-	var slug = TMM.param('category') || '';
-
+	shopQ = $.trim(TMM.param('q') || '');
+	shopBest = TMM.param('sort') === 'best' || TMM.param('view') === 'best';
+	$('[data-concern]').val(CONCERN_TITLE[TMM.param('concern')] ? TMM.param('concern') : '');
 	TMM.categories(function (list) {
-		shopCates = list || [];
-		var found = slug ? shopCates.find(function (c) { return String(c.slug) === slug; }) : null;
-		shopCate = found ? String(found.code) : '';
-		render_tabs();
-		load_products(view, q);
+		shopCates = (list || []).filter(function (c) { return !c.deleted; });
+		var slug = TMM.param('category') || '';
+		shopCate = slug ? (shopCates.find(function (c) { return c.slug === slug; }) || null) : null;
+		load_products();
 	});
 
 	$(document).on('click', '[data-tabs] a', function (e) {
 		e.preventDefault();
-		shopCate = String($(this).attr('data-cate') || '');
-		var c = shopCates.find(function (x) { return String(x.code) === shopCate; });
-		history.replaceState(null, '', c ? 'shop.html?category=' + encodeURIComponent(c.slug) : 'shop.html');
-		render_head(shopView, shopQ);
-		render_list();
+		var code = String($(this).attr('data-cate') || '');
+		shopCate = shopCates.find(function (c) { return String(c.code) === code; }) || null;
+		shopBest = false; shopPage = 1; shopShown = PAGE_M;
+		update_url(); render();
 	});
-	$(document).on('change', '[data-sort]', render_list);
+	$(document).on('change', '[data-concern], [data-sort]', function () { shopPage = 1; shopShown = PAGE_M; update_url(); render(); });
+	$(document).on('click', '[data-page]', function () { shopPage = Number($(this).attr('data-page')); render(); window.scrollTo({ top: $('.sp-bar').offset().top - 140, behavior: 'smooth' }); });
+	$(document).on('click', '[data-more]', function () { shopShown += PAGE_M; render(); });
+	$(document).on('click', '[data-add]', function () {
+		var p = shopCardItems[$(this).attr('data-add')];
+		if (p && p['optId']) { listener_card_add(String(p.id)); } else { location.href = 'product.html?id=' + encodeURIComponent($(this).attr('data-add')); }
+	});
 });
 
-/* 탭 : All (전체 수) + 서버 카테고리 순서대로 */
-function render_tabs() {
-	var $tabs = $('[data-tabs]');
-	$tabs.find('a:not([data-cate=""])').remove();
-	shopCates.forEach(function (c) {
-		$tabs.append($('<a class="sh-tab">').attr({ href: 'shop.html?category=' + encodeURIComponent(c.slug), 'data-cate': String(c.code) }).text(c.title));
-	});
-}
-
-function load_products(view, q) {
+function load_products() {
 	var _data = new Map();
-	_data.url = '/api/product/scrollList';
-	_data.type = 'GET';
-	_data.param = { perpage: SHOP_MAX, orderby: 'id', orderway: 'DESC', cursor: null, keyword: q, deleted: false };
-	if (view) { _data.param[view.param] = true; }
-	_data.success = function (list) {
-		shopAll = (list || []).map(function (p) { return shopCardPrepare(p); });   // 품절 · 할인 전 가격 · 태그 (js/common.js)
-		render_head(view, q);
-		render_list();
-	};
-	_data.error = function (xhr) {
-		render_head(view, q);
-		TMM.toast(errorMessage(xhr, 'Could not load products. Please try again.'));
-	};
+	_data.url = '/api/product/scrollList'; _data.type = 'GET';
+	_data.param = { perpage: SHOP_MAX, orderby: 'id', orderway: 'ASC', cursor: null, keyword: shopQ, deleted: false };
+	_data.success = function (list) { shopAll = (list || []).map(function (p) { return shopCardPrepare(p); }); render(); };
+	_data.error = function (xhr) { render(); TMM.toast(errorMessage(xhr, 'Could not load products. Please try again.')); };
 	func_ajax(_data);
 }
 
-/* 배너 제목 : 검색 > 카테고리 > 베스트 · 신상품 > 전체 */
-function render_head(view, q) {
-	var title = 'Shop all', sub = 'DEEP CARE MASKS';
-	var c = shopCates.find(function (x) { return String(x.code) === shopCate; });
-	if (view) { title = view.title; }
-	if (c) { title = c.title; }
-	if (q) { title = '“' + q + '”'; sub = 'SEARCH RESULTS'; }
-	$('[data-title]').text(title);
-	$('[data-sub]').text(sub);
-	document.title = title.replace(/[“”]/g, '') + ' — WHA\' YUNSUL';
+/* 위 단계 카테고리 : 하위면 그 상위, 아니면 자기 */
+function top_of(c) { return c && c.parent ? (shopCates.find(function (x) { return x.code === c.parent; }) || c) : c; }
+/* 상품이 카테고리 c 에 들어가는지 (위 단계면 하위 상품까지) */
+function in_cate(p, c) {
+	var code = Number(p['cate']);
+	if (code === c.code) { return true; }
+	var mine = shopCates.find(function (x) { return x.code === code; });
+	return !!(mine && mine.parent === c.code);
+}
+
+function update_url() {
+	var q = [];
+	if (shopCate) { q.push('category=' + encodeURIComponent(shopCate.slug)); }
+	if (shopBest) { q.push('sort=best'); }
+	if ($('[data-concern]').val()) { q.push('concern=' + encodeURIComponent($('[data-concern]').val())); }
+	if (shopQ) { q.push('q=' + encodeURIComponent(shopQ)); }
+	history.replaceState(null, '', 'shop.html' + (q.length ? '?' + q.join('&') : ''));
+	TMM.setNav(shopCate ? top_of(shopCate).slug : (shopBest ? 'best' : ''));
 }
 
 function sort_list(list) {
 	var how = $('[data-sort]').val();
-	var price = function (p) { return Number(p['minPrice'] || 0); };
 	return list.slice().sort(function (a, b) {
-		if (how === 'low')  { return price(a) - price(b) || b.id - a.id; }
-		if (how === 'high') { return price(b) - price(a) || b.id - a.id; }
-		// 베스트셀러 먼저, 그다음 카테고리 순서(Firming → Calming → Brightening → Sets), 같은 카테고리는 먼저 등록한 것부터
-		if (how === 'best') { return (b['bestseller'] ? 1 : 0) - (a['bestseller'] ? 1 : 0) || Number(a['cate']) - Number(b['cate']) || a.id - b.id; }
-		return b.id - a.id;   // new
+		if (how === 'new') { return b.id - a.id; }
+		if (how === 'price-asc') { return Number(a['minPrice']) - Number(b['minPrice']) || a.id - b.id; }
+		if (how === 'price-desc') { return Number(b['minPrice']) - Number(a['minPrice']) || a.id - b.id; }
+		if (how === 'name') { return String(a['title']).localeCompare(String(b['title'])); }
+		// Best selling : 베스트 → 신상품 → 등록 순 (판매량 정렬은 주문이 쌓이면 바꾼다)
+		return (b['bestseller'] ? 1 : 0) - (a['bestseller'] ? 1 : 0) || (b['newarrival'] ? 1 : 0) - (a['newarrival'] ? 1 : 0) || a.id - b.id;
 	});
 }
 
-function render_list() {
-	var q = $.trim(TMM.param('q') || '');
-	// 탭 강조 · 전체 수
-	$('[data-tabs] a').each(function () { $(this).toggleClass('is-on', String($(this).attr('data-cate')) === shopCate); });
-	$('[data-count]').text('(' + shopAll.length + ')');
-
-	// 전체 목록에서는 Sets 상품을 카드로 그리지 않고 Trio Set 배너로 보여준다 (기획안 : 카드 3장 + 세트 배너)
-	var list = shopAll.filter(function (p) {
-		if (shopCate === SETS_CODE) { return false; }   // Sets 탭 : 카드 대신 아래 Trio Set 배너
-		if (shopCate) { return String(p['cate']) === shopCate; }
-		return q || String(p['cate']) !== SETS_CODE;
+function render() {
+	var concern = $('[data-concern]').val();
+	var base = shopAll.filter(function (p) {
+		if (shopBest && !p['bestseller']) { return false; }
+		if (concern && String(p['concerns'] || '').split(',').indexOf(concern) < 0) { return false; }
+		return true;
 	});
-	list = sort_list(list);
 
-	var $grid = $('[data-products]').empty();
-	list.forEach(function (p) { $grid.append(card(p)); });
+	// 탭 : All + 위 단계 카테고리 (개수는 고민 · 베스트 조건을 반영)
+	var $tabs = $('[data-tabs]');
+	$tabs.find('a:not([data-cate=""])').remove();
+	var activeTop = shopCate ? top_of(shopCate) : null;
+	shopCates.filter(function (c) { return !c.parent; }).forEach(function (c) {
+		var n = base.filter(function (p) { return in_cate(p, c); }).length;
+		$tabs.append($('<a class="sp-tab">').attr({ href: 'shop.html?category=' + encodeURIComponent(c.slug), 'data-cate': String(c.code) })
+			.toggleClass('is-on', !!activeTop && activeTop.code === c.code)
+			.append($('<span class="sp-tab__full">').text(c.title)).append($('<span class="sp-tab__short">').text(c.title.indexOf('&') > 0 ? c.title.split(' ')[0] : c.title))   // 모바일 : Masks & Patches → Masks
+			.append($('<span class="sp-tab__n">').text(' (' + n + ')')));
+	});
+	$tabs.find('[data-cate=""]').toggleClass('is-on', !activeTop).find('[data-count]').text(' (' + base.length + ')');
 
-	var empty = list.length === 0 && !(shopCate === SETS_CODE);
-	$('[data-products-empty]').prop('hidden', !empty);
-	$('[data-products-empty-text]').text(q ? 'We couldn’t find anything for “' + q + '”. Try another word.' : 'There are no products here yet. Please check back soon.');
-	// Trio Set 배너 : 전체 · Sets 탭에서만 (검색 중에는 숨김)
-	$('[data-trio]').prop('hidden', !!q || (shopCate !== '' && shopCate !== SETS_CODE));
-	render_trio();
-}
+	var list = sort_list(shopCate ? base.filter(function (p) { return in_cate(p, shopCate); }) : base);
 
-/* Trio Set 배너를 실제 세트 상품(Sets 카테고리의 첫 상품)과 연결한다 (WBS 4.1.3).
-   세트 상품이 없으면 기획안 그대로 $[SET PRICE] 와 Sets 탭 링크를 둔다. */
-function render_trio() {
-	var set = shopAll.filter(function (p) { return String(p['cate']) === SETS_CODE; })
-		.sort(function (a, b) { return a.id - b.id; })[0];
-	var $btn = $('[data-trio-add]');
-	if (!set) { return; }
-	$('[data-trio-price]').text(usd(set['minPrice'] || 0) + (set.range ? '~' : ''));
-	$btn.removeAttr('onclick').attr('href', 'product.html?id=' + encodeURIComponent(set['id'])).removeClass('is-off').text('Add Set to Cart');
-	if (set.soldOut) {
-		$btn.addClass('is-off').attr('aria-disabled', 'true').removeAttr('href').text('Sold out');
-	} else if (set['optId']) {
-		// 옵션이 하나면 바로 담는다 (카드 담기와 같은 함수, js/common.js)
-		$btn.attr('href', '#').attr('onclick', 'listener_card_add(' + JSON.stringify(String(set['id'])) + '); return false;');
+	// 머리 : 검색 > 카테고리 > 베스트 > 고민 > 전체
+	var title = 'Shop All', desc = 'Browse all WHA\' YUNSUL skincare by category or skin concern.', crumb = '';
+	if (concern) { title = CONCERN_TITLE[concern]; crumb = title; }
+	if (shopBest) { title = 'Best Sellers'; crumb = title; desc = 'Our most-loved WHA\' YUNSUL skincare.'; }
+	if (shopCate) {
+		title = shopCate.title; crumb = (shopCate.parent ? top_of(shopCate).title + ' / ' : '') + shopCate.title;
+		desc = 'Browse WHA\' YUNSUL ' + title.toLowerCase() + '.';
 	}
+	if (shopQ) { title = 'Search: \u201c' + shopQ + '\u201d'; crumb = 'Search'; desc = list.length + ' result' + (list.length === 1 ? '' : 's') + '.'; }
+	$('[data-title]').text(title); $('[data-desc]').text(desc);
+	$('[data-crumb-more]').text(crumb ? ' / ' + crumb : '');
+	document.title = (title === 'Shop All' ? 'Shop' : title.replace(/[\u201c\u201d]/g, '')) + ' \u2014 WHA\' YUNSUL';
+	TMM.setNav(activeTop ? activeTop.slug : (shopBest ? 'best' : ''));
+
+	// 카드 : PC 는 페이지, 모바일은 LOAD MORE
+	var mobile = window.matchMedia('(max-width: 899px)').matches;
+	$('[data-concern] option[value=""]').text(mobile ? 'Filter' : 'All');   // 모바일 시안 : Filter ▾
+	var pages = Math.max(1, Math.ceil(list.length / PAGE_PC));
+	if (shopPage > pages) { shopPage = pages; }
+	var show = mobile ? list.slice(0, shopShown) : list.slice((shopPage - 1) * PAGE_PC, shopPage * PAGE_PC);
+	var $ul = $('[data-list]').empty();
+	show.forEach(function (p) { $ul.append(card(p)); });
+	$('[data-empty]').prop('hidden', list.length > 0);
+
+	var $pg = $('[data-pages]').empty();
+	if (pages > 1) { for (var i = 1; i <= pages; i++) { $pg.append($('<button type="button" class="sp-page">').attr('data-page', i).toggleClass('is-on', i === shopPage).attr('aria-current', i === shopPage ? 'page' : null).text(i)); } }
+	var left = list.length - show.length;
+	$('[data-more]').prop('hidden', !mobile || left <= 0).text('LOAD MORE (' + left + ')');
 }
 
-/* 카드 한 장 (글은 모두 .text() 로 넣는다) */
 function card(p) {
-	var id = p['id'], href = 'product.html?id=' + encodeURIComponent(id);
-	var cate = shopCates.find(function (x) { return String(x.code) === String(p['cate']); });
-	var eyebrow = [cate ? cate.title : '', (p.tagList || [])[0] || ''].filter(Boolean).join(' · ').toUpperCase();
-	var badge = $.trim(p['badge'] || '') || (p['bestseller'] ? 'BEST' : '');
-
-	var $media = $('<a class="sh-card__media">').attr('href', href).addClass('sh-card__media--' + (SHOP_TONE[String(p['cate'])] || 'soft'))
-		.append($('<img>').attr({ src: p['img'] || '', alt: p['title'] || '', width: 1000, height: 1318, loading: 'lazy' }));
-	if (badge) { $media.append($('<span class="sh-card__badge">').text(badge)); }
-
-	var $price = $('<p class="sh-card__price">');
-	if (p.originprice) { $price.append($('<s>').text(usd(p.originprice))).append(' '); }
-	$price.append(document.createTextNode(usd(p['minPrice'] || 0) + (p.range ? '~' : '')));
-	if (p['composition']) { $price.append(document.createTextNode(' · ' + p['composition'])); }
-
-	var $btn;
-	if (p.soldOut) { $btn = $('<button type="button" class="h-btn h-btn--line sh-card__add" disabled>').text('Sold out'); }
-	else if (p['optId']) { $btn = $('<button type="button" class="h-btn h-btn--line sh-card__add">').text('Add to Cart').attr('onclick', 'listener_card_add(' + JSON.stringify(String(id)) + ')'); }
-	else { $btn = $('<a class="h-btn h-btn--line sh-card__add">').attr('href', href).text('Choose options'); }
-
-	return $('<li class="sh-card">')
-		.append($media)
-		.append(eyebrow ? $('<p class="sh-card__eyebrow">').text(eyebrow) : '')
-		.append($('<a class="sh-card__name">').attr('href', href).text(p['title'] || ''))
-		.append(p['summary'] ? $('<p class="sh-card__summary">').text(p['summary']) : '')
-		.append($price)
+	var href = 'product.html?id=' + encodeURIComponent(p.id);
+	var $media = $('<a class="sp-card__media">').attr('href', href)
+		.append($('<img>').attr({ src: p['img'] || 'data:,', alt: '', width: 600, height: 600, loading: 'lazy' }));
+	if (p['bestseller'] || p['newarrival']) { $media.append($('<span class="hm-badge">').text(p['bestseller'] ? 'BEST' : 'NEW')); }
+	var price = usd(p['minPrice'] || 0) + (p.range ? '~' : '') + (p['composition'] ? ' \u00b7 ' + p['composition'] : '');
+	var $btn = $('<button type="button" class="sp-card__add">').attr('data-add', String(p.id)).text(p.soldOut ? 'Sold out' : 'Add to Cart').prop('disabled', !!p.soldOut);
+	return $('<li class="sp-card">').append($media)
+		.append($('<a class="sp-card__name">').attr('href', href).text(p['title']))
+		.append($('<p class="sp-card__price">').text(price))
 		.append($btn);
 }
-// 카드의 담기는 js/common.js (listener_card_add)
+
+$(window).on('resize', function () { clearTimeout(window.__spr); window.__spr = setTimeout(render, 200); });
 </script>
 
 </body>
