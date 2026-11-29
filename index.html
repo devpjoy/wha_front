@@ -15,6 +15,7 @@
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
 	<link rel="stylesheet" href="css/home.css?v=20261118">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
@@ -23,213 +24,150 @@
 
 	<th:block th:replace="~{component/header}" />
 
-	<!-- 첫 화면 (피그마 01 HOME (PC) · 01 HOME (Mobile)).
-	     [대괄호] 값은 기획안의 클라이언트 확인 값 그대로 둔다 (가격 · 흡수율 · 시험 기준 · 할인율).
-	     제품 카드 · 고민별 카드는 상품 · 카테고리가 생기면(WBS 4.1.1 · 4.1.2) 실제 상품과 연결한다. -->
+	<!-- 첫 화면 (피그마 01 HOME (PC) · 01 HOME (Mobile)). 모양은 css/main.css, 서버 연동은 아래 스크립트.
+	     [대괄호] 값은 피그마의 클라이언트 확인 값 그대로 둔다 (UGC 할인율 · 할인가 · 배지 문구).
+	     UGC 영상은 클라이언트 영상을 받기 전까지 피그마 라이프 컷 사진으로 둔다 (관리자 등록은 WBS 4.2.1). -->
 	<main class="home">
 
-		<!-- ① Hero -->
-		<section class="h-hero">
-			<div class="h-hero__media">
-				<img src="img/wha/home/model-hero.jpg" alt="Model holding the amocosplus NMN &amp; Collagen Deep Care Mask" width="1400" height="2099" fetchpriority="high">
+		<!-- ① Hero 슬라이드 3장 (피그마 Main Hero · site_main01 · 02 · 04). 5초마다 넘어가고 아래 막대로 고른다 -->
+		<section class="hm-hero" data-hero aria-roledescription="carousel" aria-label="Featured">
+			<div class="hm-hero__slides">
+				<img class="hm-hero__img is-on" src="img/wha/home/hero-01.jpg" alt="WHA' YUNSUL Essential Bubble Toner bottles with a green leaf" width="2000" height="1333" fetchpriority="high">
+				<img class="hm-hero__img" src="img/wha/home/hero-04.jpg" alt="Water texture and leaf shadows" width="2000" height="1333" loading="lazy">
+				<!-- 제품이 사진 가운데라 PC 에서 오른쪽 글과 겹친다 : 오른쪽에 옅은 아이보리 그라데이션 (hm-hero__img--veil) -->
+				<div class="hm-hero__img hm-hero__img--veil"><img src="img/wha/home/hero-02.jpg" alt="WHA' YUNSUL sun care tubes on a glass block" width="2000" height="1333" loading="lazy"></div>
 			</div>
-			<div class="h-hero__body">
-				<p class="h-eyebrow">SILTARAE™ DEEP CARE MASK</p>
-				<h1 class="h-hero__title"><span class="h-pc">Leave it on<br>until it turns clear.</span><span class="h-m">Leave it on until it turns clear.</span></h1>
-				<p class="h-hero__text"><span class="h-pc">Our hydrogel masks start out cloudy and turn see-through as your skin takes in the serum. When it's clear, you're done.</span><span class="h-m">Our hydrogel masks go from cloudy to see-through as your skin takes in the serum.</span></p>
-				<div class="h-hero__btns">
-					<a class="h-btn h-btn--fill" href="shop.html">Shop masks</a>
-					<a class="h-btn h-btn--line h-pc-flex" href="#how-it-works">How it works</a>
-				</div>
-			</div>
-		</section>
-
-		<!-- ② 신뢰 배지 띠 (PC : 첫 화면 바로 아래 / 모바일 : 실타래 소개 아래) -->
-		<div class="h-ticker h-ticker--pc">
-			<ul class="h-wrap">
-				<li>MADE IN KOREA</li>
-				<li>MADE BY JINCOSTECH</li>
-				<li>3 PATENTS</li>
-				<li>CLINICALLY TESTED</li>
-				<li>LOW-IRRITATION TESTED</li>
-			</ul>
-		</div>
-
-		<!-- ③ Siltarae™ 기술 소개 -->
-		<section class="h-silk">
-			<div class="h-wrap h-silk__inner">
-				<div class="h-silk__media">
-					<img src="img/wha/home/silk-peel.jpg" alt="Siltarae hydrogel strands flowing out of a deep care mask pouch" width="1120" height="2378" loading="lazy">
-				</div>
-				<div class="h-silk__body">
-					<p class="h-eyebrow h-pc">SILTARAE™ HYDROGEL</p>
-					<h2 class="h-title">Most masks just sit there.</h2>
-					<p class="h-text h-pc">Siltarae™ is a gel made of fine, thread-like strands. It holds onto every curve of your face and keeps feeding serum into your skin the whole time you wear it.</p>
-					<p class="h-text h-pc">You can watch it work. The sheet clears as the serum goes in.</p>
-					<p class="h-text h-m">Siltarae™ is a gel made of fine, thread-like strands. It keeps feeding serum into your skin while you wear it, and clears as the serum goes in.</p>
-					<dl class="h-stats">
-						<div><dt>[465]%</dt><dd><span class="h-pc">Better absorption*</span><span class="h-m">Absorption*</span></dd></div>
-						<div><dt>3</dt><dd>Patents</dd></div>
-						<div><dt>30–60</dt><dd>Minutes per use</dd></div>
-					</dl>
-					<p class="h-note h-pc">*Compared with [비교 기준]. Based on [시험기관] testing.</p>
-				</div>
-			</div>
-		</section>
-
-		<div class="h-ticker h-ticker--m">
-			<p>MADE IN KOREA · 3 PATENTS · CLINICALLY TESTED</p>
-		</div>
-
-		<!-- ④ 제품 3종 -->
-		<section class="h-masks">
-			<div class="h-wrap">
-				<div class="h-head">
-					<div>
-						<p class="h-eyebrow h-pc">THE DEEP CARE MASKS</p>
-						<h2 class="h-title">Pick your mask</h2>
+			<div class="hm-wrap hm-hero__inner">
+				<div class="hm-hero__copy">
+					<p class="hm-eyebrow">KOREAN FUNCTIONAL SKINCARE</p>
+					<h1 class="hm-hero__title">Functional skincare <br class="hm-pc">for your skin's balance</h1>
+					<p class="hm-hero__text">Korean skincare made with PDRN, centella and peptides.<span class="hm-pc"> Light enough to use every morning and night.</span></p>
+					<div class="hm-hero__btns">
+						<a class="hm-btn hm-btn--fill" href="shop.html">SHOP NOW</a>
+						<a class="hm-btn hm-btn--line" href="our-story.html">DISCOVER WHA' YUNSUL</a>
 					</div>
-					<a class="h-head__link h-pc" href="shop.html">Shop all</a>
+					<div class="hm-hero__dots" role="tablist" aria-label="Choose slide">
+						<button type="button" class="is-on" role="tab" aria-selected="true" aria-label="Slide 1" data-hero-dot="0"></button>
+						<button type="button" role="tab" aria-selected="false" aria-label="Slide 2" data-hero-dot="1"></button>
+						<button type="button" role="tab" aria-selected="false" aria-label="Slide 3" data-hero-dot="2"></button>
+					</div>
 				</div>
 			</div>
-			<ul class="h-masks__list">
-				<li class="h-mask" data-home-cate="100">
-					<a class="h-mask__media h-mask__media--pink" href="shop.html" data-home-link><img src="img/wha/home/pouch-collagen.jpg" alt="NMN &amp; Collagen Deep Care Mask pouch" width="680" height="896" loading="lazy"></a>
-					<p class="h-mask__cate h-pc">FIRMING</p>
-					<a class="h-mask__name" href="shop.html" data-home-link>NMN &amp; Collagen Deep Care Mask</a>
-					<p class="h-mask__desc h-pc">For skin that's lost its bounce.</p>
-					<p class="h-mask__price" data-home-price>$[PRICE] · 4 masks</p>
-					<a class="h-btn h-btn--line h-mask__add h-pc-flex" href="shop.html" data-home-add>Add to cart</a>
-				</li>
-				<li class="h-mask" data-home-cate="200">
-					<a class="h-mask__media h-mask__media--mint" href="shop.html" data-home-link><img src="img/wha/home/pouch-ectoin.jpg" alt="Ectoin &amp; Cica Deep Care Mask pouch" width="680" height="896" loading="lazy"></a>
-					<p class="h-mask__cate h-pc">CALMING</p>
-					<a class="h-mask__name" href="shop.html" data-home-link>Ectoin® &amp; Cica Deep Care Mask</a>
-					<p class="h-mask__desc h-pc">For red, irritated, sensitive skin.</p>
-					<p class="h-mask__price" data-home-price>$[PRICE] · 4 masks</p>
-					<a class="h-btn h-btn--line h-mask__add h-pc-flex" href="shop.html" data-home-add>Add to cart</a>
-				</li>
-				<li class="h-mask" data-home-cate="300">
-					<a class="h-mask__media h-mask__media--yellow" href="shop.html" data-home-link><img src="img/wha/home/pouch-niacin.jpg" alt="Niacin &amp; Vitamin C Deep Care Mask pouch" width="680" height="896" loading="lazy"></a>
-					<p class="h-mask__cate h-pc">BRIGHTENING</p>
-					<a class="h-mask__name" href="shop.html" data-home-link>Niacin &amp; Vitamin C Deep Care Mask</a>
-					<p class="h-mask__desc h-pc">For dull skin and uneven tone.</p>
-					<p class="h-mask__price" data-home-price>$[PRICE] · 4 masks</p>
-					<a class="h-btn h-btn--line h-mask__add h-pc-flex" href="shop.html" data-home-add>Add to cart</a>
-				</li>
-			</ul>
 		</section>
 
-		<!-- ⑤ 고민별 추천 -->
-		<section class="h-concern">
-			<div class="h-wrap">
-				<p class="h-eyebrow h-pc">SHOP BY CONCERN</p>
-				<h2 class="h-title">What's bothering your skin?</h2>
-				<ul class="h-concern__list">
-					<li><a class="h-concern__card h-concern__card--pink" href="shop.html?category=firming">
-						<span class="h-concern__media"><img src="img/wha/home/life-collagen.jpg" alt="" width="800" height="1200" loading="lazy"></span>
-						<span class="h-concern__title">Fine lines and sagging</span>
-						<span class="h-concern__sub"><span class="h-pc">NMN &amp; Collagen →</span><span class="h-m">→ NMN &amp; Collagen</span></span>
-					</a></li>
-					<li><a class="h-concern__card h-concern__card--mint" href="shop.html?category=calming">
-						<span class="h-concern__media"><img src="img/wha/home/life-ectoin.jpg" alt="" width="800" height="1200" loading="lazy"></span>
-						<span class="h-concern__title">Redness and irritation</span>
-						<span class="h-concern__sub"><span class="h-pc">Ectoin® &amp; Cica →</span><span class="h-m">→ Ectoin &amp; Cica</span></span>
-					</a></li>
-					<li><a class="h-concern__card h-concern__card--yellow" href="shop.html?category=brightening">
-						<span class="h-concern__media"><img src="img/wha/home/life-niacin.jpg" alt="" width="800" height="1200" loading="lazy"></span>
-						<span class="h-concern__title">Dullness and dark spots</span>
-						<span class="h-concern__sub"><span class="h-pc">Niacin &amp; Vitamin C →</span><span class="h-m">→ Niacin &amp; Vitamin C</span></span>
-					</a></li>
+		<!-- ② UGC 쇼퍼블 영상 (피그마 WHA' YUNSUL in Real Life) : 카드마다 연결 상품 (상품 이름으로 찾는다) -->
+		<section class="hm-ugc" aria-labelledby="hm-ugc-title">
+			<div class="hm-wrap">
+				<div class="hm-head">
+					<div>
+						<p class="hm-eyebrow hm-pc">FROM OUR CUSTOMERS</p>
+						<h2 class="hm-title" id="hm-ugc-title">WHA' YUNSUL in Real Life</h2>
+					</div>
+					<p class="hm-head__note hm-pc">Tap a video to shop the product.</p>
+				</div>
+				<ul class="hm-ugc__list">
+					<li class="hm-ugc__card" data-ugc="PDRN Revive Illuminate Ampoule"><a class="hm-ugc__media" href="shop.html" data-ugc-link><img src="img/wha/home/ugc-pamp.jpg" alt="Dropping PDRN Revive Illuminate Ampoule from the pipette" width="780" height="1233" loading="lazy"></a></li>
+					<li class="hm-ugc__card" data-ugc="Moisture Suncream SPF50+ PA++++"><a class="hm-ugc__media" href="shop.html" data-ugc-link><img src="img/wha/home/ugc-sun.jpg" alt="Moisture Suncream in a pouch" width="1254" height="1254" loading="lazy"></a></li>
+					<li class="hm-ugc__card" data-ugc="Air Fit Velvet Sun Stick"><a class="hm-ugc__media" href="shop.html" data-ugc-link><img src="img/wha/home/ugc-stick.jpg" alt="Air Fit Velvet Sun Stick on a picnic blanket" width="1254" height="1254" loading="lazy"></a></li>
+					<li class="hm-ugc__card" data-ugc="PDRN Rejuvenating Glow Mask"><a class="hm-ugc__media" href="shop.html" data-ugc-link><img src="img/wha/home/ugc-mask.jpg" alt="Squeezing essence from the PDRN Rejuvenating Glow Mask" width="1355" height="1800" loading="lazy"></a></li>
+					<li class="hm-ugc__card" data-ugc="Essential Foam Cleansing"><a class="hm-ugc__media" href="shop.html" data-ugc-link><img src="img/wha/home/ugc-foam.jpg" alt="Holding Essential Foam Cleansing" width="1254" height="1254" loading="lazy"></a></li>
 				</ul>
 			</div>
 		</section>
 
-		<!-- ⑥ 사용법 (헤더 · 메뉴의 How It Works 가 여기로 온다) -->
-		<section class="h-howto" id="how-it-works">
-			<div class="h-wrap">
-				<div class="h-howto__head">
+		<!-- ③ Best Sellers 캐러셀 (피그마 CUSTOMER FAVORITES) : 관리자에서 베스트 · 신상품으로 표시한 상품 (베스트 먼저) -->
+		<section class="hm-best" aria-labelledby="hm-best-title">
+			<div class="hm-wrap">
+				<div class="hm-head">
 					<div>
-						<p class="h-eyebrow h-pc">HOW TO USE</p>
-						<h2 class="h-title">Three steps, about an hour.</h2>
+						<p class="hm-eyebrow hm-pc">CUSTOMER FAVORITES</p>
+						<h2 class="hm-title" id="hm-best-title">Best Sellers</h2>
 					</div>
-					<p class="h-text h-pc">Sensitive skin? Start with 20 to 40 minutes. For a deeper treatment, leave it on longer or overnight.</p>
+					<div class="hm-best__ctrl">
+						<a class="hm-link" href="shop.html?sort=best">View all</a>
+						<button type="button" class="hm-arrow hm-pc" data-best-prev aria-label="Previous products">&lsaquo;</button>
+						<button type="button" class="hm-arrow hm-pc" data-best-next aria-label="Next products">&rsaquo;</button>
+					</div>
 				</div>
-				<ol class="h-howto__list">
-					<li class="h-step">
-						<span class="h-step__media h-step__media--prep"><img src="img/wha/home/howto-prep.jpg" alt="Taking the mask out of the pouch" width="800" height="1200" loading="lazy"></span>
-						<div class="h-step__body">
-							<p class="h-step__no h-pc">STEP 1</p>
-							<p class="h-step__title">Open</p>
-							<p class="h-step__text">After cleansing and toner, take the mask out of the pouch.</p>
-						</div>
-					</li>
-					<li class="h-step">
-						<span class="h-step__media"><img src="img/wha/home/howto-wear.jpg" alt="Pressing the mask onto the face" width="800" height="1200" loading="lazy"></span>
-						<div class="h-step__body">
-							<p class="h-step__no h-pc">STEP 2</p>
-							<p class="h-step__title">Apply</p>
-							<p class="h-step__text"><span class="h-pc">Peel off the film. Press the top and bottom halves onto your face.</span><span class="h-m">Peel off the film. Press both halves onto your face.</span></p>
-						</div>
-					</li>
-					<li class="h-step">
-						<span class="h-step__media"><img src="img/wha/home/howto-peel.jpg" alt="Peeling off the clear mask" width="800" height="1200" loading="lazy"></span>
-						<div class="h-step__body">
-							<p class="h-step__no h-pc">STEP 3</p>
-							<p class="h-step__title">Wait until it's clear</p>
-							<p class="h-step__text"><span class="h-pc">Take it off once the sheet goes see-through, then pat in what's left.</span><span class="h-m">30 to 60 minutes. Take it off and pat in what's left.</span></p>
-						</div>
-					</li>
-				</ol>
+				<ul class="hm-best__track" data-best-list></ul>
 			</div>
 		</section>
 
-		<!-- ⑦ 제조사 -->
-		<section class="h-maker">
-			<div class="h-maker__media">
-				<img src="img/wha/home/ectoin-tube.jpg" alt="Ectoin &amp; Cica Deep Care Mask with lab glassware" width="1400" height="2099" loading="lazy">
-			</div>
-			<div class="h-maker__body">
-				<p class="h-eyebrow h-pc">WHO MAKES IT</p>
-				<h2 class="h-title">We make it ourselves.</h2>
-				<p class="h-text h-pc">amocosplus comes from Jincostech, a Korean cosmetics manufacturer that has made skincare for global brands for 16 years.</p>
-				<p class="h-text h-pc">We develop, test and produce every mask in our own facility. Skipping the middleman is how we keep the price fair.</p>
-				<p class="h-text h-m">amocosplus comes from Jincostech, a Korean manufacturer that has made skincare for global brands for 16 years.</p>
-				<a class="h-btn h-btn--line h-maker__btn" href="our-story.html"><span class="h-pc">Our story</span><span class="h-m">Our Story</span></a>
-			</div>
-		</section>
-
-		<!-- ⑧ Instagram -->
-		<section class="h-insta">
-			<div class="h-wrap">
-				<div class="h-head">
-					<h2 class="h-title">#SiltaraeMask</h2>
-					<a class="h-head__link h-pc" href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener">Follow @whayunsul_official</a>
-				</div>
-				<ul class="h-insta__grid">
-					<li><a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener"><img src="img/wha/home/insta-model-face.jpg" alt="amocosplus on Instagram" width="520" height="779" loading="lazy"></a></li>
-					<li><a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener"><img src="img/wha/home/insta-bubble-pink.jpg" alt="amocosplus on Instagram" width="520" height="834" loading="lazy"></a></li>
-					<li><a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener"><img src="img/wha/home/insta-model-5.jpg" alt="amocosplus on Instagram" width="520" height="779" loading="lazy"></a></li>
-					<li><a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener"><img src="img/wha/home/insta-splash-yellow.jpg" alt="amocosplus on Instagram" width="520" height="779" loading="lazy"></a></li>
-					<li class="h-pc"><a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener"><img src="img/wha/home/insta-model-4.jpg" alt="amocosplus on Instagram" width="520" height="779" loading="lazy"></a></li>
+		<!-- ④ Shop by Skin Concern 4개 (피그마 SKIN CONCERNS) : 고민마다 대표 상품 (상품 이름으로 찾는다, 관리자 지정은 WBS 4.1.3) -->
+		<section class="hm-concern" aria-labelledby="hm-concern-title">
+			<div class="hm-wrap">
+				<p class="hm-eyebrow hm-pc">SKIN CONCERNS</p>
+				<h2 class="hm-title" id="hm-concern-title">Shop by Skin Concern</h2>
+				<ul class="hm-concern__list">
+					<li class="hm-concern__item" data-concern="Centella Asiatica Calming Toner">
+						<a class="hm-concern__media" href="shop.html" data-concern-link><img src="img/wha/home/concern-ctoner.jpg" alt="Centella Asiatica Calming Toner by a mirror" width="1254" height="1254" loading="lazy">
+							<span class="hm-concern__label hm-m"><b>Calm &amp; Soothe</b><span>View product</span></span></a>
+						<div class="hm-concern__body hm-pc">
+							<h3 class="hm-concern__title">Calm &amp; Soothe</h3>
+							<p class="hm-concern__text">Calming care for sensitive skin</p>
+							<p class="hm-concern__product">Centella Asiatica Calming Toner</p>
+							<a class="hm-btn-sm" href="shop.html" data-concern-link>VIEW PRODUCT</a>
+						</div>
+					</li>
+					<li class="hm-concern__item" data-concern="Pepsolution Hydra Ampoule">
+						<a class="hm-concern__media" href="shop.html" data-concern-link><img src="img/wha/home/concern-hydra.jpg" alt="Pepsolution Hydra Ampoule with water drops" width="800" height="800" loading="lazy">
+							<span class="hm-concern__label hm-m"><b>Deep Hydration</b><span>View product</span></span></a>
+						<div class="hm-concern__body hm-pc">
+							<h3 class="hm-concern__title">Deep Hydration</h3>
+							<p class="hm-concern__text">Moisture care for dry skin</p>
+							<p class="hm-concern__product">Pepsolution Hydra Ampoule</p>
+							<a class="hm-btn-sm" href="shop.html" data-concern-link>VIEW PRODUCT</a>
+						</div>
+					</li>
+					<li class="hm-concern__item" data-concern="PDRN Radiant Regeneration Cream">
+						<a class="hm-concern__media" href="shop.html" data-concern-link><img src="img/wha/home/concern-regen.jpg" alt="PDRN Radiant Regeneration Cream with its texture" width="1122" height="1402" loading="lazy">
+							<span class="hm-concern__label hm-m"><b>Firming Care</b><span>View product</span></span></a>
+						<div class="hm-concern__body hm-pc">
+							<h3 class="hm-concern__title">Firming Care</h3>
+							<p class="hm-concern__text">Firming care for tired-looking skin</p>
+							<p class="hm-concern__product">PDRN Radiant Regeneration Cream</p>
+							<a class="hm-btn-sm" href="shop.html" data-concern-link>VIEW PRODUCT</a>
+						</div>
+					</li>
+					<li class="hm-concern__item" data-concern="Moisture Suncream SPF50+ PA++++">
+						<a class="hm-concern__media" href="shop.html" data-concern-link><img src="img/wha/home/concern-sun.jpg" alt="WHA' YUNSUL sun care on a glass block" width="1000" height="1000" loading="lazy">
+							<span class="hm-concern__label hm-m"><b>Daily Sun Care</b><span>View product</span></span></a>
+						<div class="hm-concern__body hm-pc">
+							<h3 class="hm-concern__title">Daily Sun Care</h3>
+							<p class="hm-concern__text">Daily UV protection, SPF50+ PA++++</p>
+							<p class="hm-concern__product">Moisture Suncream SPF50+ PA++++</p>
+							<a class="hm-btn-sm" href="shop.html" data-concern-link>VIEW PRODUCT</a>
+						</div>
+					</li>
 				</ul>
 			</div>
 		</section>
 
-		<!-- ⑨ 뉴스레터 (구독 : js/common.js 의 [data-newsletter] → POST /api/subscriber) -->
-		<section class="h-news">
-			<form class="h-wrap h-news__inner" data-newsletter>
-				<div>
-					<!-- 할인율은 서버 환영 쿠폰 값 (GET /api/coupon/welcome, WBS 4.3.4). 쿠폰이 꺼져 있으면 js/common.js 가 문구를 바꾼다 -->
-					<h2 class="h-news__title" data-news-title>Get 10% off your first order</h2>
-					<p class="h-text">Sign up for new launches and restocks.</p>
-				</div>
-				<div class="h-news__form">
-					<label class="h-news__label h-m" for="home-news-email">Email address</label>
-					<input class="h-news__input" id="home-news-email" type="email" name="email" placeholder="Email address" autocomplete="email" required>
-					<button class="h-btn h-btn--fill h-news__btn" type="submit">Sign up</button>
-				</div>
-			</form>
+		<!-- ⑤ Brand Story 배너 (피그마 BRAND STORY · site_main03). "GLOBALLY-F[…]" 는 레이아웃 PDF 에서 잘린 문구 그대로 (WBS 5.1.3) -->
+		<section class="hm-brand" aria-labelledby="hm-brand-title">
+			<div class="hm-brand__media"><img src="img/wha/home/brand-story.jpg" alt="Three stacked WHA' YUNSUL cream jars" width="2000" height="1333" loading="lazy"></div>
+			<div class="hm-brand__body">
+				<p class="hm-eyebrow">BRAND STORY</p>
+				<h2 class="hm-brand__title" id="hm-brand-title">Nature Meets Technology</h2>
+				<p class="hm-brand__text"><span class="hm-pc">We combine ingredients from nature, like centella and salmon-derived PDRN, with Korean formulation technology. Our Calming Toner contains 90,000 ppm of centella extract, and our PDRN Ampoule contains 10,000 ppm of PDRN.</span><span class="hm-m">We combine ingredients from nature with Korean formulation technology.</span></p>
+				<ul class="hm-brand__badges hm-pc">
+					<li>GLOBALLY-F[…]</li>
+					<li>INGREDIENT-CLEAN</li>
+					<li>BRAND-DRIVEN</li>
+					<li>AUTHENTICITY GUARANTEED</li>
+				</ul>
+				<a class="hm-btn-sm hm-btn-sm--white" href="our-story.html">DISCOVER OUR STORY</a>
+			</div>
+		</section>
+
+		<!-- ⑥ 브랜드 신뢰 4개 항목 (피그마 Brand Trust) -->
+		<section class="hm-trust" aria-label="Why WHA' YUNSUL">
+			<ol class="hm-wrap hm-trust__list">
+				<li><span class="hm-trust__no hm-pc">01</span><h3>Considered Ingredients</h3><p>Key ingredients are chosen for each skin concern.</p></li>
+				<li><span class="hm-trust__no hm-pc">02</span><h3>Functional Product Design</h3><p>Formulas that balance results with a comfortable feel.</p></li>
+				<li><span class="hm-trust__no hm-pc">03</span><h3>Refined User Experience</h3><p>Light textures that are easy to use every day.</p></li>
+				<li><span class="hm-trust__no hm-pc">04</span><h3>Clear Product Information</h3><p>Ingredients, benefits and directions on every product page.</p></li>
+			</ol>
 		</section>
 
 	</main>
@@ -361,40 +299,124 @@
 	<script src="assets/default/custom.js"></script>
 	<script>
 /* ============================================================================
-   홈 — 서버 연동
+   홈 — 서버 연동 (피그마 01 HOME, WBS 3.2.1)
 
-   화면 구성은 피그마 기획안 01 HOME (PC) · 01 HOME (Mobile) 그대로 (css/home.css).
-   서버에서 받는 것은 관리자 팝업뿐이다. 뉴스레터 구독은 js/common.js 의 [data-newsletter].
+   GET /api/product/scrollList 한 번으로
+     · Best Sellers : 베스트(bestseller) · 신상품(newarrival) 상품, 베스트 먼저
+     · UGC · 고민별 카드 : 카드에 적힌 상품 이름으로 상품을 찾아 링크 · 사진 · 가격 · 담기를 붙인다
+   를 채운다. 관리자 팝업은 아래 search_popup.
    ============================================================================ */
 
 $(function () {
 	search_popup();
-	search_home_masks();
+	search_home_products();
+	init_hero();
+	init_best_arrows();
 });
 
-/* ── 제품 3종 카드 (WBS 3.2.4) : 카테고리마다 첫 상품과 연결한다 ────────────────
-   GET /api/product/scrollList. 상품이 없거나 못 불러오면 기획안 그대로($[PRICE], Shop 링크) 둔다. */
-function search_home_masks() {
+/* ── Hero 슬라이드 : 5초마다 다음 장, 막대를 누르면 그 장으로 ───────────── */
+function init_hero() {
+	var $imgs = $('.hm-hero__img'), $dots = $('[data-hero-dot]'), at = 0, timer = null;
+	function go(i) {
+		at = (i + $imgs.length) % $imgs.length;
+		$imgs.removeClass('is-on').eq(at).addClass('is-on');
+		$dots.removeClass('is-on').attr('aria-selected', 'false').eq(at).addClass('is-on').attr('aria-selected', 'true');
+	}
+	function play() { clearInterval(timer); timer = setInterval(function () { go(at + 1); }, 5000); }
+	$dots.on('click', function () { go(Number($(this).attr('data-hero-dot'))); play(); });
+	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { play(); }
+}
+
+/* ── Best Sellers ‹ › : 카드 한 장씩 옆으로 ──────────────────────────────── */
+function init_best_arrows() {
+	var $track = $('[data-best-list]');
+	function step(dir) {
+		var $card = $track.children().first();
+		var w = $card.length ? $card.outerWidth(true) + parseFloat($track.css('column-gap') || 0) : 200;
+		$track[0].scrollBy({ left: dir * w, behavior: 'smooth' });
+	}
+	$('[data-best-prev]').on('click', function () { step(-1); });
+	$('[data-best-next]').on('click', function () { step(1); });
+}
+
+function home_norm(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9+]/g, ''); }
+
+function search_home_products() {
 	var _data = new Map();
 	_data.url = '/api/product/scrollList'; _data.type = 'GET';
 	_data.param = { perpage: 60, orderby: 'id', orderway: 'ASC', cursor: null, deleted: false };
 	_data.success = function (list) {
-		(list || []).map(function (p) { return shopCardPrepare(p); });   // 담기용으로 기억해 둔다 (js/common.js)
-		$('[data-home-cate]').each(function () {
-			var cate = $(this).attr('data-home-cate');
-			var p = (list || []).filter(function (x) { return String(x['cate']) === cate; }).sort(function (a, b) { return a.id - b.id; })[0];
-			if (!p) { return; }
-			var href = 'product.html?id=' + encodeURIComponent(p.id);
-			$(this).find('[data-home-link]').attr('href', href);
-			$(this).find('[data-home-price]').text(usd(p['minPrice'] || 0) + (p.range ? '~' : '') + (p['composition'] ? ' \u00b7 ' + p['composition'] : ''));
-			var $add = $(this).find('[data-home-add]');
-			if (p.soldOut) { $add.removeAttr('href').addClass('is-off').text('Sold out'); }
-			else if (p['optId']) { $add.attr('href', '#').on('click', function (e) { e.preventDefault(); listener_card_add(String(p.id)); }); }
-			else { $add.attr('href', href).text('Choose options'); }
-		});
+		list = (list || []).map(function (p) { return shopCardPrepare(p); });   // 담기용으로 기억해 둔다 (js/common.js)
+		var byTitle = {};
+		list.forEach(function (p) { byTitle[home_norm(p['title'])] = p; });
+		render_best(list);
+		render_ugc(byTitle);
+		render_concern(byTitle);
 	};
 	_data.error = function () { };
 	func_ajax(_data);
+}
+
+/* 담기 버튼 : 옵션이 하나면 바로 담고(미니카트), 여럿이면 상세 화면으로 */
+function home_add_button($btn, p) {
+	var href = 'product.html?id=' + encodeURIComponent(p.id);
+	if (p.soldOut) { $btn.prop('disabled', true).text('Sold out'); return; }
+	$btn.on('click', function () { if (p['optId']) { listener_card_add(String(p.id)); } else { location.href = href; } });
+}
+
+function home_price(p) { return usd(p['minPrice'] || 0) + (p.range ? '~' : ''); }
+
+function render_best(list) {
+	var best = list.filter(function (p) { return p['bestseller'] || p['newarrival']; })
+		.sort(function (a, b) { return (b['bestseller'] ? 1 : 0) - (a['bestseller'] ? 1 : 0) || a.id - b.id; });
+	var $ul = $('[data-best-list]').empty();
+	best.forEach(function (p) {
+		var href = 'product.html?id=' + encodeURIComponent(p.id);
+		var $btn = $('<button type="button" class="hm-card__add">').text('Add to Cart');
+		home_add_button($btn, p);
+		$ul.append($('<li class="hm-card">')
+			.append($('<a class="hm-card__media">').attr('href', href)
+				.append($('<img>').attr({ src: p['img'] || 'data:,', alt: '', width: 600, height: 600, loading: 'lazy' }))
+				.append($('<span class="hm-badge">').text(p['bestseller'] ? 'BEST' : 'NEW')))
+			.append($('<a class="hm-card__name">').attr('href', href).text(p['title']))
+			.append($('<p class="hm-card__price">').text(home_price(p) + (p['composition'] ? ' \u00b7 ' + p['composition'] : '')))
+			.append($btn));
+	});
+	$('.hm-best').prop('hidden', best.length === 0);
+}
+
+function render_ugc(byTitle) {
+	$('[data-ugc]').each(function () {
+		var $card = $(this), p = byTitle[home_norm($card.attr('data-ugc'))];
+		$card.find('.hm-ugc__foot').remove();
+		var $media = $card.find('[data-ugc-link]');
+		$media.find('.hm-badge, .hm-ugc__play').remove();
+		$media.append($('<span class="hm-badge">').text('[\u221200%]'))
+			.append($('<span class="hm-ugc__play" aria-hidden="true">').append($('<img>').attr({ src: 'img/wha/icon-play.svg', alt: '', width: 22, height: 22 })));
+		var $foot = $('<div class="hm-ugc__foot">');
+		var $info = $('<div class="hm-ugc__info">').append($('<p class="hm-ugc__name">').text($card.attr('data-ugc')));
+		var $price = $('<p class="hm-ugc__price">').append($('<b>').text('$[00.00]'));
+		var $btn = $('<button type="button" class="hm-ugc__add">').text('ADD TO CART');
+		var $thumb = $('<span class="hm-ugc__thumb">');
+		if (p) {
+			var href = 'product.html?id=' + encodeURIComponent(p.id);
+			$media.attr('href', href);
+			$thumb = $('<a class="hm-ugc__thumb">').attr('href', href).append($('<img>').attr({ src: p['img'] || 'data:,', alt: '', width: 56, height: 56, loading: 'lazy' }));
+			$price.append(' ').append($('<s>').text(home_price(p)));
+			home_add_button($btn, p);
+		} else {
+			$btn.prop('disabled', true);
+		}
+		$foot.append($('<div class="hm-ugc__row">').append($thumb).append($info.append($price))).append($btn);
+		$card.append($foot);
+	});
+}
+
+function render_concern(byTitle) {
+	$('[data-concern]').each(function () {
+		var p = byTitle[home_norm($(this).attr('data-concern'))];
+		if (p) { $(this).find('[data-concern-link]').attr('href', 'product.html?id=' + encodeURIComponent(p.id)); }
+	});
 }
 
 /* ============================================================================
