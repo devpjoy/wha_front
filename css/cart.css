@@ -273,7 +273,7 @@
  * 모바일 시안이 없어 요약을 위로 올리고 세로로 쌓는다.
  * ================================================================= */
 .co-top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding-inline: 20px; border-bottom: 1px solid #e5e5e5; }
-.co-top__logo { display: block; width: 102px; line-height: 0; }
+.co-top__logo { display: block; width: 72px; line-height: 0; }
 .co-top__logo img { display: block; width: 100%; height: auto; }
 .co-top__back { font-size: 14px; color: var(--ink); }
 .co-top__back:hover { text-decoration: underline; }
@@ -348,7 +348,7 @@
 
 @media (min-width: 900px) {
 	.co-top { height: 68px; padding-inline: 40px; }
-	.co-top__logo { width: 130px; }
+	.co-top__logo { width: 96px; }
 	.co { grid-template-columns: minmax(0, 694px) minmax(0, 442px); justify-content: space-between; gap: 64px; padding-block: 48px 96px; }
 	.co-title { font-size: 22px; }
 	.co-title--gap { margin-block-start: 44px; }

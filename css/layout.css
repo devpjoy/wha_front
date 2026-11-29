@@ -44,10 +44,10 @@
 }
 @media (min-width: 900px) { .header__inner { min-height: 104px; padding-inline: 40px 52px; } }
 
-/* amocosplus 워드마크 (img/amocosplus/logo-black.png, 500×108 · 여백 없음). 모바일 102×22 가운데, PC 130×28 왼쪽 */
-.header__logo { position: absolute; left: 50%; transform: translateX(-50%); display: block; width: 102px; line-height: 0; }
+/* WHA' YUNSUL 로고 (img/wha/logo-black.png, 425×142 = 3:1, 피그마 Assets). 피그마 헤더 : 모바일 72×24 · PC 102×34 */
+.header__logo { position: absolute; left: 50%; transform: translateX(-50%); display: block; width: 72px; line-height: 0; }
 .header__logo img { display: block; width: 100%; height: auto; }
-@media (min-width: 900px) { .header__logo { position: static; transform: none; width: 130px; } }
+@media (min-width: 900px) { .header__logo { position: static; transform: none; width: 102px; } }
 
 .header__menu { margin-inline-start: 0; }
 @media (min-width: 900px) { .header .header__menu { display: none; } }   /* .icon-btn 보다 뒤에 정의돼도 이기게 */
@@ -136,7 +136,7 @@
 	padding-inline: 20px 22px;   /* 닫기 아이콘 22 를 40 버튼에 넣어 오른쪽 31 (시안) */
 	border-bottom: 1px solid var(--border);
 }
-.drawer__logo { display: block; width: 102px; line-height: 0; }
+.drawer__logo { display: block; width: 72px; line-height: 0; }
 .drawer__logo img { width: 100%; height: auto; }
 .drawer__close { margin-inline-end: -9px; }
 
@@ -207,11 +207,11 @@
 	}
 }
 
-.footer__logo { display: block; width: 102px; line-height: 0; }
+.footer__logo { display: block; width: 72px; line-height: 0; }
 .footer__logo img { display: block; width: 100%; height: auto; }
 .footer__tagline { display: none; margin: 12px 0 0; font-size: 13px; line-height: 22.8px; }
 @media (min-width: 900px) {
-	.footer__logo { width: 120px; }
+	.footer__logo { width: 90px; }
 	.footer__tagline { display: block; }
 }
 
