@@ -85,6 +85,7 @@ $(function () {
 	$(document).on('click', '[data-remove]', function () { remove_item($(this).closest('.cp-item').data('item-id')); });
 	$(document).on('click', '[data-also-add]', function () { listener_card_add($(this).attr('data-also-add')); setTimeout(render_cart, 600); });
 	$(document).on('click', '[data-checkout-link]', function (e) { if ($(this).hasClass('is-disabled')) { e.preventDefault(); } });
+	$(document).on('wha:shipping', render_summary);   // 서버 배송비 정책을 받으면 다시 계산
 });
 
 function load_products(done) {

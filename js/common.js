@@ -615,8 +615,27 @@ function listener_toggle_productlike(obj_id) {
    ※ 실제 결제 금액은 서버가 정한다 (PaymentServiceimpl.checkoutPurchase, application.yaml 의 app.shipping).
      여기 값은 화면에 미리 보여주기 위한 사본이라, 정책을 바꾸면 두 곳을 함께 바꿔야 한다.
    ---------------------------------------------------------------------- */
-const SHIPPING_FEE = 500;          // 센트 ($5.00)
-const FREE_SHIPPING_OVER = 5000;   // 센트 ($50.00)
+var SHIPPING_FEE = 500;            // 센트 ($5.00)  ← 서버 값으로 덮어쓴다 (아래 loadShippingPolicy)
+var FREE_SHIPPING_OVER = 5000;     // 센트 ($50.00)
+
+/* 배송비 정책 (WBS 4.4.2) : 서버 GET /api/shipping/policy 가 정답 (application.yaml app.shipping 하나만 바꾸면 된다).
+   이번 방문 동안은 sessionStorage 에 두고 바로 쓰고, 서버 값이 다르면 띠배너 · 미니카트 · 장바구니를 다시 그린다 ('wha:shipping' 이벤트) */
+(function () {
+	try { var c = JSON.parse(sessionStorage.getItem('wha.shipping') || 'null'); if (c && c.fee != null) { SHIPPING_FEE = c.fee; FREE_SHIPPING_OVER = c.freeOver; } } catch (e) { }
+})();
+function loadShippingPolicy() {
+	if (typeof baseUrlForAjax === 'undefined') { return; }
+	$.ajax({ url: baseUrlForAjax + '/api/shipping/policy', type: 'GET', cache: false }).done(function (p) {
+		if (!p || p.fee == null) { return; }
+		var changed = p.fee !== SHIPPING_FEE || p.freeOver !== FREE_SHIPPING_OVER;
+		SHIPPING_FEE = p.fee; FREE_SHIPPING_OVER = p.freeOver;
+		try { sessionStorage.setItem('wha.shipping', JSON.stringify(p)); } catch (e) { }
+		var over = FREE_SHIPPING_OVER / 100;
+		$('[data-free-shipping]').text('$' + (over % 1 ? over.toFixed(2) : over));
+		$('[data-ship-fee]').text(usd(SHIPPING_FEE));
+		if (changed) { $(document).trigger('wha:shipping'); }
+	});
+}
 
 /** 상품 금액에 붙는 배송비 */
 function shippingFor(subtotal) {
@@ -908,6 +927,8 @@ function renderBusinessInfo() {
 $(function () {
 	initHeader();
 	initMiniCart();
+	loadShippingPolicy();
+	$(document).on('wha:shipping', function () { if (!$('#minicart').prop('hidden')) { miniCartRender(); } });
 	TMM.categories(renderCategoryMenus);
 	initAnalytics();
 	renderBusinessInfo();
