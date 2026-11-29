@@ -364,7 +364,7 @@ function home_add_button($btn, p) {
 	$btn.on('click', function () { listener_card_add(String(p.id)); });   // 옵션이 여럿이면 첫 옵션 (common.js)
 }
 
-function home_price(p) { return usd(p['minPrice'] || 0) + (p.range ? '~' : ''); }
+function home_price(p) { return usd(p['minPrice'] || 0); }   // 피그마 카드 : 기본 옵션 가격 (Duo · Set 은 상세에서)
 
 function render_best(list) {
 	var best = list.filter(function (p) { return p['bestseller'] || p['newarrival']; })

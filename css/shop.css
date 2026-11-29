@@ -98,3 +98,10 @@
 	font-size: 14px; font-weight: 500; letter-spacing: 1.4px; color: var(--ink); cursor: pointer;
 }
 .sp-more[hidden] { display: none; }
+
+/* 태블릿 768 ~ 899 : 상품 그리드 3열 (피그마 사이즈 스펙, WBS 3.2.11) */
+@media (min-width: 768px) and (max-width: 899px) {
+	.sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 16px; }
+	.pd-pairs .sp-card:nth-child(3), .cp-also .sp-card:nth-child(3) { display: flex; }
+	.sp-tabs { margin-inline: calc(var(--page-margin) * -1); padding-inline: var(--page-margin); }
+}

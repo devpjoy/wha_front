@@ -7,7 +7,7 @@
 
 .home { color: var(--ink); }
 
-.hm-wrap { width: min(var(--content-width), 100% - 40px); margin-inline: auto; }
+.hm-wrap { width: min(var(--content-width), 100% - var(--page-margin) * 2); margin-inline: auto; }   /* 좌우 : 모바일 20 · 태블릿 32 · PC 콘텐츠 1200 */
 
 /* PC 에서만 · 모바일에서만 (요소 고유의 display 는 건드리지 않는다) */
 @media (max-width: 899px) { .hm-pc { display: none !important; } }
@@ -234,4 +234,16 @@
 	.hm-trust__list li { padding: 24px 6px 0 0; }
 	.hm-trust__list h3 { margin-top: 17px; font-size: 17px; line-height: 23.8px; }
 	.hm-trust__list p { margin-top: 14px; font-size: 14px; line-height: 22.4px; }
+}
+
+/* ---- 태블릿 768 ~ 899 (피그마 사이즈 스펙 : 콘텐츠 704 · 좌우 32 · 상품 그리드 3열 · Hero 1단) WBS 3.2.11 ---- */
+@media (min-width: 768px) and (max-width: 899px) {
+	.hm-hero__slides { height: 520px; }
+	.hm-hero__inner { padding-block: 40px 48px; }
+	.hm-hero__btns { grid-template-columns: 1fr 1fr; }
+	.hm-ugc__list { margin-inline: calc(var(--page-margin) * -1); padding-inline: var(--page-margin); }
+	.hm-best__track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.hm-best__track > :nth-child(n+5) { display: flex; }
+	.hm-best__track > :nth-child(n+7) { display: none; }   /* 3열 두 줄 = 6개 */
+	.hm-concern__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

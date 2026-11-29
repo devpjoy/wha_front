@@ -83,7 +83,7 @@
    ?category=skin-care 는 하위(Toners · Ampoules …) 상품까지, ?category=toners 는 그 하위만.
    ?sort=best 는 베스트셀러만 (헤더 Best Sellers 메뉴), ?concern= 은 고민 분류 (상품의 concerns).
    ============================================================================ */
-var SHOP_MAX = 200, PAGE_PC = 12, PAGE_M = 8;
+var SHOP_MAX = 200, PAGE_PC = 12, PAGE_M = window.innerWidth >= 768 ? 9 : 8;   // 태블릿 3열 × 3줄 · 모바일 2열 × 4줄
 var CONCERN_TITLE = { 'calm-soothe': 'Calm & Soothe', 'deep-hydration': 'Deep Hydration', 'firming-care': 'Firming Care', 'daily-sun-care': 'Daily Sun Care' };
 var shopAll = [], shopCates = [], shopCate = null, shopBest = false, shopQ = '', shopPage = 1, shopShown = PAGE_M;
 
@@ -213,7 +213,7 @@ function card(p) {
 	var $media = $('<a class="sp-card__media">').attr('href', href)
 		.append($('<img>').attr({ src: p['img'] || 'data:,', alt: '', width: 600, height: 600, loading: 'lazy' }));
 	if (p['bestseller'] || p['newarrival']) { $media.append($('<span class="hm-badge">').text(p['bestseller'] ? 'BEST' : 'NEW')); }
-	var price = usd(p['minPrice'] || 0) + (p.range ? '~' : '') + (p['composition'] ? ' \u00b7 ' + p['composition'] : '');
+	var price = usd(p['minPrice'] || 0) + (p['composition'] ? ' \u00b7 ' + p['composition'] : '');
 	var $btn = $('<button type="button" class="sp-card__add">').attr('data-add', String(p.id)).text(p.soldOut ? 'Sold out' : 'Add to Cart').prop('disabled', !!p.soldOut);
 	return $('<li class="sp-card">').append($media)
 		.append($('<a class="sp-card__name">').attr('href', href).text(p['title']))
