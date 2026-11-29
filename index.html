@@ -361,7 +361,7 @@ function search_home_products() {
 function home_add_button($btn, p) {
 	var href = 'product.html?id=' + encodeURIComponent(p.id);
 	if (p.soldOut) { $btn.prop('disabled', true).text('Sold out'); return; }
-	$btn.on('click', function () { if (p['optId']) { listener_card_add(String(p.id)); } else { location.href = href; } });
+	$btn.on('click', function () { listener_card_add(String(p.id)); });   // 옵션이 여럿이면 첫 옵션 (common.js)
 }
 
 function home_price(p) { return usd(p['minPrice'] || 0) + (p.range ? '~' : ''); }

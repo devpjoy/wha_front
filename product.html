@@ -21,7 +21,9 @@
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
 	<!-- 제목 · 본문 · 버튼 · .h-wrap 은 첫 화면(home.css)과 같이 쓴다 -->
 	<link rel="stylesheet" href="css/home.css?v=20261118">
-	<link rel="stylesheet" href="css/product.css?v=20261120">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
+	<link rel="stylesheet" href="css/shop.css?v=20261130">
+	<link rel="stylesheet" href="css/product.css?v=20261130">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
@@ -30,172 +32,142 @@
 <th:block th:replace="~{component/header}" />
 
 <!-- 상품 상세 (피그마 05 SHOP-PDP 상품상세 (PC) · 05 SHOP-PDP (Mobile)) -->
-<main class="home pdp" data-tone="soft">
+<!-- 상품 상세 (피그마 05 SHOP-PDP (PC) · 05 SHOP-PDP (Mobile), WBS 3.2.4). 모양은 css/product.css (+ main.css · shop.css 의 공용 부품)
+     문구 · 사진은 관리자 상품 편집에서 상품마다 넣는다 (WBS 4.1.1). 비어 있는 영역은 나오지 않는다. -->
+<main class="pd" data-pd>
 
-	<!-- ① 경로 -->
-	<nav class="h-wrap pdp-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span data-crumb-title></span></nav>
-
-	<!-- ② 사진 · 구매 -->
-	<article class="h-wrap pdp-top" data-product>
-		<div class="pdp-gallery">
-			<div class="pdp-gallery__main"><img data-main-image src="" alt="" width="1000" height="1318" fetchpriority="high"></div>
-			<!-- 상세 사진 (productimg cate 100). 두 장 이상일 때만 아래 작은 사진 목록을 보인다 -->
-			<ul class="pdp-gallery__thumbs" data-thumbs hidden></ul>
+	<!-- ① 사진 · 정보 · 옵션 -->
+	<section class="hm-wrap pd-top">
+		<div class="pd-gallery">
+			<ul class="pd-thumbs" data-thumbs hidden></ul>
+			<div class="pd-main" data-main>
+				<img data-main-image src="data:," alt="" width="1000" height="1000" fetchpriority="high">
+			</div>
+			<div class="pd-dots" data-dots hidden></div>
 		</div>
 
-		<div class="pdp-info">
-			<p class="pdp-info__eyebrow" data-eyebrow hidden></p>
-			<h1 class="pdp-info__title product__title">&nbsp;</h1>
-			<p class="pdp-info__comp" data-comp hidden></p>
-			<p class="pdp-price"><s class="pdp-price__origin" data-origin hidden></s> <span class="pdp-price__now" data-price>&nbsp;</span></p>
-			<p class="pdp-info__lead" data-intro hidden></p>
-			<p class="notice notice--error" data-ended hidden>This product is no longer available.</p>
+		<div class="pd-info">
+			<p class="pd-crumb hm-pc"><a href="index.html">Home</a><span data-crumb></span></p>
+			<p class="pd-ended" data-ended hidden>This product is no longer available.</p>
+			<div class="pd-badges"><span class="hm-badge pd-badge" data-badge hidden></span><span class="pd-func hm-pc" data-func hidden></span></div>
+			<h1 class="pd-title" data-title></h1>
+			<p class="pd-intro pd-intro--pc hm-pc" data-intro hidden></p>
+			<p class="pd-stars"><a href="#reviews"><span data-stars>☆☆☆☆☆</span> <span data-rating>0.0</span> · <span data-review-count>0</span> reviews</a></p>
+			<p class="pd-price" data-price>&mdash;</p>
+			<p class="pd-intro pd-intro--m hm-m" data-intro hidden></p>
 
-			<!-- 고민별 마스크 바꾸기 : 카테고리별 첫 상품으로 이동 -->
-			<div class="pdp-concern" data-concern hidden>
-				<p class="pdp-label">Skin concern</p>
-				<div class="pdp-concern__list" data-concern-list></div>
+			<div class="pd-goodfor" data-goodfor hidden>
+				<p class="pd-label hm-pc">Good for</p>
+				<ul class="pd-chips" data-goodfor-list></ul>
 			</div>
 
-			<!-- 옵션 : 이 상품의 옵션 + Trio Set (WBS 4.1.3). 세트를 고르면 세트 상품이 담긴다 -->
-			<div class="pdp-options" data-options hidden>
-				<div class="pdp-options__list" data-option-list></div>
-			</div>
-
-			<!-- 재고 임박 : 고른 옵션의 재고가 10개 이하일 때만 -->
-			<p class="pdp-stock" data-stock hidden>Only <span data-stock-left></span> left in stock.</p>
-
-			<form class="pdp-buyrow" data-add-to-cart>
-				<input type="hidden" name="productId" value="">
-				<span class="pdp-label pdp-label--qty">Quantity</span>
-				<div class="pdp-qty">
-					<button type="button" data-qty="-1" aria-label="Decrease quantity">&minus;</button>
-					<input type="number" name="quantity" value="1" min="1" step="1" aria-label="Quantity">
-					<button type="button" data-qty="1" aria-label="Increase quantity">+</button>
+			<form class="pd-buy" data-add-to-cart novalidate>
+				<div data-options hidden>
+					<p class="pd-label" data-size-label>Size</p>
+					<div class="pd-opts" data-option-list role="radiogroup" aria-label="Choose an option"></div>
 				</div>
-				<div class="pdp-actions">
-					<button class="h-btn h-btn--fill product__add" type="submit">Add to Cart</button>
-					<!-- 바로 구매 : 장바구니를 거치지 않고 이 상품만 주문서로 (common.js 의 buyNowSet) -->
-					<button class="h-btn h-btn--line" type="button" data-buy-now>Buy Now</button>
+				<p class="pd-stock" data-stock hidden>Only <span data-stock-left></span> left</p>
+				<div class="pd-row hm-pc">
+					<div class="pd-qty">
+						<button type="button" data-qty="-1" aria-label="Decrease quantity">&minus;</button>
+						<input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+						<button type="button" data-qty="1" aria-label="Increase quantity">+</button>
+					</div>
+					<button type="submit" class="pd-add" data-add>ADD TO CART</button>
 				</div>
+				<div class="pd-row hm-pc">
+					<button type="button" class="pd-buynow" data-buy-now>BUY NOW</button>
+					<button type="button" class="pd-like" data-like aria-pressed="false" aria-label="Add to wishlist"><img src="img/wha/icon-heart.svg" alt="" width="22" height="22"></button>
+				</div>
+				<p class="pd-ship hm-pc">Free shipping on orders over <span data-free-shipping>$[XX]</span> · Ships from Korea in [0–0] business days</p>
 			</form>
-
-			<ul class="pdp-badges">
-				<li>Clinically tested</li>
-				<li>Irritation tested</li>
-				<li>Made in Korea</li>
-			</ul>
-
-			<div class="pdp-acc">
-				<details open data-acc-details><summary>Details</summary><div class="pdp-acc__body" data-desc></div></details>
-				<details><summary>How to Use</summary><div class="pdp-acc__body">
-					<p>1. After cleansing and toner, take the mask out of the pouch.</p>
-					<p>2. Peel off the film. Press the top and bottom halves onto your face.</p>
-					<p>3. Take it off once the sheet goes see-through, then pat in what's left.</p>
-					<p>Sensitive skin? Start with 20 to 40 minutes. For a deeper treatment, leave it on longer or overnight.</p>
-				</div></details>
-				<details data-acc-ingredients hidden><summary>Ingredients</summary><div class="pdp-acc__body" data-ingredients></div></details>
-				<details><summary>Shipping &amp; Returns</summary><div class="pdp-acc__body">
-					<p>Free shipping on orders over <span data-free-shipping>$50</span>. Orders ship from Korea.</p>
-					<p>Returns are accepted within 14 days of delivery for unopened items. See the <a href="shopping-guide.html">shopping guide</a> for details.</p>
-				</div></details>
-			</div>
-		</div>
-	</article>
-
-	<!-- ③ 핵심 성분 (상품별, WBS 4.1.4) -->
-	<section class="pdp-inside" data-inside hidden>
-		<div class="h-wrap pdp-split">
-			<div class="pdp-split__body">
-				<p class="h-eyebrow">KEY INGREDIENTS</p>
-				<h2 class="h-title pdp-title">What's inside</h2>
-				<dl class="pdp-inside__list" data-inside-list></dl>
-			</div>
-			<div class="pdp-split__media"><img data-inside-img src="" alt="" width="520" height="834" loading="lazy"></div>
 		</div>
 	</section>
 
-	<!-- ④ 실타래 원리 + 흡수율 -->
-	<section class="pdp-silk">
-		<div class="h-wrap pdp-split">
-			<div class="pdp-split__media pdp-silk__media"><img src="img/wha/home/silk-peel.jpg" alt="Siltarae hydrogel strands flowing out of a deep care mask pouch" width="1120" height="2378" loading="lazy"></div>
-			<div class="pdp-split__body">
-				<p class="h-eyebrow">SILTARAE™ HYDROGEL</p>
-				<h2 class="h-title pdp-title">Take it off when it's clear.</h2>
-				<p class="h-text">The sheet starts out cloudy. As your skin takes in the serum, it turns see-through. That's your cue.</p>
-				<p class="h-text">The thread-like gel stays put on every curve of your face, even when you move.</p>
-				<div class="pdp-silk__stat" data-absorption-box hidden><b data-absorption></b><span>Higher absorption*</span></div>
+	<!-- ② Key Ingredients (Warm Ivory · 사진 560 × 620 왼쪽) -->
+	<section class="pd-ingr" data-ingr hidden>
+		<div class="hm-wrap pd-split">
+			<div class="pd-split__media"><img data-ingr-img src="data:," alt="" loading="lazy"></div>
+			<div class="pd-split__body">
+				<p class="hm-eyebrow">INGREDIENTS</p>
+				<h2 class="hm-title">Key Ingredients</h2>
+				<ul class="pd-ingr__list" data-ingr-list></ul>
 			</div>
 		</div>
 	</section>
 
-	<!-- ⑤ 임상 결과 (상품별, WBS 4.1.4) -->
-	<section class="pdp-clinical" data-clinical hidden>
-		<div class="h-wrap">
-			<p class="h-eyebrow">CLINICAL RESULTS</p>
-			<h2 class="h-title pdp-title">What the tests showed</h2>
-			<ul class="pdp-clinical__grid" data-clinical-list></ul>
-			<p class="pdp-clinical__note" data-clinical-note hidden></p>
-		</div>
-	</section>
-
-	<!-- ⑥ 사용법 (공통) -->
-	<section class="pdp-howto">
-		<div class="h-wrap">
-			<div class="pdp-howto__head">
-				<div>
-					<p class="h-eyebrow">HOW TO USE</p>
-					<h2 class="h-title pdp-title">Three steps, about an hour.</h2>
-				</div>
-				<ul class="pdp-howto__time">
-					<li><b>20–40 min</b><span>Sensitive skin · quick boost</span></li>
-					<li><b>60 min – overnight</b><span>Intensive care</span></li>
-				</ul>
+	<!-- ③ Formulation (글 왼쪽 · 사진 560 × 520 오른쪽) -->
+	<section class="pd-form" data-form hidden>
+		<div class="hm-wrap pd-split pd-split--right">
+			<div class="pd-split__body">
+				<p class="hm-eyebrow">FORMULATION</p>
+				<h2 class="hm-title" data-form-title></h2>
+				<div class="pd-form__text" data-form-text></div>
 			</div>
-			<ol class="pdp-howto__list">
-				<li><span class="pdp-howto__media"><img src="img/wha/home/howto-prep.jpg" alt="Taking the mask out of the pouch" width="800" height="1200" loading="lazy"></span><p class="pdp-howto__name">1. Open</p><p class="pdp-howto__text">After cleansing and toner, take the mask out of the pouch.</p></li>
-				<li><span class="pdp-howto__media"><img src="img/wha/home/howto-wear.jpg" alt="Pressing the mask onto the face" width="800" height="1200" loading="lazy"></span><p class="pdp-howto__name">2. Apply</p><p class="pdp-howto__text">Peel off the film. Press the top and bottom halves onto your face.</p></li>
-				<li><span class="pdp-howto__media"><img src="img/wha/home/howto-peel.jpg" alt="Peeling off the clear mask" width="800" height="1200" loading="lazy"></span><p class="pdp-howto__name">3. Wait until it's clear</p><p class="pdp-howto__text">Take it off once the sheet goes see-through, then pat in what's left.</p></li>
-			</ol>
+			<div class="pd-split__media"><img data-form-img src="data:," alt="" loading="lazy"></div>
 		</div>
 	</section>
 
-	<!-- ⑦ 후기 : GET /api/purchasedetail/scrollList (productId, reviewed=true). 후기는 주문한 상품에서 쓴다 -->
-	<section class="pdp-reviews" id="reviews">
-		<div class="h-wrap">
-			<div class="pdp-reviews__head">
-				<h2 class="h-title pdp-title">Customer Reviews <span class="pdp-reviews__count" data-review-summary></span></h2>
-				<a class="h-btn h-btn--line pdp-reviews__write" href="mypage.html?tab=orders">Write a Review</a>
+	<!-- ④ How to Use 3단계 (사진 384 × 340) -->
+	<section class="hm-wrap pd-howto" data-howto hidden>
+		<p class="hm-eyebrow hm-pc">HOW TO USE</p>
+		<h2 class="hm-title">How to Use</h2>
+		<ol class="pd-howto__list" data-howto-list></ol>
+	</section>
+
+	<!-- ⑤ 펼침 : 전성분 · 사용법 · 배송 (+ 모바일 리뷰) -->
+	<section class="hm-wrap pd-acc">
+		<details class="pd-acc__item">
+			<summary>Full ingredients (INCI)</summary>
+			<div class="pd-acc__body" data-inci></div>
+		</details>
+		<details class="pd-acc__item">
+			<summary>How to use &amp; precautions</summary>
+			<div class="pd-acc__body" data-precautions></div>
+		</details>
+		<details class="pd-acc__item">
+			<summary>Shipping &amp; returns</summary>
+			<div class="pd-acc__body">
+				<p>Free shipping on orders over <span data-free-shipping>$[XX]</span>. Orders ship from Korea in [0–0] business days with tracking.</p>
+				<p>Unopened items can be returned within 14 days of delivery. See our <a href="terms.html#shipping">shipping</a> and <a href="terms.html#returns">returns</a> policy.</p>
 			</div>
-			<div class="pdp-reviews__box">
-				<ul class="pdp-reviews__list" data-reviews></ul>
-				<div class="pdp-reviews__empty" data-reviews-empty hidden>
-					<p class="pdp-reviews__empty-title">No reviews yet</p>
-					<p>Tried it? Tell us how it went.</p>
-				</div>
+		</details>
+		<details class="pd-acc__item hm-m">
+			<summary><span>Reviews (<span data-review-count>0</span>)</span></summary>
+			<div class="pd-acc__body"><ul class="pd-reviews__list" data-reviews-m></ul><p class="pd-reviews__empty" data-reviews-empty-m>No reviews yet.</p>
+				<a class="pd-reviews__write-m" href="mypage.html?tab=orders">Write a review</a></div>
+		</details>
+	</section>
+
+	<!-- ⑥ 리뷰 (자체 리뷰 : GET /api/purchasedetail/scrollList, reviewed=true. 주문한 상품에서 쓴다) -->
+	<section class="hm-wrap pd-reviews hm-pc" id="reviews">
+		<div class="pd-reviews__head">
+			<div>
+				<p class="hm-eyebrow">REVIEWS</p>
+				<h2 class="hm-title"><span data-rating>0.0</span> out of 5</h2>
 			</div>
-			<div class="pdp-reviews__more"><button class="h-btn h-btn--line" type="button" data-reviews-more hidden>Load more reviews</button></div>
+			<a class="hm-btn hm-btn--line pd-reviews__write" href="mypage.html?tab=orders">WRITE A REVIEW</a>
+		</div>
+		<div class="pd-reviews__box">
+			<ul class="pd-reviews__list" data-reviews></ul>
+			<p class="pd-reviews__empty" data-reviews-empty>No reviews yet. Tried it? Tell us how it went.</p>
+		</div>
+		<button class="hm-btn hm-btn--line pd-reviews__more" type="button" data-reviews-more hidden>LOAD MORE REVIEWS</button>
+	</section>
+
+	<!-- ⑦ Pairs well with (Soft White · 4개, 모바일 2개) -->
+	<section class="pd-pairs" data-pairs hidden>
+		<div class="hm-wrap">
+			<h2 class="hm-title">Pairs well with</h2>
+			<ul class="sp-grid pd-pairs__list" data-pairs-list></ul>
 		</div>
 	</section>
 
-	<!-- ⑧ 함께 보면 좋은 상품 : 이 상품을 뺀 나머지 (최대 3개) -->
-	<section class="pdp-also" data-also hidden>
-		<div class="h-wrap">
-			<h2 class="h-title pdp-title">You might also like</h2>
-			<ul class="pdp-also__list" data-also-list></ul>
-		</div>
-	</section>
-
-	<!-- ⑨ 다른 고민의 마스크 두 가지 -->
-	<section class="pdp-cross" data-cross hidden>
-		<div class="h-wrap pdp-cross__list" data-cross-list></div>
-	</section>
-
-	<!-- 모바일 아래 고정 담기 버튼 (피그마 05 SHOP-PDP (Mobile) sticky buy bar). 위 양식(옵션 · 수량)을 그대로 담는다 -->
-	<div class="pdp-sticky" data-sticky>
-		<button class="h-btn h-btn--fill pdp-sticky__btn" type="button" data-sticky-add>Add to Cart<span data-sticky-price></span></button>
+	<!-- 모바일 아래 고정 바 (피그마 : ♡ + ADD TO CART · $24.51) -->
+	<div class="pd-sticky hm-m">
+		<button type="button" class="pd-like pd-like--sticky" data-like aria-pressed="false" aria-label="Add to wishlist"><img src="img/wha/icon-heart.svg" alt="" width="22" height="22"></button>
+		<button type="button" class="pd-add pd-add--sticky" data-sticky-add>ADD TO CART<span data-sticky-price></span></button>
 	</div>
-
 </main>
 
 <th:block th:replace="~{component/footer}" />
@@ -203,383 +175,298 @@
 <script src="assets/default/custom.js"></script>
 <script>
 /* ============================================================================
-   상품 상세 (WBS 3.2.4) · 단품/세트 선택 (WBS 4.1.3) · 상품별 성분 · 임상 결과 (WBS 4.1.4)
+   상품 상세 (WBS 3.2.4) · 상품 정보 항목 (WBS 4.1.1) · 옵션 (WBS 4.1.4) · 추천 (WBS 4.1.5)
 
    주소의 ?id= 가 상품 번호다.
-     GET /api/product                     상품 (상세 · 성분 · 임상 결과 · 별점)
-     GET /api/productopt/scrollList       옵션 (가격 · 재고)
-     GET /api/productimg/scrollList       cate 100 상세 사진 (아래 작은 사진)
-     GET /api/product/scrollList          다른 상품 (고민별 전환 · Trio Set 옵션 · 함께 보면 좋은 상품)
-     GET /api/purchasedetail/scrollList   후기
-   관리자 입력칸 중 "줄마다 하나씩" 쓰는 칸(핵심 성분 · 임상 결과)은 "이름 | 설명" 으로 나눈다.
+     GET /api/product                 상품 (기능성 배지 eyebrow · 소개 intro · goodfor · keyingredients · formulation · howto · ingredients · precautions · pairs)
+     GET /api/productopt/scrollList   옵션. 이름 "30 ml × 2 | Duo" = 굵은 줄 | 작은 줄, 할인 전 가격이 있으면 SAVE %
+     GET /api/productimg/scrollList   사진 cate 100 상세(갤러리) · 200 사용법 · 300 성분 · 400 제형
+     GET /api/purchasedetail/scrollList  후기 (reviewed=true)
+     GET /api/product/scrollList      Pairs well with (pairs 번호, 비우면 같은 고민 상품) · 카테고리 경로
    ============================================================================ */
-
-var productId = null;
-var productData = null;   // 이 상품
-var productOpts = [];     // 이 상품의 옵션 (+ Trio Set 옵션)
-var otherProducts = [];   // 판매 중인 전체 상품
-var productEnded = false; // 판매 중지(관리자가 삭제)된 상품
-var LOW_STOCK = 10;
-var SETS_CODE = '400';
-var TONE = { '100': 'pink', '200': 'mint', '300': 'yellow' };   // 카테고리별 바탕색 (기획안 제품 색)
-var TONE_DOT = { '100': '#f2c6cc', '200': '#9fd3cc', '300': '#f1e3a6' };
-// 핵심 성분 옆 사진 · 다른 마스크 카드 사진 (카테고리별, 기획안)
-var INSIDE_IMG = { '100': 'img/wha/home/insta-bubble-pink.jpg', '200': 'img/wha/home/insta-model-5.jpg', '300': 'img/wha/home/insta-splash-yellow.jpg' };
-var LIFE_IMG = { '100': 'img/wha/home/life-collagen.jpg', '200': 'img/wha/home/life-ectoin.jpg', '300': 'img/wha/home/life-niacin.jpg' };
+var productId = null, productData = null, productOpts = [], productEnded = false, LOW_STOCK = 10;
+var gallery = [], galleryAt = 0, howtoImgs = [];
 
 $(function () {
-	productId = new URLSearchParams(location.search).get("id");
-	if (!productId) { location.replace("shop.html"); return; }
-	$('[name="productId"]').val(productId);
+	productId = new URLSearchParams(location.search).get('id');
+	if (!productId) { location.replace('shop.html'); return; }
 	detail_product();
-	search_productimg();
+	search_productopt();
+	search_images();
 	search_review();
+	init_like();
 });
 
 /* "이름 | 설명" 줄 나누기 */
 function pipe_lines(text) {
-	return String(text || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
-		var i = l.indexOf("|");
-		return i < 0 ? { a: l, b: "" } : { a: l.slice(0, i).trim(), b: l.slice(i + 1).trim() };
+	return String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+		var i = l.indexOf('|');
+		return i < 0 ? { a: l, b: '' } : { a: l.slice(0, i).trim(), b: l.slice(i + 1).trim() };
 	});
 }
+function text_lines(text) { return String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean); }
 
-/* ── 검색 노출(SEO) ──────────────────────────────────────────────────────── */
 function apply_seo(d) {
-	var title = d["seotitle"] || ((d["title"] || "Product") + " — WHA' YUNSUL");
-	var desc  = d["seodescription"] || String(d["intro"] || d["content"] || "").replace(/\s+/g, " ").trim().substring(0, 155);
+	var title = d['seotitle'] || ((d['title'] || 'Product') + ' — WHA\' YUNSUL');
+	var desc = d['seodescription'] || String(d['intro'] || d['content'] || '').replace(/\s+/g, ' ').trim().substring(0, 155);
 	document.title = title;
-	if (desc) { $("[data-seo-description], [data-seo-og-description]").attr("content", desc); }
-	$("[data-seo-og-title]").attr("content", title);
-	if (d["img"]) { $("[data-seo-og-image]").attr("content", new URL(d["img"], location.origin).href); }
+	if (desc) { $('[data-seo-description], [data-seo-og-description]').attr('content', desc); }
+	$('[data-seo-og-title]').attr('content', title);
+	if (d['img']) { $('[data-seo-og-image]').attr('content', new URL(d['img'], location.origin).href); }
 }
 
-/* ── ② 상품 정보 : GET /api/product ──────────────────────────────────────── */
+/* ── ① 상품 정보 ─────────────────────────────────────────────────────────── */
 function detail_product() {
-	var _data = new Map();
-	_data.url = "/api/product"; _data.type = "GET"; _data.param = { id: productId };
-	_data.success = function (d) {
+	func_ajax({ url: '/api/product', type: 'GET', param: { id: productId }, success: function (d) {
 		productData = d;
 		apply_seo(d);
-		var cate = String(d["cate"]);
-		$("main.pdp").attr("data-tone", TONE[cate] || "soft");
-		$(".product__title").text(d["title"] || "");
-		$("[data-crumb-title]").text(d["title"] || "");
-		// 소제목 "SILTARAE™ DEEP CARE · FIRMING & ELASTICITY" : 모바일 시안은 고민 부분만 보여서 앞부분을 따로 감싼다 (WBS 6.1.3)
-		var eb = String(d["eyebrow"] || ""), cut = eb.lastIndexOf(" \u00b7 ");
-		$("[data-eyebrow]").empty().append(cut > 0 ? [$('<span class="pdp-info__brand">').text(eb.slice(0, cut + 3)), document.createTextNode(eb.slice(cut + 3))] : document.createTextNode(eb)).prop("hidden", !eb);
-		$("[data-comp]").text(d["compositiondetail"] || "").prop("hidden", !d["compositiondetail"]);
-		$("[data-intro]").text(d["intro"] || "").prop("hidden", !d["intro"]);
-		$("[data-desc]").text(d["content"] || "");
-		$("[data-acc-details]").prop("hidden", !d["content"]);
-		$("[data-ingredients]").text(d["ingredients"] || "");
-		$("[data-acc-ingredients]").prop("hidden", !d["ingredients"]);
+		$('[data-title]').text(d['title'] || '');
+		var badge = d['bestseller'] ? 'BEST' : (d['newarrival'] ? 'NEW' : '');
+		$('[data-badge]').text(badge).prop('hidden', !badge);
+		$('[data-func]').text(d['eyebrow'] || '').prop('hidden', !d['eyebrow']);
+		$('[data-intro]').text(d['intro'] || d['summary'] || '').prop('hidden', !(d['intro'] || d['summary']));
+		var avg = Number(d['avgreviewpoint'] || 0), cnt = Number(d['countreviewcmt'] || 0);
+		$('[data-stars]').text(starsText(avg)); $('[data-rating]').text(avg.toFixed(1)); $('[data-review-count]').text(cnt);
 
-		productEnded = (d["deleted"] === true);
-		if (productEnded) {
-			$("[data-ended]").prop("hidden", false);
-			$(".product__add, [data-buy-now]").prop("disabled", true);
-			$(".product__add").text("No longer available");
-		}
-		$("[data-main-image]").attr("alt", d["title"] || "");
-		if (!galleryReady && d["img"]) { $("[data-main-image]").attr("src", d["img"]); }
-		listener_price(d["minPrice"], d["minOriginprice"]);
-		$("[data-review-summary]").text(Number(d["countreviewcmt"] || 0) > 0 ? "(" + d["countreviewcmt"] + ")" : "");
+		var good = String(d['goodfor'] || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+		$('[data-goodfor-list]').empty().append(good.map(function (g) { return $('<li>').text(g); }));
+		$('[data-goodfor]').prop('hidden', good.length === 0);
 
-		render_inside(d, cate);
-		render_absorption(d);
-		render_clinical(d);
-		search_others();   // 고민별 전환 · Trio Set 옵션 · 함께 보면 좋은 상품 (옵션은 그 다음)
-	};
-	_data.error = function (xhr) { TMM.toast(errorMessage(xhr, "Could not load this product.")); };
-	func_ajax(_data);
+		var ingr = pipe_lines(d['keyingredients']);
+		$('[data-ingr-list]').empty().append(ingr.map(function (r) { return $('<li>').append($('<h3>').text(r.a)).append(r.b ? $('<p>').text(r.b) : null); }));
+		$('[data-ingr]').prop('hidden', ingr.length === 0);
+
+		var form = text_lines(d['formulation']);
+		$('[data-form-title]').text(form[0] || '');
+		$('[data-form-text]').empty().append(form.slice(1).map(function (t) { return $('<p>').text(t); }));
+		$('[data-form]').prop('hidden', form.length === 0);
+
+		render_howto();
+		$('[data-inci]').text(d['ingredients'] || 'The full ingredient list will be added soon.');
+		$('[data-precautions]').text(d['precautions'] || 'For external use only. Stop use and ask a dermatologist if redness, swelling or irritation occurs. Avoid contact with eyes. Keep out of reach of children and away from direct sunlight.');
+
+		productEnded = (d['deleted'] === true);
+		if (productEnded) { $('[data-ended]').prop('hidden', false); $('[data-add], [data-buy-now], [data-sticky-add]').prop('disabled', true); }
+		if (!gallery.length && d['img']) { set_gallery([d['img']]); }
+		$('[data-main-image]').attr('alt', d['title'] || '');
+		render_price();
+		load_related();
+	}, error: function (xhr) { TMM.toast(errorMessage(xhr, 'Could not load this product.')); } });
 }
 
-/* 가격 : 할인 전 가격(판매가보다 클 때만 취소선) + 판매가 */
-function listener_price(price, origin) {
-	if (price == null) { $("[data-price]").text("—"); return; }
-	$("[data-price]").text(usd(price));
-	sticky_price();
-	var hasOrigin = origin != null && Number(origin) > Number(price);
-	$("[data-origin]").text(hasOrigin ? usd(origin) : "").prop("hidden", !hasOrigin);
-}
-
-/* ③ 핵심 성분 */
-function render_inside(d, cate) {
-	var rows = pipe_lines(d["keyingredients"]);
-	var $dl = $("[data-inside-list]").empty();
-	rows.forEach(function (r) { $dl.append($("<div>").append($("<dt>").text(r.a), $("<dd>").text(r.b))); });
-	$("[data-inside-img]").attr({ src: INSIDE_IMG[cate] || "img/wha/home/insta-bubble-pink.jpg", alt: "" });
-	$("[data-inside]").prop("hidden", rows.length === 0);
-}
-/* ④ 흡수율 */
-function render_absorption(d) {
-	$("[data-absorption]").text(d["absorption"] || "");
-	$("[data-absorption-box]").prop("hidden", !d["absorption"]);
-}
-/* ⑤ 임상 결과 */
-function render_clinical(d) {
-	var rows = pipe_lines(d["clinical"]);
-	var $ul = $("[data-clinical-list]").empty();
-	rows.forEach(function (r) { $ul.append($("<li>").append($("<b>").text(r.a), $("<span>").text(r.b))); });
-	$("[data-clinical-note]").text(d["clinicalnote"] || "").prop("hidden", !d["clinicalnote"]);
-	$("[data-clinical]").prop("hidden", rows.length === 0);
-}
-
-/* ── 다른 상품 : 고민별 전환 · Trio Set 옵션 · 함께 보면 좋은 상품 · 다른 마스크 ── */
-function search_others() {
-	var _data = new Map();
-	_data.url = "/api/product/scrollList"; _data.type = "GET";
-	_data.param = { perpage: 60, orderby: "id", orderway: "ASC", cursor: null, deleted: false };
-	_data.success = function (list) {
-		otherProducts = (list || []).map(function (p) { return shopCardPrepare(p); });
-		TMM.categories(function (cates) { render_concern(cates || []); render_also(cates || []); });
-		render_cross();
-		search_productopt();
-	};
-	_data.error = function () { search_productopt(); };
-	func_ajax(_data);
-}
-
-function first_of(cate) {
-	return otherProducts.filter(function (p) { return String(p["cate"]) === String(cate); }).sort(function (a, b) { return a.id - b.id; })[0] || null;
-}
-
-/* Skin concern : Firming · Calming · Brightening 버튼 (누르면 그 고민의 마스크로) */
-function render_concern(cates) {
-	var mine = String(productData ? productData["cate"] : "");
-	var $list = $("[data-concern-list]").empty();
-	cates.filter(function (c) { return String(c.code) !== SETS_CODE; }).forEach(function (c) {
-		var p = first_of(c.code);
-		if (!p) { return; }
-		var on = String(c.code) === mine;
-		var $a = $(on ? "<span>" : "<a>").addClass("pdp-concern__btn").toggleClass("is-on", on);
-		if (!on) { $a.attr("href", "product.html?id=" + encodeURIComponent(p.id)); }
-		$a.append($('<i aria-hidden="true">').css("background", TONE_DOT[String(c.code)] || "#c9cbce"), document.createTextNode(c.title));
-		$list.append($a);
+/* 경로 · 헤더 메뉴 · Pairs well with : 카테고리와 전체 상품이 필요하다 */
+function load_related() {
+	TMM.categories(function (cates) {
+		cates = cates || [];
+		var c = cates.find(function (x) { return x.code === Number(productData['cate']); });
+		var up = c && c.parent ? cates.find(function (x) { return x.code === c.parent; }) : null;
+		var $cr = $('[data-crumb]').empty();
+		[up, c].filter(Boolean).forEach(function (x) { $cr.append(' / ').append($('<a>').attr('href', 'shop.html?category=' + encodeURIComponent(x.slug)).text(x.title)); });
+		TMM.setNav((up || c || {}).slug || '');
 	});
-	$("[data-concern]").prop("hidden", $list.children().length < 2 || mine === SETS_CODE);
-}
-
-/* ── 옵션 : GET /api/productopt/scrollList (+ Trio Set) ─────────────────── */
-function search_productopt() {
-	var _data = new Map();
-	_data.url = "/api/productopt/scrollList"; _data.type = "GET";
-	_data.param = { perpage: 50, orderby: "id", orderway: "ASC", cursor: null, productId: productId, deleted: false };
-	_data.success = function (rows) {
-		productOpts = (rows || []).map(function (o) { o._productId = productId; return o; });
-		// 단품 상세에는 Trio Set 을 두 번째 줄로 붙인다 (WBS 4.1.3). 세트를 고르면 세트 상품이 담긴다.
-		var set = first_of(SETS_CODE);
-		if (set && set["optId"] && String(set.id) !== String(productId) && String(productData && productData["cate"]) !== SETS_CODE) {
-			productOpts.push({ id: set["optId"], title: set["optTitle"] || set["title"], price: set["minPrice"], originprice: set["minOriginprice"],
-				countstock: set["countstock"], _productId: set.id, _title: set["title"], _img: set["img"] });
+	func_ajax({ url: '/api/product/scrollList', type: 'GET', param: { perpage: 200, orderby: 'id', orderway: 'ASC', cursor: null, deleted: false }, success: function (list) {
+		list = (list || []).map(function (p) { return shopCardPrepare(p); });
+		var byId = {}; list.forEach(function (p) { byId[String(p.id)] = p; });
+		var picks = String(productData['pairs'] || '').split(/[,\s]+/).map(function (x) { return byId[x]; }).filter(function (p) { return p && String(p.id) !== String(productId); });
+		if (picks.length === 0) {
+			// 비우면 같은 고민 상품 → 부족하면 베스트
+			var mine = String(productData['concerns'] || '').split(',').filter(Boolean);
+			picks = list.filter(function (p) { return String(p.id) !== String(productId) && String(p['concerns'] || '').split(',').some(function (c) { return mine.indexOf(c) >= 0; }); });
+			list.filter(function (p) { return p['bestseller'] && String(p.id) !== String(productId) && picks.indexOf(p) < 0; }).forEach(function (p) { picks.push(p); });
 		}
-		render_options();
-	};
-	_data.error = function () { };
-	func_ajax(_data);
+		picks = picks.slice(0, 4);
+		var $ul = $('[data-pairs-list]').empty();
+		picks.forEach(function (p) {
+			var href = 'product.html?id=' + encodeURIComponent(p.id);
+			var $m = $('<a class="sp-card__media">').attr('href', href).append($('<img>').attr({ src: p['img'] || 'data:,', alt: '', width: 600, height: 600, loading: 'lazy' }));
+			if (p['bestseller'] || p['newarrival']) { $m.append($('<span class="hm-badge">').text(p['bestseller'] ? 'BEST' : 'NEW')); }
+			$ul.append($('<li class="sp-card">').append($m)
+				.append($('<a class="sp-card__name">').attr('href', href).text(p['title']))
+				.append($('<p class="sp-card__price">').text(usd(p['minPrice'] || 0) + (p['composition'] ? ' · ' + p['composition'] : '')))
+				.append($('<button type="button" class="sp-card__add">').text(p.soldOut ? 'Sold out' : 'Add to Cart').prop('disabled', !!p.soldOut)
+					.on('click', function () { listener_card_add(String(p.id)); })));
+		});
+		$('[data-pairs]').prop('hidden', picks.length === 0);
+	} });
 }
 
+/* ── 옵션 ───────────────────────────────────────────────────────────────── */
+function search_productopt() {
+	func_ajax({ url: '/api/productopt/scrollList', type: 'GET', param: { perpage: 50, orderby: 'id', orderway: 'ASC', cursor: null, productId: productId, deleted: false },
+		success: function (rows) { productOpts = rows || []; render_options(); }, error: function () { } });
+}
+function opt_parts(o) {
+	var t = String(o['title'] || ''), i = t.indexOf('|');
+	return i < 0 ? { main: t, sub: '' } : { main: t.slice(0, i).trim(), sub: t.slice(i + 1).trim() };
+}
 function render_options() {
-	var $list = $("[data-option-list]").empty();
-	if (productOpts.length === 0) { $("[data-options]").prop("hidden", true); return; }
-	var first = productOpts.findIndex(function (o) { return Number(o["countstock"] || 0) > 0; });
+	var $list = $('[data-option-list]').empty();
+	if (productOpts.length === 0) { $('[data-options]').prop('hidden', true); render_price(); return; }
+	var first = productOpts.findIndex(function (o) { return Number(o['countstock'] || 0) > 0; });
 	if (first < 0) { first = 0; }
 	productOpts.forEach(function (o, i) {
-		var soldout = Number(o["countstock"] || 0) <= 0;
-		var $radio = $('<input type="radio" name="productoptId">').val(i).prop("checked", i === first).prop("disabled", soldout);
-		$list.append($('<label class="pdp-option">').toggleClass("is-off", soldout).append(
-			$radio,
-			$('<span class="pdp-option__name">').text(o["title"] + (soldout ? " (Sold out)" : "")),
-			$('<b class="pdp-option__price">').text(usd(o["price"] || 0))));
+		var soldout = Number(o['countstock'] || 0) <= 0, part = opt_parts(o);
+		var price = Number(o['price'] || 0), origin = Number(o['originprice'] || 0);
+		var save = origin > price ? Math.round((origin - price) / origin * 100) : 0;
+		var $name = $('<span class="pd-opt__main">').text(part.main + (soldout ? ' (Sold out)' : ''));
+		if (save > 0) { $name.append($('<span class="pd-opt__save">').text('SAVE ' + save + '%')); }
+		$list.append($('<label class="pd-opt">').toggleClass('is-off', soldout).append(
+			$('<input type="radio" name="productoptId">').val(i).prop('checked', i === first).prop('disabled', soldout),
+			$('<span class="pd-opt__dot" aria-hidden="true">'),
+			$('<span class="pd-opt__text">').append($name).append(part.sub ? $('<span class="pd-opt__sub">').text(part.sub) : null),
+			$('<b class="pd-opt__price">').text(usd(price))));
 	});
-	$("[data-options]").prop("hidden", false);
+	$('[data-options]').prop('hidden', false);
 	listener_option_changed();
 }
+function selected_opt() { var i = $('input[name="productoptId"]:checked').val(); return i == null ? null : productOpts[Number(i)] || null; }
 
-/* 모바일 고정 버튼 금액 : 고른 옵션 가격 × 수량 */
-function sticky_price() {
+/* 가격 줄 "$24.51 · 30 ml" : 고른 옵션 가격 · 상품 용량 */
+function render_price() {
 	var opt = selected_opt();
+	var price = opt ? Number(opt['price'] || 0) : (productData ? productData['minPrice'] : null);
+	var size = productData && productData['composition'] ? ' · ' + productData['composition'] : '';
+	$('[data-price]').text(price == null ? '—' : usd(price) + size);
+	$('[data-size-label]').text('Size: ' + (opt ? opt_parts(opt).main : (productData && productData['composition']) || ''));
 	var qty = Math.max(1, Number($('[name="quantity"]').val() || 1));
-	var price = opt ? Number(opt["price"] || 0) : null;
-	$("[data-sticky-price]").text(price != null && price > 0 ? "\u00a0\u00b7\u00a0" + usd(price * qty) : "");
+	$('[data-sticky-price]').text(price ? ' · ' + usd(price * qty) : '');
 }
-
-function selected_opt() {
-	var i = $('input[name="productoptId"]:checked').val();
-	return i == null ? null : productOpts[Number(i)] || null;
-}
-
 function listener_option_changed() {
 	var opt = selected_opt();
+	render_price();
 	if (!opt) { return; }
-	listener_price(opt["price"], opt["originprice"]);
-	var stock = Number(opt["countstock"] || 0);
-	$("[data-stock-left]").text(stock);
-	$("[data-stock]").prop("hidden", !(stock > 0 && stock <= LOW_STOCK));
+	var stock = Number(opt['countstock'] || 0);
+	$('[data-stock-left]').text(stock);
+	$('[data-stock]').prop('hidden', !(stock > 0 && stock <= LOW_STOCK));
 	if (!productEnded) {
-		$(".product__add").prop("disabled", stock <= 0).text(stock <= 0 ? "Sold Out" : "Add to Cart");
-		$("[data-sticky-add]").prop("disabled", stock <= 0).contents().first()[0].nodeValue = stock <= 0 ? "Sold Out" : "Add to Cart";
-		$("[data-buy-now]").prop("disabled", stock <= 0);
+		$('[data-add]').prop('disabled', stock <= 0).text(stock <= 0 ? 'SOLD OUT' : 'ADD TO CART');
+		$('[data-sticky-add]').prop('disabled', stock <= 0).contents().first()[0].nodeValue = stock <= 0 ? 'SOLD OUT' : 'ADD TO CART';
+		$('[data-buy-now]').prop('disabled', stock <= 0);
 	}
 }
 
-/* ── 상세 사진 (cate 100) ─────────────────────────────────────────────────── */
-var galleryReady = false;
-function search_productimg() {
-	var _data = new Map();
-	_data.url = "/api/productimg/scrollList"; _data.type = "GET";
-	_data.param = { perpage: 20, orderby: "sequence", orderway: "ASC", cursor: null, productId: productId, cate: 100, deleted: false };
-	_data.success = function (rows) {
-		rows = (rows || []).filter(function (r) { return r && r["img"]; });
-		if (rows.length === 0) { return; }
-		galleryReady = true;
-		$("[data-main-image]").attr("src", rows[0]["img"]);
-		if (rows.length < 2) { return; }
-		var $ul = $("[data-thumbs]").empty();
-		rows.forEach(function (r, i) {
-			$ul.append($("<li>").append($('<button type="button">')
-				.attr({ "aria-label": "View image " + (i + 1), "aria-current": i === 0 ? "true" : "false", "data-src": r["img"] })
-				.append($("<img>").attr({ src: r["img"], alt: "", loading: "lazy" }))));
-		});
-		$ul.prop("hidden", false);
-	};
-	_data.error = function () { };
-	func_ajax(_data);
+/* ── 사진 : 갤러리(100) · 사용법(200) · 성분(300) · 제형(400) ───────────────── */
+function search_images() {
+	func_ajax({ url: '/api/productimg/scrollList', type: 'GET', param: { perpage: 60, orderby: 'sequence', orderway: 'ASC', cursor: null, productId: productId, deleted: false },
+		success: function (rows) {
+			rows = (rows || []).filter(function (r) { return r && r['img']; });
+			var of = function (c) { return rows.filter(function (r) { return Number(r['cate'] || 100) === c; }).map(function (r) { return r['img']; }); };
+			var g = of(100);
+			if (g.length) { set_gallery(g); }
+			howtoImgs = of(200);
+			var ingr = of(300)[0] || g[2] || g[0], form = of(400)[0] || g[3] || g[0];
+			if (ingr) { $('[data-ingr-img]').attr('src', ingr); }
+			if (form) { $('[data-form-img]').attr('src', form); }
+			render_howto();
+		}, error: function () { } });
 }
-function listener_show_image(src) {
-	$("[data-main-image]").attr("src", src);
-	$("[data-thumbs] button").attr("aria-current", function () { return $(this).attr("data-src") === src ? "true" : "false"; });
+function set_gallery(list) {
+	gallery = list; galleryAt = 0;
+	var $t = $('[data-thumbs]').empty(), $d = $('[data-dots]').empty();
+	list.forEach(function (src, i) {
+		$t.append($('<li>').append($('<button type="button">').attr({ 'data-i': i, 'aria-label': 'View image ' + (i + 1) }).append($('<img>').attr({ src: src, alt: '', loading: 'lazy' }))));
+		$d.append($('<button type="button">').attr({ 'data-i': i, 'aria-label': 'Image ' + (i + 1) }));
+	});
+	$t.prop('hidden', list.length < 2); $d.prop('hidden', list.length < 2);
+	show_image(0);
+}
+function show_image(i) {
+	if (!gallery.length) { return; }
+	galleryAt = (i + gallery.length) % gallery.length;
+	$('[data-main-image]').attr('src', gallery[galleryAt]);
+	$('[data-thumbs] button, [data-dots] button').removeClass('is-on').filter('[data-i="' + galleryAt + '"]').addClass('is-on');
 }
 
-/* ── ⑦ 후기 ─────────────────────────────────────────────────────────────── */
+function render_howto() {
+	if (!productData) { return; }
+	var steps = pipe_lines(productData['howto']).slice(0, 3);
+	var $ol = $('[data-howto-list]').empty();
+	steps.forEach(function (st, i) {
+		var src = howtoImgs[i];
+		$ol.append($('<li>')
+			.append(src ? $('<span class="pd-howto__media">').append($('<img>').attr({ src: src, alt: '', loading: 'lazy' })) : $('<span class="pd-howto__media">'))
+			.append($('<div class="pd-howto__body">').append($('<span class="pd-howto__no hm-pc">').text('0' + (i + 1)))
+				.append($('<h3>').text(st.a)).append(st.b ? $('<p>').text(st.b) : null)));
+	});
+	$('[data-howto]').prop('hidden', steps.length === 0);
+}
+
+/* ── 후기 ───────────────────────────────────────────────────────────────── */
 var reviewCursor = null, REVIEW_PER = 5;
 function search_review() {
-	var _data = new Map();
-	_data.url = "/api/purchasedetail/scrollList"; _data.type = "GET";
-	_data.param = { perpage: REVIEW_PER, orderby: "id", orderway: "DESC", cursor: reviewCursor, productId: productId, reviewed: true, deleted: false };
-	_data.success = function (rows) {
-		rows = rows || [];
-		var $ul = $("[data-reviews]");
-		rows.forEach(function (r) { $ul.append(listener_review_row(r)); reviewCursor = r["id"]; });
-		$("[data-reviews-empty]").prop("hidden", $ul.children().length > 0);
-		$ul.prop("hidden", $ul.children().length === 0);
-		$("[data-reviews-more]").prop("hidden", rows.length < REVIEW_PER);
-	};
-	_data.error = function () { $("[data-reviews-empty]").prop("hidden", false); $("[data-reviews-more]").prop("hidden", true); };
-	func_ajax(_data);
+	func_ajax({ url: '/api/purchasedetail/scrollList', type: 'GET',
+		param: { perpage: REVIEW_PER, orderby: 'id', orderway: 'DESC', cursor: reviewCursor, productId: productId, reviewed: true, deleted: false },
+		success: function (rows) {
+			rows = rows || [];
+			rows.forEach(function (r) { $('[data-reviews]').append(review_row(r)); $('[data-reviews-m]').append(review_row(r)); reviewCursor = r['id']; });
+			var n = $('[data-reviews]').children().length;
+			$('[data-reviews-empty], [data-reviews-empty-m]').prop('hidden', n > 0);
+			$('[data-reviews-more]').prop('hidden', rows.length < REVIEW_PER);
+		}, error: function () { $('[data-reviews-more]').prop('hidden', true); } });
 }
-/* 후기 한 줄 (서버 글은 모두 .text()) */
-function listener_review_row(d) {
-	var point = Math.max(0, Math.min(5, Number(d["reviewpoint"]) || 0));
-	var $li = $('<li class="review">').attr("aria-label", "Rated " + point + " out of 5")
-		.append($('<div class="review__head">')
-			.append($('<span class="review__stars" aria-hidden="true">').text(starsText(point)))
-			.append($('<span class="review__who">').text(d["purchaseUserNick"] || "Customer"))
-			.append($('<span class="review__when">').text(String(d["reviewedat"] || d["modifiedAt"] || d["createdAt"] || "").substring(0, 10))))
-		.append($('<p class="review__body">').text(d["reviewcmt"] || ""));
-	var imgs = d["imgs"] || [];
-	if (imgs.length) {
-		var $box = $('<div class="review__photos">');
-		imgs.forEach(function (im) { if (im && im["img"]) { $box.append($("<img>").attr({ src: im["img"], alt: "", loading: "lazy" })); } });
-		$li.append($box);
-	}
-	if (d["reviewreply"]) {
-		$li.append($('<div class="review__reply">')
-			.append($('<p class="review__reply-who">').text("WHA' YUNSUL" + (d["reviewreplyat"] ? " · " + String(d["reviewreplyat"]).substring(0, 10) : "")))
-			.append($('<p class="review__body">').text(d["reviewreply"])));
+function review_row(d) {
+	var point = Math.max(0, Math.min(5, Number(d['reviewpoint']) || 0));
+	var $li = $('<li class="pd-review">').attr('aria-label', 'Rated ' + point + ' out of 5')
+		.append($('<div class="pd-review__head">')
+			.append($('<span class="pd-review__stars" aria-hidden="true">').text(starsText(point)))
+			.append($('<span>').text(d['purchaseUserNick'] || 'Customer'))
+			.append($('<span class="pd-review__when">').text(String(d['reviewedat'] || d['modifiedAt'] || d['createdAt'] || '').substring(0, 10))))
+		.append($('<p class="pd-review__body">').text(d['reviewcmt'] || ''));
+	var imgs = d['imgs'] || [];
+	if (imgs.length) { var $b = $('<div class="pd-review__photos">'); imgs.forEach(function (im) { if (im && im['img']) { $b.append($('<img>').attr({ src: im['img'], alt: '', loading: 'lazy' })); } }); $li.append($b); }
+	if (d['reviewreply']) {
+		$li.append($('<div class="pd-review__reply">').append($('<p class="pd-review__who">').text('WHA\' YUNSUL' + (d['reviewreplyat'] ? ' · ' + String(d['reviewreplyat']).substring(0, 10) : '')))
+			.append($('<p class="pd-review__body">').text(d['reviewreply'])));
 	}
 	return $li;
 }
 
-/* ── ⑧ 함께 보면 좋은 상품 : 이 상품을 뺀 나머지 3개 (카테고리 순서) ───────── */
-function render_also(cates) {
-	var list = otherProducts.filter(function (p) { return String(p.id) !== String(productId); })
-		.sort(function (a, b) { return Number(a["cate"]) - Number(b["cate"]) || a.id - b.id; }).slice(0, 3);
-	var $ul = $("[data-also-list]").empty();
-	list.forEach(function (p) {
-		var cate = String(p["cate"]), c = (cates || []).find(function (x) { return String(x.code) === cate; });
-		var href = "product.html?id=" + encodeURIComponent(p.id);
-		$ul.append($('<li class="pdp-also__card">')
-			.append($('<a class="pdp-also__media">').attr("href", href).addClass("pdp-also__media--" + (TONE[cate] || "set"))
-				.append($("<img>").attr({ src: p["img"] || "", alt: p["title"] || "", loading: "lazy" })))
-			.append($('<p class="pdp-also__cate">').text(cate === SETS_CODE ? "VALUE SET" : String(c ? c.title : "").toUpperCase()))
-			.append($('<a class="pdp-also__name">').attr("href", href).text(p["title"] || ""))
-			.append($('<p class="pdp-also__price">').text(usd(p["minPrice"] || 0) + (p.range ? "~" : ""))));
-	});
-	$("[data-also]").prop("hidden", list.length === 0);
+/* ── 찜 (♡) : POST /api/productlike/toggle ─────────────────────────────── */
+function init_like() {
+	if (!listener_is_login()) { return; }
+	func_ajax({ url: '/api/productlike/scrollList', type: 'GET', param: { perpage: 200, orderby: 'id', orderway: 'DESC', cursor: null, deleted: false },
+		success: function (rows) { set_like((rows || []).some(function (r) { return String(r['productId']) === String(productId); })); }, error: function () { } });
+}
+function set_like(on) { $('[data-like]').attr('aria-pressed', String(!!on)).toggleClass('is-on', !!on).attr('aria-label', on ? 'Remove from wishlist' : 'Add to wishlist'); }
+function toggle_like() {
+	if (!listener_is_login()) { location.href = 'login.html?redirect=' + encodeURIComponent(location.pathname.split('/').pop() + location.search); return; }
+	var want = $('[data-like]').first().attr('aria-pressed') !== 'true';
+	func_ajax({ url: '/api/productlike/toggle', type: 'POST', param: { productId: Number(productId), way: want },
+		success: function () { set_like(want); TMM.toast(want ? 'Added to your wishlist.' : 'Removed from your wishlist.'); },
+		error: function (xhr) { TMM.toast(errorMessage(xhr, 'Could not update your wishlist.')); } });
 }
 
-/* ── ⑨ 다른 고민의 마스크 두 가지 : 소개 문단 + 임상 결과 요약 ─────────────── */
-function render_cross() {
-	var mine = String(productData ? productData["cate"] : "");
-	var list = otherProducts.filter(function (p) { var c = String(p["cate"]); return c !== SETS_CODE && c !== mine; })
-		.sort(function (a, b) { return Number(a["cate"]) - Number(b["cate"]) || a.id - b.id; });
-	// 카테고리마다 하나씩, 두 개까지
-	var seen = {}, pick = [];
-	list.forEach(function (p) { var c = String(p["cate"]); if (!seen[c] && pick.length < 2) { seen[c] = 1; pick.push(p); } });
-	var $box = $("[data-cross-list]").empty();
-	pick.forEach(function (p) {
-		var cate = String(p["cate"]);
-		var clin = pipe_lines(p["clinical"]).slice(0, 4).map(function (r) { return (r.b ? r.b.toLowerCase() + " " : "") + r.a; });
-		if (p["absorption"]) { clin.push("absorption " + p["absorption"]); }
-		var $body = $('<div class="pdp-cross__body">')
-			.append($('<a class="pdp-cross__name">').attr("href", "product.html?id=" + encodeURIComponent(p.id)).text(p["title"] || ""))
-			.append($('<p class="pdp-cross__text">').text(p["intro"] || p["summary"] || ""));
-		if (clin.length) { $body.append($('<p class="pdp-cross__clin">').text("Clinical: " + clin.join(" · "))); }
-		$box.append($('<div class="pdp-cross__card">').addClass("pdp-cross__card--" + (TONE[cate] || "soft"))
-			.append($('<span class="pdp-cross__media">').append($("<img>").attr({ src: LIFE_IMG[cate] || p["img"], alt: "", loading: "lazy" })))
-			.append($body));
-	});
-	$("[data-cross]").prop("hidden", pick.length === 0);
-}
-
-/* ── 장바구니 담기 · 바로 구매 ──────────────────────────────────────────── */
+/* ── 담기 · 바로 구매 ───────────────────────────────────────────────────── */
 function listener_selected_item() {
-	if (productEnded) { TMM.toast("This product is no longer available."); return null; }
-	if (productOpts.length === 0) { TMM.toast("No options are available for this product."); return null; }
+	if (productEnded) { TMM.toast('This product is no longer available.'); return null; }
 	var opt = selected_opt();
-	if (!opt) { TMM.toast("Please choose an option."); return null; }
-	if (Number(opt["countstock"] || 0) <= 0) { TMM.toast("That option is sold out."); return null; }
-	var qty = Math.max(1, Number($('[name="quantity"]').val() || 1));
-	var isSet = String(opt._productId) !== String(productId);
+	if (!opt) { TMM.toast(productOpts.length ? 'Please choose an option.' : 'No options are available for this product.'); return null; }
+	if (Number(opt['countstock'] || 0) <= 0) { TMM.toast('That option is sold out.'); return null; }
 	// 가격은 넘기지 않는다. 화면 금액도 결제 금액도 매번 서버에서 받는다 (common.js 의 cartResolve)
-	return {
-		productoptId : opt["id"],
-		productId    : opt._productId,
-		title        : isSet ? opt._title : $(".product__title").text(),
-		optTitle     : opt["title"],
-		img          : isSet ? (opt._img || "") : ($("[data-main-image]").attr("src") || ""),
-		qty          : qty
-	};
+	return { productoptId: opt['id'], productId: productId, title: $('[data-title]').text(), optTitle: optLabel(opt['title']),
+		img: (productData && productData['img']) || gallery[0] || '', qty: Math.max(1, Number($('[name="quantity"]').val() || 1)) };
 }
 function listener_add_to_cart() { var item = listener_selected_item(); if (!item) { return; } cartAdd(item); TMM.openMiniCart(); }
-function listener_buy_now() { var item = listener_selected_item(); if (!item) { return; } buyNowSet(item); location.href = "checkout.html?buynow=1"; }
+function listener_buy_now() { var item = listener_selected_item(); if (!item) { return; } buyNowSet(item); location.href = 'checkout.html?buynow=1'; }
 
 $(function () {
-	$(document).on("click", "[data-qty]", function () {
-		var $q = $('[name="quantity"]');
-		$q.val(Math.max(1, Number($q.val() || 1) + Number($(this).data("qty"))));
-		sticky_price();
-	});
-	$(document).on("input change", '[name="quantity"]', sticky_price);
-	$(document).on("click", "[data-sticky-add]", listener_add_to_cart);
-	// 모바일 : 큰 사진을 옆으로 밀면 다음 · 이전 사진 (사진이 두 장 이상일 때, 아래 점 표시와 같이 움직인다)
+	$(document).on('click', '[data-qty]', function () { var $q = $('[name="quantity"]'); $q.val(Math.max(1, Number($q.val() || 1) + Number($(this).data('qty')))); render_price(); });
+	$(document).on('input change', '[name="quantity"]', render_price);
+	$(document).on('change', 'input[name="productoptId"]', listener_option_changed);
+	$(document).on('submit', '[data-add-to-cart]', function (e) { e.preventDefault(); listener_add_to_cart(); });
+	$(document).on('click', '[data-sticky-add]', listener_add_to_cart);
+	$(document).on('click', '[data-buy-now]', listener_buy_now);
+	$(document).on('click', '[data-like]', toggle_like);
+	$(document).on('click', '[data-thumbs] button, [data-dots] button', function () { show_image(Number($(this).attr('data-i'))); });
+	$(document).on('click', '[data-reviews-more]', search_review);
+	// 모바일 : 큰 사진을 옆으로 밀면 다음 · 이전 사진
 	var touchX = null;
-	$(document).on("touchstart", ".pdp-gallery__main", function (e) { touchX = e.originalEvent.touches[0].clientX; });
-	$(document).on("touchend", ".pdp-gallery__main", function (e) {
+	$(document).on('touchstart', '[data-main]', function (e) { touchX = e.originalEvent.touches[0].clientX; });
+	$(document).on('touchend', '[data-main]', function (e) {
 		if (touchX == null) { return; }
 		var dx = e.originalEvent.changedTouches[0].clientX - touchX; touchX = null;
-		var $b = $("[data-thumbs] button"); if ($b.length < 2 || Math.abs(dx) < 40) { return; }
-		var i = $b.index($b.filter('[aria-current="true"]'));
-		i = (i + (dx < 0 ? 1 : -1) + $b.length) % $b.length;
-		listener_show_image($b.eq(i).attr("data-src"));
+		if (Math.abs(dx) > 40) { show_image(galleryAt + (dx < 0 ? 1 : -1)); }
 	});
-	$(document).on("change", 'input[name="productoptId"]', listener_option_changed);
-	$(document).on("click", "[data-thumbs] button", function () { listener_show_image($(this).attr("data-src")); });
-	$(document).on("click", "[data-reviews-more]", function () { search_review(); });
-	$(document).on("submit", "[data-add-to-cart]", function (e) { e.preventDefault(); listener_add_to_cart(); });
-	$(document).on("click", "[data-buy-now]", listener_buy_now);
 });
 </script>
 

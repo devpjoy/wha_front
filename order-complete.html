@@ -169,7 +169,7 @@ function search_purchasedetail(id) {
 			$ul.append(
 				$('<li>').append(
 					$('<span>').text((each['productTitle'] || 'Item') + ' / ' +
-					                 (each['productoptTitle'] || '') + ' \u00d7 ' + each['amount']),
+					                 optLabel(each['productoptTitle']) + ' \u00d7 ' + each['amount']),
 					$('<span>').text(usd(each['totalprice'] || 0))
 				)
 			);

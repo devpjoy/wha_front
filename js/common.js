@@ -195,6 +195,9 @@ function initHeader() {
 
 const CART_KEY = 'tmm_cart';
 
+/** 옵션 이름 "30 ml × 2 | Duo" → 화면용 "30 ml × 2 · Duo" (관리자 옵션명 규칙 : 굵은 줄 | 작은 줄, WBS 4.1.4) */
+function optLabel(t) { return String(t || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean).join(' \u00b7 '); }
+
 /** 장바구니 전체를 읽는다. 값이 깨져 있으면 빈 배열로 돌려준다. */
 function cartGet() {
 	try {
@@ -370,7 +373,7 @@ function cartResolve(done, obj_list) {
 				qty          : qty,
 				// 서버 값이 있으면 그것으로, 없으면 담을 때의 사본으로 그린다
 				title        : (row && row['productTitle']) || each.title || 'Item',
-				optTitle     : (row && row['title']) || each.optTitle || '',
+				optTitle     : optLabel((row && row['title']) || each.optTitle || ''),
 				img          : each.img || '',
 				price        : price,
 				originprice  : origin > price ? origin : null,
@@ -555,7 +558,20 @@ function shopCardPrepare(each) {
    가격은 담지 않는다. 장바구니 · 결제 화면이 매번 서버에서 받는다 (cartResolve) */
 function listener_card_add(id) {
 	var p = shopCardItems[id];
-	if (!p || !p['optId']) { location.href = 'product.html?id=' + encodeURIComponent(id); return; }
+	if (!p) { location.href = 'product.html?id=' + encodeURIComponent(id); return; }
+	// 옵션이 여럿이면(Single · Duo · Routine Set) 피그마 카드처럼 첫 번째 옵션(기본 용량)을 바로 담는다
+	if (!p['optId']) {
+		func_ajax({ url: '/api/productopt/scrollList', type: 'GET', param: { perpage: 50, orderby: 'id', orderway: 'ASC', cursor: null, productId: p['id'], deleted: false },
+			success: function (rows) {
+				var o = (rows || []).filter(function (r) { return Number(r['countstock'] || 0) > 0; })[0];
+				if (!o) { location.href = 'product.html?id=' + encodeURIComponent(id); return; }
+				var t = String(o['title'] || ''), k = t.indexOf('|');
+				cartAdd({ productoptId: o['id'], productId: p['id'], title: p['title'], optTitle: optLabel(t), img: p['img'] || '', qty: 1 });
+				TMM.openMiniCart();
+			},
+			error: function () { location.href = 'product.html?id=' + encodeURIComponent(id); } });
+		return;
+	}
 	cartAdd({
 		productoptId : p['optId'],
 		productId    : p['id'],

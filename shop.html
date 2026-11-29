@@ -110,7 +110,7 @@ $(function () {
 	$(document).on('click', '[data-more]', function () { shopShown += PAGE_M; render(); });
 	$(document).on('click', '[data-add]', function () {
 		var p = shopCardItems[$(this).attr('data-add')];
-		if (p && p['optId']) { listener_card_add(String(p.id)); } else { location.href = 'product.html?id=' + encodeURIComponent($(this).attr('data-add')); }
+		listener_card_add(String($(this).attr('data-add')));   // 옵션이 여럿이면 첫 옵션 (common.js)
 	});
 });
 

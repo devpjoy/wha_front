@@ -381,7 +381,7 @@ function open_order_detail(purchaseId) {
 		var subtotal = 0;
 		items.forEach(function (it) {
 			subtotal += Number(it['totalprice'] || 0);
-			var name = (it['productTitle'] || 'Item') + (it['productoptTitle'] ? ' / ' + it['productoptTitle'] : '');
+			var name = (it['productTitle'] || 'Item') + (it['productoptTitle'] ? ' / ' + optLabel(it['productoptTitle']) : '');
 			var $actions = $('<div class="account-item__actions">').append(
 				$('<button type="button" class="h-btn h-btn--line">').attr({ 'data-again-opt': it['productoptId'], 'data-again-product': it['productId'], 'data-again-title': it['productTitle'] || '', 'data-again-opttitle': it['productoptTitle'] || '', 'data-again-img': it['productImg'] || '' }).text('Add to cart'));
 			if (st.paid) {
