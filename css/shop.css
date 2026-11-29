@@ -39,7 +39,7 @@
 .sp-concern, .sp-sort { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; height: 38px; border: 1px solid var(--soft-black); font-size: 14px; }
 .sp-tools select {
 	appearance: none; -webkit-appearance: none;
-	height: 100%; padding: 0 16px 0 2px; border: 0;
+	width: auto; min-width: 0; height: 100%; padding: 0 14px 0 2px; border: 0;
 	background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23191919'/%3E%3C/svg%3E") no-repeat right 2px center;
 	font: inherit; color: var(--ink); cursor: pointer;
 }
@@ -55,7 +55,7 @@
 	.sp-tools { display: flex; align-items: center; gap: 6px; padding-block-end: 6px; }
 	.sp-concern { height: 38px; border-color: transparent; color: var(--dark-gray); }
 	.sp-concern select { color: var(--dark-gray); }
-	.sp-sort { height: 38px; padding-inline: 14px; border-color: var(--border); }
+	.sp-sort { height: 38px; padding-inline: 10px; border-color: var(--border); }
 }
 
 /* ---- ③ 카드 (사진 1:1 · 이름 두 줄 자리 · 가격 · Add to Cart 40) ---- */
@@ -98,6 +98,9 @@
 	font-size: 14px; font-weight: 500; letter-spacing: 1.4px; color: var(--ink); cursor: pointer;
 }
 .sp-more[hidden] { display: none; }
+
+/* 모바일 카드 사진 169 × 160 (피그마 04 SHOP (Mobile)) · PC 는 1:1 */
+@media (max-width: 899px) { .shop .sp-grid .sp-card__media { aspect-ratio: 169 / 160; } }
 
 /* 태블릿 768 ~ 899 : 상품 그리드 3열 (피그마 사이즈 스펙, WBS 3.2.11) */
 @media (min-width: 768px) and (max-width: 899px) {

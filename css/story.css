@@ -71,7 +71,7 @@
 .st-lab { padding-block: 48px; background: var(--soft-black); color: #fff; }
 .st-lab__inner { display: grid; gap: 32px; }
 .st-lab__media { aspect-ratio: 552 / 520; overflow: hidden; }
-.st-lab__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }   /* 원본 아래 검은 띠는 잘라낸다 (피그마도 위 기준) */
+.st-lab__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.05); transform-origin: center top; }   /* 원본 아래 검은 띠는 잘라낸다 (피그마도 위 기준) */
 .st-lab .hm-eyebrow { color: var(--mid-gray); }
 .st-lab__title { margin: 18px 0 0; font-size: 28px; font-weight: 700; line-height: 35px; letter-spacing: -0.6px; color: #fff; }
 .st-lab__text { margin-block-start: 16px !important; font-size: 15px; line-height: 26.2px; color: var(--light-gray); }
@@ -92,8 +92,8 @@
 .st-shop { display: grid; gap: 24px; padding-block: 48px 56px; }
 .st-shop__btns { display: grid; gap: 12px; }
 @media (min-width: 900px) {
-	.st-shop { grid-template-columns: 1fr auto; align-items: end; padding-block: 110px; }
-	.st-shop__btns { display: flex; gap: 12px; margin-bottom: -4px; }
+	.st-shop { grid-template-columns: 1fr auto; align-items: center; padding-block: 110px; }   /* 버튼은 보조 제목 + 제목 묶음 가운데 높이 (피그마 03) */
+	.st-shop__btns { display: flex; gap: 12px; }
 	.st-shop__btns .hm-btn--fill { width: 145px; }
 	.st-shop__btns .hm-btn--line { width: 183px; }
 }

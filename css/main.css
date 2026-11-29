@@ -16,6 +16,7 @@
 .hm-eyebrow { margin: 0; font-size: 11px; font-weight: 500; line-height: normal; letter-spacing: 2.4px; color: var(--dark-gray); }
 .hm-title { margin: 0; font-size: 26px; font-weight: 700; line-height: 32.5px; letter-spacing: -0.6px; color: var(--ink); }
 .hm-eyebrow + .hm-title { margin-block-start: 15px; }
+@media (max-width: 899px) { .hm-eyebrow.hm-pc + .hm-title { margin-block-start: 0; } }   /* 모바일 시안은 보조 제목 없이 바로 제목 (WBS 6.1.3) */
 @media (min-width: 900px) {
 	.hm-eyebrow { font-size: 12px; }
 	.hm-title { font-size: 36px; line-height: 45px; }
@@ -69,8 +70,9 @@
 .hm-hero__inner { padding-block: 32px 40px; }
 .hm-hero__title { margin: 20px 0 0; font-size: 32px; font-weight: 700; line-height: 37.8px; letter-spacing: -1.2px; }
 .hm-hero__text { margin: 16px 0 0; font-size: 15px; line-height: 26.2px; color: var(--dark-gray); }
-.hm-hero__btns { display: grid; gap: 16px; margin-block-start: 28px; }
-.hm-hero__dots { display: flex; gap: 8px; margin-block-start: 24px; }
+.hm-hero__btns { display: grid; gap: 16px; margin-block-start: 15px; }
+/* 모바일 시안엔 막대가 없다 : 글 아래 대신 사진 아래쪽 안에 얹는다 (사진 높이 440 - 24) */
+.hm-hero__dots { position: absolute; top: 416px; left: var(--page-margin); z-index: 1; display: flex; gap: 8px; margin: 0; }
 .hm-hero__dots button { width: 28px; height: 3px; padding: 0; border: 0; background: var(--mid-gray); cursor: pointer; }
 .hm-hero__dots button.is-on { background: var(--soft-black); }
 
@@ -85,7 +87,7 @@
 	.hm-hero__title { margin-top: 29px; font-size: 44px; line-height: 51.9px; }
 	.hm-hero__text { max-width: 476px; margin-top: 26px; font-size: 17px; line-height: 29.8px; }
 	.hm-hero__btns { display: flex; gap: 12px; margin-top: 26px; }
-	.hm-hero__dots { margin-top: 44px; }
+	.hm-hero__dots { position: static; margin-top: 44px; }
 }
 
 /* ---- ② UGC (Warm Ivory · PC 카드 5장 227 · 간격 16 / 모바일 260 가로 넘기기) ---- */
@@ -111,7 +113,7 @@
 .hm-ugc__thumb { display: block; width: 56px; height: 56px; background: var(--soft-white); }
 .hm-ugc__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .hm-ugc__name { margin: 0; font-size: 13px; font-weight: 500; line-height: 18.2px; }
-.hm-ugc__price { margin: 4px 0 0; font-size: 13px; }
+.hm-ugc__price { margin: 3px 0 0; font-size: 13px; line-height: 16px; }
 .hm-ugc__price b { font-weight: 700; }
 .hm-ugc__price s { color: #8a8a8a; text-decoration: none; }
 .hm-ugc__add {
@@ -130,7 +132,6 @@
 
 /* ---- ③ Best Sellers (PC 카드 187 · 6장 · ‹ › 로 넘기기 / 모바일 2열) ---- */
 
-.hm-best { padding-block: 48px; }
 .hm-best__ctrl { display: flex; align-items: center; gap: 16px; }
 .hm-link { font-size: 13px; line-height: normal; color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .hm-arrow {
@@ -139,15 +140,16 @@
 	font-size: 16px; color: var(--ink); cursor: pointer;
 }
 .hm-arrow:hover, .hm-arrow:last-child { border-color: var(--soft-black); }
-.hm-best__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; margin-block-start: 24px; }
+.hm-best { padding-block: 56px 55px; }
+.hm-best__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; margin-block-start: 23px; }
 .hm-best__track > :nth-child(n+5) { display: none; }   /* 모바일 시안은 4개 */
 
 .hm-card { display: flex; flex-direction: column; min-width: 0; }
-.hm-card__media { position: relative; display: block; aspect-ratio: 187 / 190; overflow: hidden; background: var(--soft-white); }
+.hm-card__media { position: relative; display: block; aspect-ratio: 169 / 160; overflow: hidden; background: var(--soft-white); }
 .hm-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
 .hm-card__media:hover img { transform: scale(1.03); }
-.hm-card__name { margin-block-start: 8px; font-size: 13px; font-weight: 500; line-height: 19px; }
-.hm-card__price { margin: 6px 0 0; font-size: 13px; line-height: 20.8px; }
+.hm-card__name { margin-block-start: 8px; font-size: 13px; font-weight: 500; line-height: 20.5px; }
+.hm-card__price { margin: 8px 0 0; font-size: 13px; line-height: 20.8px; }
 .hm-card__add {
 	margin-block-start: auto; height: 40px; padding: 0;
 	border: 1px solid var(--soft-black); background: #fff;
@@ -170,7 +172,9 @@
 	.hm-best__track::-webkit-scrollbar { display: none; }
 	.hm-best__track > :nth-child(n+5) { display: flex; }
 	.hm-card { scroll-snap-align: start; }
+	.hm-card__media { aspect-ratio: 187 / 190; }
 	.hm-card__name { font-size: 14px; line-height: 20.3px; }
+	.hm-card__price { margin-top: 6px; }
 }
 
 /* ---- ④ Shop by Skin Concern (PC 288 × 400 · 4열 / 모바일 169 × 210 · 2열, 아래 흰 띠에 제목) ---- */
@@ -204,10 +208,10 @@
 .hm-brand__media img { width: 100%; height: 100%; object-fit: cover; }
 .hm-brand__body { padding: 36px 20px 44px; }
 .hm-brand .hm-eyebrow { color: var(--mid-gray); }
-.hm-brand__title { margin: 21px 0 0; font-size: 28px; font-weight: 700; line-height: 35px; letter-spacing: -0.6px; color: #fff; }
+.hm-brand__title { margin: 16px 0 0; font-size: 28px; font-weight: 700; line-height: 35px; letter-spacing: -0.6px; color: #fff; }
 .hm-brand__text { margin: 16px 0 0; font-size: 15px; line-height: 26.2px; color: var(--light-gray); }
 .hm-brand__badges { display: grid; grid-template-columns: 250px 250px; gap: 15px 18px; margin: 23px 0 0; padding-block-start: 23px; border-top: 1px solid var(--dark-gray); font-size: 13px; letter-spacing: 1.2px; }
-.hm-brand .hm-btn-sm { margin-block-start: 28px; width: 171px; border-color: #fff; }
+.hm-brand .hm-btn-sm { margin-block-start: 16px; width: 171px; border-color: #fff; }
 
 @media (min-width: 900px) {
 	.hm-brand { display: grid; grid-template-columns: 1fr 1fr; height: 620px; }
@@ -223,9 +227,10 @@
 
 .hm-trust { padding-block: 48px 69px; }
 .hm-trust__list { display: grid; gap: 0; list-style: none; padding: 0; }
-.hm-trust__list li { padding-block: 16px 22px; border-top: 1px solid var(--soft-black); }
+.hm-trust__list li:last-child { padding-block-end: 0; }
+.hm-trust__list li { padding-block: 16px 28px; border-top: 1px solid var(--soft-black); }
 .hm-trust__list h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 22.4px; letter-spacing: 0; }
-.hm-trust__list p { margin: 8px 0 0; font-size: 13px; line-height: 20.8px; color: var(--dark-gray); }
+.hm-trust__list p { margin: 7px -8px 0 0; font-size: 13px; line-height: 20.8px; color: var(--dark-gray); }
 .hm-trust__no { font-size: 13px; color: var(--dark-gray); }
 
 @media (min-width: 900px) {
@@ -233,12 +238,13 @@
 	.hm-trust__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 	.hm-trust__list li { padding: 24px 6px 0 0; }
 	.hm-trust__list h3 { margin-top: 17px; font-size: 17px; line-height: 23.8px; }
-	.hm-trust__list p { margin-top: 14px; font-size: 14px; line-height: 22.4px; }
+	.hm-trust__list p { margin-top: 14px; margin-right: 0; font-size: 14px; line-height: 22.4px; }
 }
 
 /* ---- 태블릿 768 ~ 899 (피그마 사이즈 스펙 : 콘텐츠 704 · 좌우 32 · 상품 그리드 3열 · Hero 1단) WBS 3.2.11 ---- */
 @media (min-width: 768px) and (max-width: 899px) {
 	.hm-hero__slides { height: 520px; }
+	.hm-hero__dots { top: 496px; }
 	.hm-hero__inner { padding-block: 40px 48px; }
 	.hm-hero__btns { grid-template-columns: 1fr 1fr; }
 	.hm-ugc__list { margin-inline: calc(var(--page-margin) * -1); padding-inline: var(--page-margin); }

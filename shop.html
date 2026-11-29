@@ -85,6 +85,15 @@
    ============================================================================ */
 var SHOP_MAX = 200, PAGE_PC = 12, PAGE_M = window.innerWidth >= 768 ? 9 : 8;   // 태블릿 3열 × 3줄 · 모바일 2열 × 4줄
 var CONCERN_TITLE = { 'calm-soothe': 'Calm & Soothe', 'deep-hydration': 'Deep Hydration', 'firming-care': 'Firming Care', 'daily-sun-care': 'Daily Sun Care' };
+/* 정렬 · 고민 고르기 : 고른 글자 폭만큼만 (피그마 "Sort: Best selling ▾" — 화살표가 글자 바로 뒤, WBS 6.1.3) */
+function fit_selects() {
+	var ctx = fit_selects.ctx || (fit_selects.ctx = document.createElement('canvas').getContext('2d'));
+	$('.sp-tools select').each(function () {
+		var st = getComputedStyle(this), op = this.options[this.selectedIndex];
+		ctx.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily;
+		this.style.width = Math.ceil(ctx.measureText(op ? op.text : '').width + parseFloat(st.paddingLeft) + parseFloat(st.paddingRight) + 2) + 'px';
+	});
+}
 var shopAll = [], shopCates = [], shopCate = null, shopBest = false, shopQ = '', shopPage = 1, shopShown = PAGE_M;
 
 $(function () {
@@ -105,7 +114,7 @@ $(function () {
 		shopBest = false; shopPage = 1; shopShown = PAGE_M;
 		update_url(); render();
 	});
-	$(document).on('change', '[data-concern], [data-sort]', function () { shopPage = 1; shopShown = PAGE_M; update_url(); render(); });
+	$(document).on('change', '[data-concern], [data-sort]', function () { fit_selects(); shopPage = 1; shopShown = PAGE_M; update_url(); render(); });
 	$(document).on('click', '[data-page]', function () { shopPage = Number($(this).attr('data-page')); render(); window.scrollTo({ top: $('.sp-bar').offset().top - 140, behavior: 'smooth' }); });
 	$(document).on('click', '[data-more]', function () { shopShown += PAGE_M; render(); });
 	$(document).on('click', '[data-add]', function () {
@@ -195,6 +204,7 @@ function render() {
 	// 카드 : PC 는 페이지, 모바일은 LOAD MORE
 	var mobile = window.matchMedia('(max-width: 899px)').matches;
 	$('[data-concern] option[value=""]').text(mobile ? 'Filter' : 'All');   // 모바일 시안 : Filter ▾
+	fit_selects();
 	var pages = Math.max(1, Math.ceil(list.length / PAGE_PC));
 	if (shopPage > pages) { shopPage = pages; }
 	var show = mobile ? list.slice(0, shopShown) : list.slice((shopPage - 1) * PAGE_PC, shopPage * PAGE_PC);
