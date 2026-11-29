@@ -312,7 +312,7 @@ function detail_purchase() {
 				$("<a>").attr({ href: track, target: "_blank", rel: "noopener noreferrer" }).text("배송 추적 페이지 열기 \u2197"));
 		}
 
-		$("[data-order-no]").text(d["code"] || ("#" + d["id"]));
+		$("[data-order-no]").text("#" + orderNo(d["id"]));
 		$('[data-f="code"]').text(d["code"] || "—");
 		$('[data-f="guest"]').text(d["userId"] ? ("회원 (" + (d["userName"] || d["userUsername"] || d["userId"]) + ")") : "비회원");
 		$('[data-f="createdAt"]').text(String(d["createdAt"] || "").substring(0, 16).replace("T", " "));

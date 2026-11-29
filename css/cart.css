@@ -487,3 +487,39 @@
 	.co-actions { flex-wrap: nowrap; margin-top: 28px; }
 	.co-paynow { width: 258px; }
 }
+
+/* =================================================================
+ * 주문 완료 (피그마 08-1 ORDER COMPLETE (PC), WBS 3.2.8) — oc-
+ * 가운데 정렬 · ✓ 원 64 · 요약 상자 800 (Soft White) · 버튼 두 개 394 × 52
+ * ================================================================= */
+.oc { width: min(800px, 100% - 40px); margin-inline: auto; padding-block: 48px 64px; text-align: center; color: var(--ink); }
+.oc ~ .footer { margin-block-start: 0; }
+.oc-check { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--soft-black); color: #fff; font-size: 28px; }
+.oc-no { margin: 28px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 2.4px; color: var(--dark-gray); }
+.oc-title { margin: 16px 0 0; font-size: 30px; font-weight: 700; line-height: 36px; letter-spacing: -1.2px; }
+.oc-text { max-width: 806px; margin: 20px auto 0; font-size: 15px; line-height: 26px; color: var(--dark-gray); }
+.oc-text a { color: var(--ink); text-decoration: underline; }
+.oc-box { margin-block-start: 32px; padding: 24px 20px; background: var(--soft-white); text-align: left; }
+.oc-items { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.oc-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.oc-item__media { display: block; width: 64px; height: 64px; background: #fff; }
+.oc-item__media img { width: 100%; height: 100%; object-fit: cover; }
+.oc-item__info { display: grid; gap: 2px; min-width: 0; }
+.oc-item__info b { font-size: 14px; font-weight: 500; }
+.oc-item__info span { font-size: 13px; line-height: 20.8px; color: var(--dark-gray); }
+.oc-item__price { font-size: 14px; }
+.oc-rows p { display: flex; justify-content: space-between; margin: 12px 0 0; font-size: 14px; color: var(--dark-gray); }
+.oc-rows p[hidden] { display: none; }
+.oc-rows { margin-block-start: 16px; padding-block-start: 4px; border-top: 1px solid var(--border); }
+.oc-total { display: flex; justify-content: space-between; margin: 15px 0 0; padding-block-start: 15px; border-top: 1px solid var(--border); font-size: 16px; font-weight: 700; }
+.oc-btns { display: grid; gap: 12px; margin-block-start: 28px; }
+.oc-help { margin: 28px 0 0; font-size: 13px; line-height: 20.8px; color: var(--dark-gray); }
+.oc-help a:hover { color: var(--ink); text-decoration: underline; }
+@media (min-width: 900px) {
+	.oc { padding-block: 88px 120px; }
+	.oc-no { margin-top: 28px; }
+	.oc-title { margin-top: 32px; font-size: 40px; line-height: 47.2px; }
+	.oc-text { margin-top: 28px; font-size: 16px; line-height: 28px; }
+	.oc-box { padding: 28px; }
+	.oc-btns { grid-template-columns: 1fr 1fr; }
+}

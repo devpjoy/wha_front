@@ -338,7 +338,7 @@ function order_row(o) {
 	var url = !isNull(o['deliverycode']) ? shipTrackingUrl(o['deliverycompany'], o['deliverycode']) : null;
 	if (url && Number(o['process']) === 300) { $status.append(' \u00b7 ', $('<a class="acct-link" target="_blank" rel="noopener noreferrer">').attr('href', url).text('Track')); }
 	return $('<li class="acct-table__row" role="row">').attr('data-order-id', o['id']).append(
-		$('<span role="cell" data-label="Order">').append($('<button type="button" class="acct-link acct-table__code">').attr('data-order-view', o['id']).text('#' + (o['code'] || o['id']))),
+		$('<span role="cell" data-label="Order">').append($('<button type="button" class="acct-link acct-table__code">').attr('data-order-view', o['id']).text('#' + orderNo(o['id']))),
 		$('<span role="cell" data-label="Date">').text(shortDate(o['createdAt'])),
 		$status,
 		$('<span role="cell" data-label="Items">').attr('data-item-count', o['id']).text(orderItems[o['id']] ? itemCount(orderItems[o['id']]) : '\u2014'),
@@ -374,7 +374,7 @@ function open_order_detail(purchaseId) {
 		var st = ORDER_STATUS[code] || ORDER_STATUS[0];
 		var $d = $('[data-order-detail]').empty();
 		$d.append($('<button type="button" class="acct-link acct-back" data-order-back>').text('\u2190 Back to order history'),
-			$('<h2 class="acct-title">').text('Order #' + (o['code'] || o['id'])),
+			$('<h2 class="acct-title">').text('Order #' + orderNo(o['id'])),
 			$('<p class="acct-detail__meta">').text(orderDate(o['createdAt']) + ' \u00b7 ' + st.text + ' \u00b7 ' + itemCountText(items)));
 
 		var $items = $('<ul class="account-items">');

@@ -12,42 +12,39 @@
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
-	<link rel="stylesheet" href="css/cart.css?v=20261119">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
+	<link rel="stylesheet" href="css/cart.css?v=20261130">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
 <body>
 
-<th:block th:replace="~{component/header}" />
+<!-- 결제 화면과 같은 간단한 머리 (피그마 08-1 : 높이 80 · 가운데 로고 96) -->
+<header class="co-top">
+	<a class="co-top__logo" href="index.html"><img src="img/wha/logo-black.png" alt="WHA' YUNSUL" width="425" height="142"></a>
+</header>
 
-<main class="container" style="max-width:720px">
+<!-- 주문 완료 (피그마 08-1 ORDER COMPLETE (PC), WBS 3.2.8). 주문번호는 "WY" + (1000 + 순번) (WBS 4.4.4) -->
+<main class="oc">
+	<span class="oc-check" aria-hidden="true">&#10003;</span>
+	<p class="oc-no">ORDER <span data-order-no></span></p>
+	<h1 class="oc-title">Thank you<span data-first-name></span>.</h1>
+	<p class="oc-text" data-head-desc>Your order is confirmed. We'll email you a tracking link once it ships from Korea, usually within [0–0] business days.</p>
 
-	<div class="page-head">
-		<p class="page-head__sub">Order Confirmed</p>
-		<h1 class="page-head__title">Thank You!</h1>
-		<p class="page-head__desc" data-head-desc>Your order has been placed.</p>
+	<div class="oc-box">
+		<ul class="oc-items" data-order-items></ul>
+		<div class="oc-rows">
+			<p data-order-ship-row hidden><span>Shipping</span><span data-order-ship></span></p>
+			<p data-order-discount-row hidden><span data-order-discount-label>Discount</span><span data-order-discount></span></p>
+		</div>
+		<p class="oc-total"><span>Total</span><span>USD <span data-order-total>&mdash;</span></span></p>
 	</div>
 
-	<!-- 서버 연동 지점: GET /api/purchase · GET /api/purchasedetail/scrollList -->
-	<div class="card order-done" data-order>
-		<div class="summary__row"><span>Order number</span><strong data-order-no>—</strong></div>
-		<div class="summary__row"><span>Date</span><span data-order-date>—</span></div>
-		<div class="summary__row"><span>Payment</span><span data-order-payment>—</span></div>
-		<div class="summary__row"><span>Recipient</span><span data-order-pay>—</span></div>
-		<div class="summary__row"><span>Shipping address</span><span data-order-addr>—</span></div>
-
-		<ul class="summary__items order-done__items" data-order-items></ul>
-
-		<div class="summary__row" data-order-discount-row hidden><span data-order-discount-label>Discount</span><span data-order-discount>—</span></div>
-		<div class="summary__row" data-order-ship-row hidden><span>Shipping</span><span data-order-ship>—</span></div>
-		<div class="summary__row summary__row--total"><span>Total</span><span data-order-total>$0</span></div>
+	<div class="oc-btns">
+		<a class="hm-btn hm-btn--fill" href="shop.html">CONTINUE SHOPPING</a>
+		<a class="hm-btn hm-btn--line" href="mypage.html?tab=orders" data-view-order>VIEW ORDER</a>
 	</div>
-
-	<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-block:var(--sp-lg) var(--sp-xl)">
-		<a class="btn btn--primary" href="mypage.html?tab=orders">View My Orders</a>
-		<a class="btn btn--outline" href="shop.html">Continue Shopping</a>
-	</div>
-
+	<p class="oc-help">Questions? <a href="mailto:wha@whayunsul.com">wha@whayunsul.com</a> · <a href="tel:15997537">1599-7537</a></p>
 </main>
 
 <th:block th:replace="~{component/footer}" />
@@ -68,12 +65,8 @@ $(function () {
 	var id   = new URLSearchParams(location.search).get('id');
 	var code = new URLSearchParams(location.search).get('code');
 
-	if (code) { $('[data-order-no]').text(code); }
+	if (id) { $('[data-order-no]').text('#' + orderNo(id)); $('[data-view-order]').attr('href', 'mypage.html?tab=orders&order=' + encodeURIComponent(id)); }
 
-	// 결제를 마치고 돌아온 경우(pub/sprite/success.html 에서 ?paid=1 을 붙인다)
-	if (new URLSearchParams(location.search).get('paid') === '1') {
-		$('[data-head-desc]').text('Your payment went through and your order is confirmed.');
-	}
 
 	if (!id) {
 		$('[data-order-items]').append($('<li>').text('We could not find this order. ')
@@ -93,11 +86,10 @@ function detail_purchase(id) {
 	_data.param = { id: id };
 
 	_data.success = function (d) {
-		$('[data-order-no]').text(d['code'] || ('#' + d['id']));
-		$('[data-order-date]').text(String(d['createdAt'] || '').substring(0, 10));
-		$('[data-order-pay]').text((d['name'] || '\u2014') + ' \u00b7 ' + (d['phone'] || ''));
-		// "123 Main St, Apt 4B, Springfield, IL 62704, United States" (js/shipping.js)
-		$('[data-order-addr]').text(shipFormatAddress(d) || '\u2014');
+		$('[data-order-no]').text('#' + orderNo(d['id']));
+		// "Thank you, [First name]." : 받는 사람 이름의 첫 단어
+		var first = String(d['name'] || '').trim().split(/\s+/)[0];
+		$('[data-first-name]').text(first ? ', ' + first : '');
 		$('[data-order-total]').text(usd(d['price'] || 0));
 		// 결제창을 만들 때 서버가 저장한 배송비 · 쿠폰 할인 (예전 주문은 없어서 아래에서 거꾸로 계산)
 		orderShipping = (d['shipping'] == null) ? null : Number(d['shipping']);
@@ -109,14 +101,6 @@ function detail_purchase(id) {
 		orderTotal = Number(d['price'] || 0);
 		render_order_shipping();
 
-		// 결제 정보. 결제 전(0) · 취소(400) 가 아니면 결제 기록이 있다. (상태 번호는 서버 domain/Purchase.java)
-		// paymentTid 는 결제 기록의 거래번호로, 서버가 주문 조회에 같이 실어준다.
-		var process = Number(d['process']);
-		var payText = { 0: 'Awaiting payment', 200: 'Paid', 300: 'Paid \u00b7 Shipped', 350: 'Paid \u00b7 Delivered',
-		                400: 'Cancelled', 410: 'Refunded', 500: 'Paid \u00b7 Return requested',
-		                510: 'Paid \u00b7 Return approved', 520: 'Returned \u00b7 Refunded', 590: 'Paid' }[process] || 'Awaiting payment';
-		$('[data-order-payment]').text(payText +
-			(process !== 0 && process !== 400 && d['paymentTid'] ? ' \u00b7 ' + d['paymentTid'] : ''));
 	};
 
 	_data.error = function (xhr) { order_load_failed(xhr); };
@@ -166,13 +150,12 @@ function search_purchasedetail(id) {
 
 		for (var i = 0; i < obj_data.length; i++) {
 			var each = obj_data[i];
-			$ul.append(
-				$('<li>').append(
-					$('<span>').text((each['productTitle'] || 'Item') + ' / ' +
-					                 optLabel(each['productoptTitle']) + ' \u00d7 ' + each['amount']),
-					$('<span>').text(usd(each['totalprice'] || 0))
-				)
-			);
+			var opt = optLabel(each['productoptTitle']);
+			$ul.append($('<li class="oc-item">')
+				.append($('<span class="oc-item__media">').append(each['productImg'] ? $('<img>').attr({ src: each['productImg'], alt: '' }) : null))
+				.append($('<span class="oc-item__info">').append($('<b>').text(each['productTitle'] || 'Item'))
+					.append($('<span>').text((opt ? opt + ' \u00b7 ' : '') + 'Qty ' + each['amount'])))
+				.append($('<span class="oc-item__price">').text(usd(each['totalprice'] || 0))));
 		}
 
 		if (obj_data.length === 0) { $ul.append($('<li>').text('No items in this order.')); }

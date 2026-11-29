@@ -32,7 +32,7 @@
 		<td>
 			<label class="choice">
 				<input type="checkbox" data-check value="{{id}}">
-				{{txt code}}
+				{{orderno id}}
 			</label>
 		</td>
 		<td class="wrap">{{txt name}} &middot; {{txt phone}}</td>
@@ -57,6 +57,7 @@
 </script>
 <script>
 	Handlebars.registerHelper('txt',  function (v) { return (v == null || v === '') ? '\u2014' : v; });
+	Handlebars.registerHelper('orderno', function (id) { return '#' + orderNo(id); });   // 화면 주문번호 WY1043 (WBS 4.4.4)
 	Handlebars.registerHelper('txt2', function (v) { return (v == null) ? '' : v; });
 	Handlebars.registerHelper('addr', function (d) { return shipFormatAddress(d) || '\u2014'; });
 	var list_info_shipping_template = Handlebars.compile($("#list_info_shipping").html());

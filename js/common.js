@@ -195,6 +195,9 @@ function initHeader() {
 
 const CART_KEY = 'tmm_cart';
 
+/** 화면에 보이는 주문번호 (WBS 4.4.4) : "WY" + (1000 + 순번), 예 WY1043. 서버 Purchase.getDisplayNo 와 같은 규칙 */
+function orderNo(id) { return id == null || id === '' ? '' : 'WY' + (1000 + Number(id)); }
+
 /** 옵션 이름 "30 ml × 2 | Duo" → 화면용 "30 ml × 2 · Duo" (관리자 옵션명 규칙 : 굵은 줄 | 작은 줄, WBS 4.1.4) */
 function optLabel(t) { return String(t || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean).join(' \u00b7 '); }
 

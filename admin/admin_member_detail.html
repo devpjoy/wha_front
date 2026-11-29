@@ -28,7 +28,7 @@
 <script id="list_info_purchase" type="text/x-handlebars-template">
 	{{#resultData_purchase}}
 	<tr>
-		<td><a href="admin_order_detail.html?id={{id}}">{{txt code}}</a></td>
+		<td><a href="admin_order_detail.html?id={{id}}">{{orderno id}}</a></td>
 		<td class="wrap">{{txt name}}</td>
 		<td class="num">{{money price}}</td>
 		<td><font class="font_purchase_process_{{process}}">{{process}}</font></td>
@@ -37,6 +37,7 @@
 </script>
 <script>
 	Handlebars.registerHelper('txt',   function (v) { return (v == null || v === '') ? '\u2014' : v; });
+	Handlebars.registerHelper('orderno', function (id) { return '#' + orderNo(id); });   // 화면 주문번호 WY1043 (WBS 4.4.4)
 	Handlebars.registerHelper('money', function (v) { return usd(v == null ? 0 : v); });
 	var list_info_purchase_template = Handlebars.compile($("#list_info_purchase").html());
 </script>
