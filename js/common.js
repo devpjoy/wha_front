@@ -564,7 +564,7 @@ function listener_card_add(id) {
 		img          : p['img'] || '',
 		qty          : 1
 	});
-	TMM.toast('Added to cart.');
+	TMM.openMiniCart();   // 담으면 미니카트가 열린다 (피그마 07-1 : 담기 즉시 오른쪽 슬라이드)
 }
 
 /* 카드의 찜 하트 : POST /api/productlike/toggle */
@@ -626,6 +626,134 @@ function refreshCartCount() {
 function setCartCount(count) {
 	const n = Number(count) || 0;
 	$('[data-cart-count]').text(n).prop('hidden', n === 0);
+}
+
+/* ── 미니카트 (피그마 07-1 CART DRAWER, WBS 3.1.4) ───────────────────────────
+   상품을 담으면(TMM.openMiniCart) · 헤더 장바구니 아이콘 · 플로팅 장바구니 버튼을 누르면 오른쪽에서 열린다.
+   마크업은 component/header.html 의 #minicart, 모양은 css/layout.css 의 .minicart.
+   담긴 목록은 장바구니와 같은 곳(cartGet)이고, 가격 · 재고는 열 때마다 서버에서 받는다 (cartResolve).
+   "Add to your routine" 은 장바구니에 없는 상품 하나 : 베스트(bestseller) 먼저, 없으면 등록 순서.
+     관리자가 추천 상품을 지정하는 기능은 WBS 4.1.5 에서 붙인다.
+   ---------------------------------------------------------------------- */
+var miniCartProducts = null;   // 상품 번호 → 상품 (사진 · 추천용, 한 번만 받는다)
+
+function miniCartLoadProducts(done) {
+	if (miniCartProducts) { done(); return; }
+	func_ajax({ url: '/api/product/scrollList', type: 'GET',
+		param: { perpage: 60, orderby: 'id', orderway: 'ASC', cursor: null, deleted: false },
+		success: function (list) {
+			miniCartProducts = {};
+			(list || []).forEach(function (p) { miniCartProducts[String(p.id)] = shopCardPrepare(p); });
+			done();
+		},
+		error: function () { miniCartProducts = {}; done(); } });
+}
+
+TMM.openMiniCart = function () {
+	var $mc = $('#minicart');
+	if (!$mc.length) { location.href = 'cart.html'; return; }   // 미니카트가 없는 화면은 장바구니로
+	$mc.prop('hidden', false);
+	requestAnimationFrame(function () { $mc.addClass('is-open'); });
+	$('body').addClass('no-scroll');
+	miniCartRender();
+};
+
+TMM.closeMiniCart = function () {
+	var $mc = $('#minicart');
+	if (!$mc.length || $mc.prop('hidden')) { return; }
+	$mc.removeClass('is-open');
+	$('body').removeClass('no-scroll');
+	setTimeout(function () { $mc.prop('hidden', true); }, 300);
+};
+
+function miniCartRender() {
+	miniCartLoadProducts(function () {
+		cartResolve(function (res) {
+			var $list = $('[data-mc-list]').empty();
+			var subtotal = 0, count = 0, inCart = {};
+			res.items.forEach(function (it) {
+				inCart[String(it.productId)] = 1;
+				count += Number(it.qty || 0);
+				if (it.exists) { subtotal += it.lineTotal; }
+				var p = miniCartProducts[String(it.productId)] || {};
+				var max = it.exists ? Math.max(Number(it.countstock || 0), 1) : 0;
+				var $li = $('<li class="minicart__item">').attr('data-opt', it.productoptId);
+				$li.append($('<a class="minicart__media">').attr('href', 'product.html?id=' + encodeURIComponent(it.productId))
+					.append($('<img>').attr({ src: it.img || p['img'] || 'data:,', alt: '', width: 84, height: 84 })));
+				var $info = $('<div class="minicart__info">');
+				$info.append($('<p class="minicart__row">')
+					.append($('<a class="minicart__name">').attr('href', 'product.html?id=' + encodeURIComponent(it.productId)).text(it.title))
+					.append($('<span class="minicart__price">').text(it.exists ? usd(it.lineTotal) : '—')));
+				$info.append($('<p class="minicart__opt">').text(it.optTitle || p['composition'] || ''));
+				if (!it.exists) { $info.append($('<p class="minicart__warn">').text('No longer available.')); }
+				else if (!it.enough) { $info.append($('<p class="minicart__warn">').text(it.countstock > 0 ? 'Only ' + it.countstock + ' left.' : 'Sold out.')); }
+				var $qty = $('<div class="minicart__qty">')
+					.append($('<button type="button" aria-label="Decrease quantity">').attr('data-mc-qty', -1).text('−'))
+					.append($('<span>').text(it.qty))
+					.append($('<button type="button" aria-label="Increase quantity">').attr('data-mc-qty', 1).prop('disabled', it.exists && it.qty >= max).text('+'));
+				$info.append($('<div class="minicart__row minicart__row--end">').append($qty)
+					.append($('<button type="button" class="minicart__remove">').attr('data-mc-remove', it.productoptId).text('Remove')));
+				$li.append($info);
+				$list.append($li);
+			});
+
+			$('[data-mc-count]').text(count);
+			setCartCount(count);
+			$('[data-mc-empty]').prop('hidden', res.items.length > 0);
+			$('[data-mc-subtotal]').text(usd(subtotal) + ' USD');
+			var left = FREE_SHIPPING_OVER - subtotal;
+			$('[data-mc-free-text]').text(left > 0 ? 'You’re ' + usd(left) + ' away from free shipping.' : 'You’ve got free shipping!');
+			$('[data-mc-free-bar]').css('width', Math.min(100, Math.round(subtotal / FREE_SHIPPING_OVER * 100)) + '%');
+			$('[data-mc-checkout]').toggleClass('is-disabled', !res.orderable).attr('aria-disabled', String(!res.orderable));
+
+			// Add to your routine : 장바구니에 없고 바로 담을 수 있는(옵션 하나) 상품
+			var pick = Object.keys(miniCartProducts).map(function (k) { return miniCartProducts[k]; })
+				.filter(function (p) { return !inCart[String(p.id)] && !p.soldOut && p['optId']; })
+				.sort(function (a, b) { return (b['bestseller'] ? 1 : 0) - (a['bestseller'] ? 1 : 0) || a.id - b.id; })[0];
+			$('[data-mc-upsell]').prop('hidden', !pick || res.items.length === 0);
+			if (pick) {
+				$('[data-mc-upsell-img]').attr({ src: pick['img'] || 'data:,', alt: '' });
+				$('[data-mc-upsell-name]').text(pick['title'] || '');
+				$('[data-mc-upsell-price]').text(usd(pick['minPrice'] || 0));
+				$('[data-mc-upsell-add]').attr('data-pid', String(pick.id));
+			}
+		});
+	});
+}
+
+function initMiniCart() {
+	if (!$('#minicart').length) { return; }
+	var page = pageName(location.pathname);
+	// 헤더 장바구니 아이콘 : 장바구니 · 결제 화면이 아니면 미니카트를 연다
+	if (page !== 'cart.html' && page !== 'checkout.html') {
+		$(document).on('click', '.header__cart', function (e) { e.preventDefault(); TMM.openMiniCart(); });
+	}
+	$(document).on('click', '[data-minicart-open]', function () { TMM.openMiniCart(); });
+	$(document).on('click', '[data-minicart-close]', TMM.closeMiniCart);
+	$(document).on('keydown', function (e) { if (e.key === 'Escape') { TMM.closeMiniCart(); } });
+	$(document).on('click', '[data-mc-qty]', function () {
+		var $li = $(this).closest('[data-opt]');
+		var now = Number($li.find('.minicart__qty span').text() || 0);
+		cartSetQty($li.attr('data-opt'), now + Number($(this).attr('data-mc-qty')));
+		miniCartRender();
+	});
+	$(document).on('click', '[data-mc-remove]', function () { cartRemove($(this).attr('data-mc-remove')); miniCartRender(); });
+	$(document).on('click', '[data-mc-upsell-add]', function () {
+		var p = miniCartProducts && miniCartProducts[$(this).attr('data-pid')];
+		if (!p) { return; }
+		cartAdd({ productoptId: p['optId'], productId: p['id'], title: p['title'], optTitle: p['optTitle'] || '', img: p['img'] || '', qty: 1 });
+		miniCartRender();
+	});
+	$(document).on('click', '[data-mc-checkout].is-disabled', function (e) {
+		e.preventDefault();
+		TMM.toast('Please review your cart. An item is sold out or no longer available.');
+		location.href = 'cart.html';
+	});
+
+	// 플로팅 "맨 위로" : 한 화면 이상 내려가면 보인다
+	var $top = $('[data-scroll-top]');
+	$(window).on('scroll', function () { $top.prop('hidden', window.scrollY < 400); });
+	$top.on('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 
 /* ---- 카테고리 ---- */
@@ -758,6 +886,7 @@ function renderBusinessInfo() {
 
 $(function () {
 	initHeader();
+	initMiniCart();
 	TMM.categories(renderCategoryMenus);
 	initAnalytics();
 	renderBusinessInfo();

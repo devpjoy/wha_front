@@ -553,7 +553,7 @@ function listener_selected_item() {
 		qty          : qty
 	};
 }
-function listener_add_to_cart() { var item = listener_selected_item(); if (!item) { return; } cartAdd(item); TMM.toast("Added to cart."); }
+function listener_add_to_cart() { var item = listener_selected_item(); if (!item) { return; } cartAdd(item); TMM.openMiniCart(); }
 function listener_buy_now() { var item = listener_selected_item(); if (!item) { return; } buyNowSet(item); location.href = "checkout.html?buynow=1"; }
 
 $(function () {

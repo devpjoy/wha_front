@@ -127,3 +127,56 @@
 
 	</div>
 </div>
+
+<!-- 플로팅 버튼 (피그마 01 HOME 오른쪽 아래 · 52 원형 2개) : 맨 위로 · 장바구니(미니카트 열기). 피그마 모바일 시안에는 없어 PC 에서만 보인다 -->
+<div class="float-btns">
+	<button type="button" class="float-btn float-btn--top" data-scroll-top aria-label="Back to top" hidden>
+		<img src="img/wha/icon-up.svg" alt="" width="22" height="22">
+	</button>
+	<button type="button" class="float-btn float-btn--cart" data-minicart-open aria-label="Open cart">
+		<img src="img/wha/icon-bag-white.svg" alt="" width="22" height="22">
+	</button>
+</div>
+
+<!-- 미니카트 (피그마 07-1 CART DRAWER) : 상품을 담거나 장바구니 아이콘을 누르면 오른쪽에서 열린다. 폭 460 · 뒤 화면 어둡게.
+     그리는 코드는 js/common.js 의 TMM.openMiniCart. 가격 · 재고는 열 때마다 서버에서 받는다 (cartResolve) -->
+<div class="minicart" id="minicart" hidden>
+	<div class="minicart__dim" data-minicart-close></div>
+	<aside class="minicart__panel" role="dialog" aria-modal="true" aria-labelledby="minicart-title">
+		<div class="minicart__head">
+			<h2 class="minicart__title" id="minicart-title">Your cart (<span data-mc-count>0</span>)</h2>
+			<button type="button" class="icon-btn minicart__close" data-minicart-close aria-label="Close cart">
+				<img src="img/wha/icon-close.svg" alt="" width="22" height="22">
+			</button>
+		</div>
+
+		<div class="minicart__body">
+			<div class="minicart__free">
+				<p class="minicart__free-text" data-mc-free-text></p>
+				<div class="minicart__bar"><span data-mc-free-bar></span></div>
+			</div>
+
+			<p class="minicart__empty" data-mc-empty hidden>Your cart is empty.</p>
+			<ul class="minicart__list" data-mc-list></ul>
+
+			<div class="minicart__upsell" data-mc-upsell hidden>
+				<p class="minicart__upsell-title">Add to your routine</p>
+				<div class="minicart__upsell-box">
+					<span class="minicart__upsell-media"><img data-mc-upsell-img src="data:," alt="" width="56" height="56"></span>
+					<div class="minicart__upsell-info">
+						<p class="minicart__upsell-name" data-mc-upsell-name></p>
+						<p class="minicart__upsell-price" data-mc-upsell-price></p>
+					</div>
+					<button type="button" class="minicart__upsell-add" data-mc-upsell-add>+ Add</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="minicart__foot">
+			<p class="minicart__sum"><span>Subtotal</span><span data-mc-subtotal>$0.00 USD</span></p>
+			<p class="minicart__note">Shipping and taxes calculated at checkout.</p>
+			<a class="minicart__checkout" href="checkout.html" data-mc-checkout>CHECK OUT</a>
+			<a class="minicart__view" href="cart.html">View cart</a>
+		</div>
+	</aside>
+</div>
