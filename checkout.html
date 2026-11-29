@@ -13,24 +13,25 @@
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
 	<link rel="stylesheet" href="css/home.css?v=20261118">
-	<link rel="stylesheet" href="css/cart.css?v=20261119">
+	<link rel="stylesheet" href="css/cart.css?v=20261130">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
 <body class="co-body">
 
-<!-- 결제 화면 머리 (피그마 08 CHECKOUT : 로고 + Return to cart 만 있는 간단한 머리) -->
+<!-- 결제 화면 머리 (피그마 08 CHECKOUT : 높이 80 · 가운데 로고 96 만) -->
 <header class="co-top">
 	<a class="co-top__logo" href="index.html"><img src="img/wha/logo-black.png" alt="WHA' YUNSUL" width="425" height="142"></a>
-	<a class="co-top__back" href="cart.html" data-back-cart>Return to cart</a>
 </header>
 
 <!-- 결제 (피그마 08 CHECKOUT (PC) 1440. 모바일 시안이 없어 주문 요약을 위로 올려 세로로 쌓는다)
      PayPal · Apple Pay 버튼은 결제 수단을 Stripe(카드)만 쓰기로 해서 두지 않는다 (WBS 4.3.2).
      카드 번호는 이 화면이 아니라 Stripe 결제 화면에서 받는다 (Apple Pay · Google Pay 도 그 화면에서 기기에 따라 보인다). -->
-<main class="co h-wrap">
+<main class="co">
 
 	<form class="co-form" data-checkout novalidate>
+		<!-- 단계 (피그마 : Cart › Information › Shipping › Payment). 이 화면이 Information · Shipping, Payment 는 Stripe 결제창 -->
+		<p class="co-steps"><a href="cart.html" data-back-cart>Cart</a> › <b>Information</b> › <b>Shipping</b> › Payment</p>
 		<p class="notice notice--error co-error" data-error hidden></p>
 
 		<div class="co-head">
@@ -39,8 +40,10 @@
 		</div>
 		<div class="co-field">
 			<label for="email">Email</label>
-			<input class="co-input" id="email" name="email" type="email" autocomplete="email" required>
+			<input class="co-input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 		</div>
+		<!-- 뉴스레터 (WBS 4.3.2) : 체크하면 주문할 때 이 이메일로 구독 (POST /api/subscriber) -->
+		<label class="co-check"><input type="checkbox" id="newsletter" checked> Email me with news and offers</label>
 
 		<!-- 국제 주소 형식. 나라를 고르면 주/우편번호 칸의 이름과 필수 여부가 바뀐다. 서버 칸에 나눠 담는 방법은 js/shipping.js -->
 		<h2 class="co-title co-title--gap">Shipping address</h2>
@@ -65,7 +68,11 @@
 		</div>
 		<div class="co-field">
 			<label for="address1">Address</label>
-			<input class="co-input" id="address1" name="address1" type="text" autocomplete="shipping street-address" placeholder="Street address, apt, suite" required>
+			<input class="co-input" id="address1" name="address1" type="text" autocomplete="shipping address-line1" required>
+		</div>
+		<div class="co-field">
+			<label for="address2">Apartment, suite, etc. (optional)</label>
+			<input class="co-input" id="address2" name="address2" type="text" autocomplete="shipping address-line2">
 		</div>
 		<div class="co-grid co-grid--3">
 			<div class="co-field">
@@ -105,11 +112,14 @@
 		<p class="co-pay__lead">All transactions are secure and encrypted.</p>
 		<div class="co-pay">
 			<p class="co-pay__title">Credit card</p>
-			<p class="co-pay__text">After you click <b>Pay now</b>, you&rsquo;ll enter your card details on our secure payment page (Stripe). Apple Pay and Google Pay are also available there on supported devices.</p>
+			<p class="co-pay__text">After you click <b>Continue to payment</b>, you&rsquo;ll enter your card details on our secure payment page (Stripe). Apple Pay and Google Pay are also available there on supported devices.</p>
 		</div>
 
-		<button class="h-btn h-btn--fill co-paynow" type="submit">Pay now</button>
-		<p class="co-agree">By clicking Pay now, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+		<div class="co-actions">
+			<a class="co-back" href="cart.html" data-back-cart>&lsaquo; Return to cart</a>
+			<button class="co-paynow" type="submit">CONTINUE TO PAYMENT</button>
+		</div>
+		<p class="co-agree">By continuing to payment, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
 
 		<nav class="co-policy" aria-label="Policies">
 			<a href="terms.html#returns" target="_blank" rel="noopener">Refund policy</a>
@@ -122,6 +132,12 @@
 	<!-- 주문 요약 (금액은 서버 계산 : POST /api/coupon/check) -->
 	<aside class="co-sum">
 		<ul class="co-sum__items" data-order-items></ul>
+		<!-- 할인 코드 (피그마 : Discount code · APPLY). 계산은 서버 POST /api/coupon/check -->
+		<form class="co-promo" data-promo novalidate>
+			<input class="co-input" id="promo-code" type="text" placeholder="Discount code" aria-label="Discount code" autocomplete="off" maxlength="40">
+			<button type="submit" class="co-promo__btn" data-promo-btn>APPLY</button>
+		</form>
+		<p class="co-sum__note co-promo__msg" data-promo-msg hidden></p>
 		<div class="co-sum__rows">
 			<div class="co-sum__row"><span>Subtotal</span><span data-subtotal>&mdash;</span></div>
 			<div class="co-sum__row" data-discount-row hidden><span data-discount-label>Discount</span><span data-discount></span></div>
@@ -131,7 +147,6 @@
 		</div>
 		<div class="co-sum__total"><span>Total</span><span>USD <b data-total>&mdash;</b></span></div>
 		<p class="co-sum__note">Import duties and taxes, if any, are set by your country and may be collected by the carrier on delivery.</p>
-		<p class="co-sum__note" data-promo-msg hidden></p>
 	</aside>
 
 </main>
@@ -164,7 +179,7 @@ var lastCart = null;      // 서버에서 확인한 마지막 장바구니
 var lastQuote = null;     // 서버가 계산한 마지막 금액
 var products = {};        // 상품 번호 → 상품 (썸네일 색)
 var TONE = { '100': 'pink', '200': 'mint', '300': 'yellow' };
-var PAY_LABEL = 'Pay now';
+var PAY_LABEL = 'CONTINUE TO PAYMENT';
 
 // 상품 화면의 "Buy it now" 로 왔으면 장바구니 대신 그 상품 하나만 주문한다 (common.js 의 buyNow*)
 var isBuyNow = new URLSearchParams(location.search).get('buynow') === '1';
@@ -193,13 +208,25 @@ $(function () {
 	shipFillCountrySelect($('#country'), TMM.shipTo(), 'Select a country');
 	listener_country_changed();
 	$(document).on('change', '#country', listener_country_changed);
-	if (isBuyNow) { $('[data-back-cart]').attr('href', 'shop.html').text('Return to shop'); }
+	if (isBuyNow) { $('.co-back').attr('href', 'shop.html').html('&lsaquo; Return to shop'); $('.co-steps [data-back-cart]').attr('href', 'shop.html').text('Shop'); }
 	if (!listener_is_login()) {
 		$('[data-signin]').prop('hidden', false).attr('href', 'login.html?redirect=' + encodeURIComponent('/checkout.html' + location.search));
 	}
 	fill_default_address();
 
 	$(document).on('change', '[name="shipmethod"]', function () { refresh_quote(); });
+	// 할인 코드 : APPLY → 서버 계산 / 적용 중이면 REMOVE
+	if (appliedCoupon) { $('#promo-code').val(appliedCoupon); }
+	$(document).on('submit', '[data-promo]', function (e) {
+		e.preventDefault();
+		if ($('[data-promo-btn]').attr('data-applied')) { clear_coupon(); $('#promo-code').val(''); promo_msg(''); refresh_quote(); return; }
+		var code = $.trim($('#promo-code').val()).toUpperCase();
+		if (!code) { return promo_msg('Please enter a code.', true); }
+		appliedCoupon = code;
+		try { sessionStorage.setItem(COUPON_STORE, code); } catch (err) { }
+		promo_msg('');
+		refresh_quote();
+	});
 	$(document).on('submit', '[data-checkout]', function (e) { e.preventDefault(); place_order(); });
 
 	if (checkoutList().length === 0) {
@@ -258,12 +285,13 @@ function fill_default_address() {
 }
 
 /* 배송지 한 건을 입력칸에. overwrite 면 칸을 모두 바꾸고(고른 경우), 아니면 빈 칸만 채운다(처음).
-   피그마는 주소 칸이 하나라서 저장된 주소의 상세 주소(address2)는 뒤에 붙인다. */
-var SHIP_FIELDS = ['#firstname', '#lastname', '#address1', '#city', '#state', '#postcode', '#phone'];
+   피그마 08 은 Address · Apartment 두 칸이라 저장된 주소도 나눠 채운다. */
+var SHIP_FIELDS = ['#firstname', '#lastname', '#address1', '#address2', '#city', '#state', '#postcode', '#phone'];
 function apply_saved_address(a, overwrite) {
 	var v = {
 		'#firstname': a['firstname'], '#lastname': a['lastname'],
-		'#address1': [a['address1'], a['address2']].filter(function (x) { return x && $.trim(x); }).join(', '),
+		'#address1': a['address1'] || '',
+		'#address2': a['address2'] || '',
 		'#city': a['city'], '#state': a['state'], '#postcode': a['postcode'], '#phone': a['phone']
 	};
 	if (overwrite || !$('#country').val()) { $('#country').val(a['country'] || ''); listener_country_changed(); }
@@ -368,6 +396,10 @@ function show_quote(q) {
 	$('[data-discount]').text('−' + usd(q.discount || 0));
 	$('[data-shipping]').text(q.shipping > 0 ? usd(q.shipping) : (q.shippingsaved > 0 ? 'Free (' + q.code + ')' : 'Free'));
 	$('[data-total]').text(usd(q.total));
+	var on = !!(q.code && q.ok);
+	$('[data-promo-btn]').text(on ? 'REMOVE' : 'APPLY').attr('data-applied', on ? '1' : null);
+	$('#promo-code').prop('readonly', on);
+	if (on) { promo_msg('Code ' + q.code + ' applied.', false); }
 }
 
 function clear_coupon() {
@@ -416,10 +448,12 @@ function place_order() {
 	$('#phone').val(phone);
 
 	// 서버 칸(address · addressdetail · postnum)에 맞춰 나눠 담는다 (js/shipping.js)
-	var addr = shipComposeAddress(addr1, '', city, state, zip, country);
+	var addr = shipComposeAddress(addr1, $('#address2').val(), city, state, zip, country);
 
 	setPay(false, 'Checking availability…');
 	$('[data-error]').prop('hidden', true);
+	// "Email me with news and offers" : 구독은 주문과 따로 (실패해도 주문은 계속)
+	if ($('#newsletter').prop('checked')) { func_ajax({ url: '/api/subscriber', type: 'POST', param: { email: email }, success: function () { }, error: function () { } }); }
 
 	// 주문을 만들기 전에 재고 · 가격을 한 번 더 확인한다
 	cartResolve(function (res) {

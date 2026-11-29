@@ -430,3 +430,60 @@
 	.cp-sum { order: 2; }
 	.cp-also { order: 3; margin-block-start: 16px; }
 }
+
+/* =================================================================
+ * 결제 (피그마 08 CHECKOUT (PC) 1440, WBS 3.2.7) — 위 co- 규칙을 피그마 값으로 덮는다
+ * 머리 80 · 가운데 로고 96 / 왼쪽 양식 488 (왼쪽 160) · 오른쪽 절반 Soft White + 왼쪽 선 / 칸 50 · 라벨 13 Medium
+ * 모바일 : 주문 요약을 위에, 양식을 아래에 (기존 규칙)
+ * ================================================================= */
+.co-body { background: #fff; }
+.co-top { justify-content: center; height: 56px; border-bottom: 1px solid var(--border); }
+.co-top__logo { width: 72px; }
+.co { padding: 0; }
+.co-form { padding: 24px 20px 48px; }
+.co-steps { margin: 0 0 24px; font-size: 13px; line-height: 20.8px; color: var(--dark-gray); }
+.co-steps a { color: var(--dark-gray); text-decoration: underline; }
+.co-steps b { font-weight: 500; color: var(--ink); }
+.co-title { font-size: 17px; line-height: 23.8px; letter-spacing: 0; }
+.co-title--gap { margin-block-start: 32px; }
+.co-field label { font-size: 13px; font-weight: 500; }
+.co-input { height: 50px; border-color: var(--border); font-size: 15px; }
+.co-input::placeholder { color: #8a8a8a; }
+.co-check { display: flex; align-items: center; gap: 12px; margin: -4px 0 0; font-size: 14px; color: var(--dark-gray); cursor: pointer; }
+.co-check input { width: 15px; height: 15px; margin: 0; accent-color: var(--soft-black); }
+.co-ship__opt { border-color: var(--border); }
+.co-ship__opt:has(input:checked) { border-color: var(--soft-black); }
+.co-pay { border-color: var(--border); background: var(--soft-white); }
+.co-actions { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: space-between; gap: 16px; margin-block-start: 32px; }
+.co-back { font-size: 13px; line-height: 20.8px; color: var(--dark-gray); }
+.co-back:hover { color: var(--ink); text-decoration: underline; }
+.co-paynow { width: 100%; height: 52px; margin: 0; padding-inline: 28px; border: 0; background: var(--soft-black); color: #fff; font-size: 14px; font-weight: 500; letter-spacing: 1.4px; cursor: pointer; }
+.co-paynow:hover { background: var(--brand-hover); }
+.co-sum { padding: 24px 20px; background: var(--soft-white); border-bottom: 1px solid var(--border); }
+.co-item { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.co-item__media { width: 64px; height: 66px; border: 1px solid var(--border); background: #fff; }
+.co-item__media img { width: 100%; height: 100%; object-fit: cover; }
+.co-item__name { font-size: 14px; font-weight: 500; }
+.co-item__qty { margin-top: 2px; font-size: 13px; color: var(--dark-gray); }
+.co-sum__items { gap: 20px; border-bottom: 0; padding-block-end: 20px; }
+.co-promo { display: flex; gap: 10px; }
+.co-promo .co-input { flex: 1; min-width: 0; }
+.co-promo__btn { flex: none; width: 72px; height: 50px; padding: 0; border: 1px solid var(--soft-black); background: #fff; font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer; }
+.co-promo__btn:hover { background: var(--soft-black); color: #fff; }
+.co-promo__msg { margin-top: 8px; }
+.co-sum__rows { gap: 22px; padding-block: 20px; border-bottom: 0; }
+.co-sum__row { font-size: 14px; }
+.co-sum__row:nth-child(n+2) span:first-child { color: var(--dark-gray); }
+.co-sum__total { padding-block-start: 4px; font-size: 18px; font-weight: 700; }
+
+@media (min-width: 990px) {
+	.co-top { height: 80px; }
+	.co-top__logo { width: 96px; }
+	.co { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 80px); gap: 0; }
+	.co-form { width: 100%; max-width: 648px; justify-self: end; padding: 48px 72px 80px 160px; }
+	.co-steps { margin-bottom: 28px; }
+	.co-sum { order: 0; position: static; align-self: stretch; padding: 48px 160px 80px 57px; border-left: 1px solid var(--border); border-bottom: 0; }
+	.co-sum > * { max-width: 503px; }
+	.co-actions { flex-wrap: nowrap; margin-top: 28px; }
+	.co-paynow { width: 258px; }
+}
