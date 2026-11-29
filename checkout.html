@@ -8,7 +8,7 @@
 	<link rel="icon" href="favicon.ico?v=2">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 	<meta name="theme-color" content="#ffffff">
-	<title>Checkout — amocosplus</title>
+	<title>Checkout — WHA' YUNSUL</title>
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
@@ -171,8 +171,8 @@ var isBuyNow = new URLSearchParams(location.search).get('buynow') === '1';
 function checkoutList() { return isBuyNow ? buyNowGet() : cartGet(); }
 function shipMethod() { return $('[name="shipmethod"]:checked').val() || 'standard'; }
 
-// 장바구니에서 적용한 할인 코드 (sessionStorage 'amocosplus.coupon', cart.html 과 같은 키)
-var COUPON_STORE = 'amocosplus.coupon';
+// 장바구니에서 적용한 할인 코드 (sessionStorage 'wha.coupon', cart.html 과 같은 키)
+var COUPON_STORE = 'wha.coupon';
 var appliedCoupon = (function () { try { return sessionStorage.getItem(COUPON_STORE) || null; } catch (e) { return null; } })();
 
 /* 나라에 맞게 주/우편번호/전화 칸을 바꾼다 */

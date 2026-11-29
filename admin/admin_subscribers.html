@@ -9,7 +9,7 @@
 	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=2">
 	<meta name="theme-color" content="#ffffff">
 	<meta name="robots" content="noindex, nofollow">
-	<title>이메일 구독자 · amocosplus 관리자</title>
+	<title>이메일 구독자 · WHA' YUNSUL 관리자</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
@@ -39,7 +39,7 @@
 			</button>
 
 			<p class="admin-top__crumb">
-				<a href="admin_main.html">amocosplus</a> / <span data-crumb-slot>운영 개요</span>
+				<a href="admin_main.html">WHA' YUNSUL</a> / <span data-crumb-slot>운영 개요</span>
 			</p>
 
 			<div class="admin-top__right">
@@ -183,7 +183,7 @@ function download_csv() {
 			var blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
 			var a = document.createElement('a');
 			a.href = URL.createObjectURL(blob);
-			a.download = 'amocosplus_subscribers_' + dateToStringFormat(new Date()) + (subStatus === '100' ? '_subscribed' : subStatus === '900' ? '_unsubscribed' : '') + '.csv';
+			a.download = 'wha_subscribers_' + dateToStringFormat(new Date()) + (subStatus === '100' ? '_subscribed' : subStatus === '900' ? '_unsubscribed' : '') + '.csv';
 			document.body.appendChild(a); a.click(); a.remove();
 			setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
 		},

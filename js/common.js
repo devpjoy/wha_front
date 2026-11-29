@@ -58,7 +58,7 @@ const TMM = {
 
 /** 주소에서 파일 이름만 꺼낸다 (/a/b/shop.html?x=1 → shop.html) */
 /** 모바일 메뉴에서 고른 배송 나라 (없으면 '') */
-TMM.SHIP_TO_KEY = 'amocosplus.shipTo';
+TMM.SHIP_TO_KEY = 'wha.shipTo';
 TMM.shipTo = function () { try { return localStorage.getItem(TMM.SHIP_TO_KEY) || ''; } catch (e) { return ''; } };
 
 function pageName(url) {
@@ -243,7 +243,7 @@ function cartRemove(productoptId) {
 function cartClear() {
 	cartSet([]);
 	// 장바구니 · 결제 화면에서 적용한 할인 코드도 같이 지운다 (cart.html / checkout.html)
-	try { sessionStorage.removeItem('amocosplus.coupon'); } catch (e) { }
+	try { sessionStorage.removeItem('wha.coupon'); } catch (e) { }
 }
 
 /** 담긴 상품 개수(수량 합계) */
@@ -734,8 +734,8 @@ function renderBusinessInfo() {
 	});
 	$contact.prop('hidden', !$.trim(b.email || '') && !$.trim(b.phone || ''));
 
-	// 약관 등에 나오는 회사 이름 (없으면 amocosplus)
-	$('[data-business-name]').text($.trim(b.company || '') || 'amocosplus');
+	// 약관 등에 나오는 회사 이름 (없으면 WHA' YUNSUL)
+	$('[data-business-name]').text($.trim(b.company || '') || 'WHA\' YUNSUL');
 }
 
 /* ---- 시작 ---- */
