@@ -192,51 +192,65 @@
 
 					<!-- 상품 상세 화면 (WBS 3.2.4 · 4.1.4). 비우면 그 영역이 화면에서 숨는다. 줄마다 하나씩, 이름과 설명은 | 로 나눈다. -->
 					<section class="card-a">
-						<div class="card-a__head"><h2 class="card-a__title">상세 화면 (성분 · 임상 결과)</h2></div>
+						<div class="card-a__head"><h2 class="card-a__title">상세 화면 (피그마 05 PDP)</h2></div>
 
 						<div class="f">
-							<label class="f__label" for="detail_product_eyebrow">상품명 위 작은 글씨</label>
+							<label class="f__label" for="detail_product_eyebrow">기능성 배지 (상품명 위)</label>
 							<input class="in" id="detail_product_eyebrow" type="text" maxlength="120"
-							       placeholder="예: SILTARAE™ DEEP CARE · FIRMING & ELASTICITY">
+							       placeholder="예: MFDS-REVIEWED BRIGHTENING · WRINKLE CARE">
 						</div>
 
 						<div class="f">
 							<label class="f__label" for="detail_product_intro">소개 문단</label>
 							<textarea class="ta" id="detail_product_intro" rows="3" maxlength="500"
-							          placeholder="예: For skin that's lost its firmness. NMN and low-molecular collagen in a Siltarae™ hydrogel sheet."></textarea>
+							          placeholder="예: A daily ampoule with 10,000 ppm PDRN for dull, tired-looking skin. Helps brighten, smooth and hydrate with a light, non-sticky texture."></textarea>
 							<p class="f__help">가격 바로 아래에 나옵니다. "Details" 펼침에는 위의 "상세 설명"이 나옵니다.</p>
 						</div>
 
 						<div class="f">
-							<label class="f__label" for="detail_product_keyingredients">핵심 성분 (What's inside)</label>
+							<label class="f__label" for="detail_product_keyingredients">Key Ingredients (핵심 성분)</label>
 							<textarea class="ta" id="detail_product_keyingredients" rows="4"
-							          placeholder="NMN | Supports your skin's own energy (NAD+), which keeps it firm and dense.&#10;Low-molecular collagen | Small enough to absorb into the skin."></textarea>
+							          placeholder="10,000 ppm PDRN | Salmon-derived PDRN in powder form.&#10;Brightening care | Niacinamide and tranexamic acid for a brighter-looking skin tone."></textarea>
 							<p class="f__help">한 줄에 성분 하나. <b>성분 이름 | 설명</b> 으로 씁니다.</p>
 						</div>
 
 						<div class="f">
-							<label class="f__label" for="detail_product_absorption">흡수율 수치</label>
-							<input class="in" id="detail_product_absorption" type="text" maxlength="40" placeholder="예: [290]%">
-							<p class="f__help">"Take it off when it's clear" 영역의 큰 숫자입니다.</p>
+							<label class="f__label" for="detail_product_goodfor">Good for (고민 문구)</label>
+							<input class="in" id="detail_product_goodfor" type="text" maxlength="300"
+							       placeholder="예: Dull-looking skin, Loss of firmness, Dryness">
+							<p class="f__help">쉼표로 구분합니다. 가격 아래 "Good for" 칩으로 나옵니다.</p>
 						</div>
 
 						<div class="f">
-							<label class="f__label" for="detail_product_clinical">임상 결과 (What the tests showed)</label>
-							<textarea class="ta" id="detail_product_clinical" rows="6"
-							          placeholder="167.86% | Improvement in surface radiance after 1 use&#10;19.73% | Fewer visible pores"></textarea>
-							<p class="f__help">한 줄에 하나. <b>수치 | 설명</b> 으로 씁니다. 최대 8칸이 보기 좋습니다.</p>
+							<label class="f__label" for="detail_product_formulation">Formulation (제형 이야기)</label>
+							<textarea class="ta" id="detail_product_formulation" rows="4"
+							          placeholder="Why powdered PDRN&#10;Liquid PDRN contains a lot of water. We use powdered PDRN, and after 11 formulation trials we reached 10,000 ppm in a light texture.&#10;Glyceryl glucoside, ectoin and saccharide isomerate help keep skin hydrated."></textarea>
+							<p class="f__help"><b>첫 줄 = 제목</b>, 다음 줄부터 한 줄에 한 문단. 사진은 아래 "제형 사진". 비우면 영역이 나오지 않습니다.</p>
 						</div>
 
 						<div class="f">
-							<label class="f__label" for="detail_product_clinicalnote">임상 각주</label>
-							<input class="in" id="detail_product_clinicalnote" type="text" maxlength="300"
-							       placeholder="예: *Test institution, subjects and period. Individual results may vary.">
+							<label class="f__label" for="detail_product_howto">How to Use (사용 단계)</label>
+							<textarea class="ta" id="detail_product_howto" rows="3"
+							          placeholder="Daily use | After toner, apply 2–3 drops and pat gently until absorbed.&#10;With a sheet mask | After the PDRN Rejuvenating Glow Mask, apply the ampoule for extra care.&#10;For dry skin | Layer with the Pepsolution Hydra Ampoule for added moisture."></textarea>
+							<p class="f__help">한 줄에 한 단계, <b>제목 | 설명</b> (최대 3줄). 사진은 아래 "사용법 이미지" 순서대로 붙습니다.</p>
+						</div>
+
+						<div class="f">
+							<label class="f__label" for="detail_product_precautions">사용법 · 주의사항 (펼침)</label>
+							<textarea class="ta" id="detail_product_precautions" rows="4" placeholder="For external use only. Stop use if irritation occurs. ..."></textarea>
+							<p class="f__help">"How to use &amp; precautions" 펼침에 나옵니다 (영문).</p>
+						</div>
+
+						<div class="f">
+							<label class="f__label" for="detail_product_pairs">Pairs well with (함께 볼 상품 번호)</label>
+							<input class="in" id="detail_product_pairs" type="text" maxlength="200" placeholder="예: 4, 15, 6, 9">
+							<p class="f__help">상품 번호를 쉼표로 (최대 4개, 상품 관리 목록의 번호). 비우면 같은 고민 상품을 보여줍니다.</p>
 						</div>
 
 						<div class="f">
 							<label class="f__label" for="detail_product_ingredients">전성분 (INCI)</label>
 							<textarea class="ta" id="detail_product_ingredients" rows="4" placeholder="Water, Glycerin, ..."></textarea>
-							<p class="f__help">"Ingredients" 펼침에 나옵니다 (영문).</p>
+							<p class="f__help">"Full ingredients (INCI)" 펼침에 나옵니다 (영문).</p>
 						</div>
 					</section>
 
@@ -326,8 +340,8 @@
 
 					<div class="f__row" style="margin-block-start:var(--sp-md)">
 						<div class="f">
-							<label class="f__label" for="create_productopt_title">새 옵션명</label>
-							<input class="in" id="create_productopt_title" type="text" placeholder="예: 기본 / Ivory / 큰 사이즈">
+							<label class="f__label" for="create_productopt_title">새 옵션명 <span class="f__help">(굵은 줄 | 작은 줄, 할인 전 가격을 넣으면 SAVE % 표시)</span></label>
+							<input class="in" id="create_productopt_title" type="text" placeholder="예: 30 ml | Single · 30 ml × 2 | Duo">
 						</div>
 						<div class="f">
 							<label class="f__label" for="create_productopt_price">판매가 ($)</label>
@@ -378,7 +392,7 @@
 						<h2 class="card-a__title">사용법 이미지</h2>
 						<div class="card-a__tools"><span class="f__help">현재 <b data-usage-count>0</b>장</span></div>
 					</div>
-					<p class="f__help" style="margin-top:0">상품 상세 화면의 사용법 안내 슬라이드에 나옵니다. 가로로 긴 이미지(기획안 약 1320×540)를 권장합니다.</p>
+					<p class="f__help" style="margin-top:0">상품 상세 "How to Use" 단계마다 순서대로 한 장씩 붙습니다 (피그마 384×340).</p>
 
 					<ul class="imglist" id="list_productimg_usage"></ul>
 					<p class="f__help" data-usage-empty hidden>아직 사용법 이미지가 없습니다. 아래에서 추가하세요.</p>
@@ -393,6 +407,44 @@
 					</div>
 				</section>
 
+
+				<!-- [서버연동] 성분 사진 (productimg cate 300, WBS 4.1.1) : 상품 상세의 Key Ingredients 옆 사진. 첫 장만 쓴다 -->
+				<section class="card-a" id="card_productimg_ingredient" style="margin-block-start:var(--admin-gap);display:none">
+					<div class="card-a__head">
+						<h2 class="card-a__title">성분 사진</h2>
+						<div class="card-a__tools"><span class="f__help">현재 <b data-ingredient-count>0</b>장</span></div>
+					</div>
+					<p class="f__help" style="margin-top:0">상품 상세 "Key Ingredients" 왼쪽 사진 (피그마 560×620, 세로가 약간 긴 사진).</p>
+					<ul class="imglist" id="list_productimg_ingredient"></ul>
+					<p class="f__help" data-ingredient-empty hidden>아직 사진이 없습니다. 없으면 상세 사진 중 하나를 대신 씁니다.</p>
+					<div class="f" style="margin-block-start:var(--sp-md)">
+						<span class="f__label">사진 추가</span>
+						<label class="in" for="create_productimg_ingredient_files" style="display:flex;align-items:center;gap:12px;cursor:pointer">
+							<span class="btn-a btn-a--sm">+ 사진 선택</span>
+							<span class="f__help" style="margin:0" data-ingredient-name>JPG, PNG</span>
+						</label>
+						<input id="create_productimg_ingredient_files" type="file" accept="image/png,image/jpeg" multiple hidden>
+					</div>
+				</section>
+
+				<!-- [서버연동] 제형 사진 (productimg cate 400, WBS 4.1.1) : 상품 상세의 Formulation 옆 사진. 첫 장만 쓴다 -->
+				<section class="card-a" id="card_productimg_formulation" style="margin-block-start:var(--admin-gap);display:none">
+					<div class="card-a__head">
+						<h2 class="card-a__title">제형 사진</h2>
+						<div class="card-a__tools"><span class="f__help">현재 <b data-formulation-count>0</b>장</span></div>
+					</div>
+					<p class="f__help" style="margin-top:0">상품 상세 "Formulation" 오른쪽 사진 (피그마 560×520).</p>
+					<ul class="imglist" id="list_productimg_formulation"></ul>
+					<p class="f__help" data-formulation-empty hidden>아직 사진이 없습니다. 없으면 상세 사진 중 하나를 대신 씁니다.</p>
+					<div class="f" style="margin-block-start:var(--sp-md)">
+						<span class="f__label">사진 추가</span>
+						<label class="in" for="create_productimg_formulation_files" style="display:flex;align-items:center;gap:12px;cursor:pointer">
+							<span class="btn-a btn-a--sm">+ 사진 선택</span>
+							<span class="f__help" style="margin:0" data-formulation-name>JPG, PNG</span>
+						</label>
+						<input id="create_productimg_formulation_files" type="file" accept="image/png,image/jpeg" multiple hidden>
+					</div>
+				</section>
 				<div class="form-foot">
 					<p class="form-foot__note" data-saved-at>아직 저장하지 않았습니다.</p>
 					<div class="form-foot__btns">
@@ -522,6 +574,9 @@ $(document).ready(function () {
 		search_productopt();       // 옵션 목록
 		search_productimg("gallery");   // 상세 사진 목록
 		search_productimg("usage");     // 사용법 이미지 목록
+		search_productimg("ingredient");  // 성분 사진 (Key Ingredients 옆)
+		search_productimg("formulation"); // 제형 사진 (Formulation 옆)
+		$("#card_productimg_ingredient, #card_productimg_formulation").show();
 		$("#card_productopt").show();
 		$("#card_productimg").show();
 		$("#card_productimg_usage").show();
@@ -612,9 +667,11 @@ function create_product() {
 		eyebrow        : $.trim($("#detail_product_eyebrow").val()),
 		intro          : $.trim($("#detail_product_intro").val()),
 		keyingredients : $.trim($("#detail_product_keyingredients").val()),
-		absorption     : $.trim($("#detail_product_absorption").val()),
-		clinical       : $.trim($("#detail_product_clinical").val()),
-		clinicalnote   : $.trim($("#detail_product_clinicalnote").val()),
+		goodfor        : $.trim($("#detail_product_goodfor").val()),
+		formulation    : $.trim($("#detail_product_formulation").val()),
+		howto          : $.trim($("#detail_product_howto").val()),
+		precautions    : $.trim($("#detail_product_precautions").val()),
+		pairs          : $.trim($("#detail_product_pairs").val()),
 		ingredients    : $.trim($("#detail_product_ingredients").val()),
 		concerns       : concern_value(),
 		bestseller     : $("#detail_product_bestseller").prop("checked"),
@@ -669,9 +726,11 @@ function update_product() {
 		eyebrow        : $.trim($("#detail_product_eyebrow").val()),
 		intro          : $.trim($("#detail_product_intro").val()),
 		keyingredients : $.trim($("#detail_product_keyingredients").val()),
-		absorption     : $.trim($("#detail_product_absorption").val()),
-		clinical       : $.trim($("#detail_product_clinical").val()),
-		clinicalnote   : $.trim($("#detail_product_clinicalnote").val()),
+		goodfor        : $.trim($("#detail_product_goodfor").val()),
+		formulation    : $.trim($("#detail_product_formulation").val()),
+		howto          : $.trim($("#detail_product_howto").val()),
+		precautions    : $.trim($("#detail_product_precautions").val()),
+		pairs          : $.trim($("#detail_product_pairs").val()),
 		ingredients    : $.trim($("#detail_product_ingredients").val()),
 		concerns       : concern_value(),
 		bestseller     : $("#detail_product_bestseller").prop("checked"),
@@ -887,10 +946,12 @@ function delete_productopt(obj_id) {
      POST /api/default/uploadFile  →  "/image/파일명" 을 돌려준다
    (예전 서버는 "http://localhost:8080/image/파일명" 을 돌려줘서, 혹시 주소가 붙어 와도 경로만 떼어 productimg 에 등록한다)
    ---------------------------------------------------------------------- */
-/* 사진 종류 두 가지 (서버 productimg.cate) : 같은 함수로 올리기 · 순서 · 삭제를 한다 */
+/* 사진 종류 (서버 productimg.cate : 100 상세 · 200 사용법 · 300 성분 · 400 제형) : 같은 함수로 올리기 · 순서 · 삭제를 한다 */
 var IMG_KINDS = {
 	gallery: { cate: 100, label: "상세 사진", list: "#list_productimg",       count: "[data-img-count]",   empty: "[data-img-empty]",   input: "#create_productimg_files",       name: "[data-imgs-name]",  items: [] },
-	usage:   { cate: 200, label: "사용법 이미지", list: "#list_productimg_usage", count: "[data-usage-count]", empty: "[data-usage-empty]", input: "#create_productimg_usage_files", name: "[data-usage-name]", items: [] }
+	usage:   { cate: 200, label: "사용법 이미지", list: "#list_productimg_usage", count: "[data-usage-count]", empty: "[data-usage-empty]", input: "#create_productimg_usage_files", name: "[data-usage-name]", items: [] },
+	ingredient:  { cate: 300, label: "성분 사진", list: "#list_productimg_ingredient",  count: "[data-ingredient-count]",  empty: "[data-ingredient-empty]",  input: "#create_productimg_ingredient_files",  name: "[data-ingredient-name]",  items: [] },
+	formulation: { cate: 400, label: "제형 사진", list: "#list_productimg_formulation", count: "[data-formulation-count]", empty: "[data-formulation-empty]", input: "#create_productimg_formulation_files", name: "[data-formulation-name]", items: [] }
 };
 var IMG_NAME_HELP = "JPG, PNG · 여러 장 한번에 선택할 수 있습니다";
 
@@ -1088,6 +1149,8 @@ $(function () {
 	$(document).on("change", "#create_productimg_usage_files", function () {
 		create_productimg(this.files, "usage");
 	});
+	$(document).on("change", "#create_productimg_ingredient_files", function () { create_productimg(this.files, "ingredient"); });
+	$(document).on("change", "#create_productimg_formulation_files", function () { create_productimg(this.files, "formulation"); });
 	$(document).on("click", "[data-img-up]", function () {
 		move_productimg($(this).attr("data-id"), -1, $(this).attr("data-kind"));
 	});
