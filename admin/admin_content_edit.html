@@ -72,20 +72,21 @@
 							<span class="f__label">유형</span>
 							<div class="choices">
 								<label class="choice"><input type="radio" name="cate" value="100" checked> 팝업 <span class="f__help">(첫 화면에 뜨는 창)</span></label>
-								<label class="choice"><input type="radio" name="cate" value="200"> 배너 <span class="f__help">(첫 화면 맨 위 큰 그림 자리)</span></label>
+								<label class="choice"><input type="radio" name="cate" value="200"> Hero 배너 <span class="f__help">(첫 화면 맨 위 슬라이드)</span></label>
+								<label class="choice"><input type="radio" name="cate" value="300"> UGC 카드 <span class="f__help">(첫 화면 "WHA' YUNSUL in Real Life")</span></label>
 							</div>
 						</div>
 						<div class="f" data-banner-only hidden>
-							<label class="f__label" for="detail_popup_eyebrow">상단 문구</label>
+							<label class="f__label" for="detail_popup_eyebrow" data-l-eyebrow>상단 문구</label>
 							<input class="in" id="detail_popup_eyebrow" type="text" maxlength="60" placeholder="SEPTEMBER CARE">
 						</div>
 						<div class="f">
-							<label class="f__label" for="detail_popup_title">제목 <span class="req">*</span></label>
+							<label class="f__label" for="detail_popup_title"><span data-l-title>제목</span> <span class="req">*</span></label>
 							<input class="in" id="detail_popup_title" type="text" maxlength="120" placeholder="Little routines, big love.">
 							<p class="f__err" data-err-for="title" hidden>제목을 입력해 주세요.</p>
 						</div>
 						<div class="f">
-							<label class="f__label" for="detail_popup_content">내용</label>
+							<label class="f__label" for="detail_popup_content" data-l-content>내용</label>
 							<textarea class="ta" id="detail_popup_content" rows="3" maxlength="500" placeholder="Gentle care for every coat — 20% off this week."></textarea>
 							<p class="f__help">고객 화면은 영어라 제목 · 내용도 영어로 써 주세요.</p>
 						</div>
@@ -100,11 +101,11 @@
 						</div>
 						<div class="f__row">
 							<div class="f" data-banner-only hidden>
-								<label class="f__label" for="detail_popup_buttontext">버튼 문구</label>
+								<label class="f__label" for="detail_popup_buttontext" data-l-button>버튼 문구</label>
 								<input class="in" id="detail_popup_buttontext" type="text" maxlength="30" placeholder="Shop now">
 							</div>
 							<div class="f">
-								<label class="f__label" for="detail_popup_url">연결 주소</label>
+								<label class="f__label" for="detail_popup_url" data-l-url>연결 주소</label>
 								<input class="in" id="detail_popup_url" type="text" placeholder="/shop.html?category=firming">
 								<p class="f__help">누르면 이동할 곳. 비워 두면 눌러도 이동하지 않습니다.</p>
 							</div>
@@ -217,7 +218,8 @@ $(document).ready(function () {
 	} else {
 		$(".admin-head__title").text("팝업 · 배너 등록");
 		// 목록의 "+ 배너 만들기" 에서 왔으면 배너로 시작
-		if (new URLSearchParams(location.search).get("cate") === "200") { $('input[name="cate"][value="200"]').prop("checked", true); }
+		var qc = new URLSearchParams(location.search).get("cate");
+		if (qc === "200" || qc === "300") { $('input[name="cate"][value="' + qc + '"]').prop("checked", true); }
 	}
 	listener_type();
 	listener_period();
@@ -234,7 +236,7 @@ function detail_popup() {
 	_data.param = { id: popupId };
 
 	_data.success = function (d) {
-		$('input[name="cate"][value="' + (Number(d["cate"]) === 200 ? 200 : 100) + '"]').prop("checked", true);
+		$('input[name="cate"][value="' + ([200, 300].indexOf(Number(d["cate"])) >= 0 ? Number(d["cate"]) : 100) + '"]').prop("checked", true);
 		$("#detail_popup_eyebrow").val(d["eyebrow"] || "");
 		$("#detail_popup_title").val(d["title"] || "");
 		$("#detail_popup_content").val(d["content"] || "");
@@ -273,8 +275,8 @@ function collect_popup() {
 		title       : $.trim($("#detail_popup_title").val()),
 		content     : $("#detail_popup_content").val(),
 		url         : $.trim($("#detail_popup_url").val()),
-		eyebrow     : cate === 200 ? $.trim($("#detail_popup_eyebrow").val()) : "",
-		buttontext  : cate === 200 ? $.trim($("#detail_popup_buttontext").val()) : "",
+		eyebrow     : cate !== 100 ? $.trim($("#detail_popup_eyebrow").val()) : "",
+		buttontext  : cate !== 100 ? $.trim($("#detail_popup_buttontext").val()) : "",
 		target      : Number($("#detail_popup_target").val()),
 		closeoption : Number($("#detail_popup_closeoption").val()),
 		sequence    : seq === "" ? null : Number(seq),
@@ -349,10 +351,24 @@ function listener_put_popup(_param) {
 }
 
 /* ── ③ 화면 바꾸기 : 유형별 칸, 기간 칸, 미리보기 ─────────────────────────── */
+/* 유형별 칸 이름 (WBS 4.2.1 · 4.2.2) : 팝업 100 · Hero 배너 200 · UGC 카드 300 (같은 표를 쓴다) */
+var TYPE_LABELS = {
+	100: { title: "제목", content: "내용", url: "연결 주소", img: "팝업 사진 (선택)" },
+	200: { eyebrow: "상단 문구 (예: KOREAN FUNCTIONAL SKINCARE)", title: "제목", content: "설명", button: "버튼 문구 (예: SHOP NOW)", url: "버튼 연결 주소", img: "가로로 긴 사진 (1440×720 이상)" },
+	300: { eyebrow: "할인 배지 (예: −15%, 비우면 [−00%], - 면 숨김)", title: "연결 상품 이름 (상품명과 똑같이)", content: "영상 주소 (선택, .mp4)", button: "할인가 (예: $20.83)", url: "연결 주소 (비우면 상품 이름으로 찾음)", img: "썸네일 · 라이프 컷 (세로 사진)" }
+};
 function listener_type() {
-	let banner = currentCate() === 200;
+	let cate = currentCate(), banner = cate !== 100, L = TYPE_LABELS[cate];
 	$("[data-banner-only]").prop("hidden", !banner);
 	$("[data-popup-only]").prop("hidden", banner);
+	$("[data-l-eyebrow]").text(L.eyebrow || "상단 문구");
+	$("[data-l-title]").text(L.title);
+	$("[data-l-content]").text(L.content);
+	$("[data-l-button]").text(L.button || "버튼 문구");
+	$("[data-l-url]").text(L.url);
+	$("[data-img-name]").text(L.img);
+	$("#detail_popup_title").attr("placeholder", cate === 300 ? "PDRN Revive Illuminate Ampoule" : "Functional skincare for your skin's balance");
+	$("#detail_popup_url").attr("placeholder", cate === 300 ? "/product.html?id=3" : "/shop.html?category=skin-care");
 }
 
 function listener_period() {
@@ -361,7 +377,7 @@ function listener_period() {
 }
 
 function listener_preview() {
-	let banner = currentCate() === 200;
+	let banner = currentCate() !== 100;
 	$("[data-p-eyebrow]").text(banner ? ($("#detail_popup_eyebrow").val() || "") : "");
 	$("[data-p-title]").text($("#detail_popup_title").val() || "제목을 입력하세요");
 	$("[data-p-desc]").text($("#detail_popup_content").val() || "");

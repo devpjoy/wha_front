@@ -111,7 +111,8 @@
 						<select class="sel" id="search_popup_cate">
 							<option value="">전체</option>
 							<option value="100">팝업</option>
-							<option value="200">배너</option>
+							<option value="200">Hero 배너</option>
+							<option value="300">UGC 카드</option>
 						</select>
 					</div>
 					<div class="f" style="margin:0">
@@ -156,7 +157,8 @@
 
 			<div class="actions">
 				<a class="btn-a btn-a--primary" href="admin_content_edit.html">+ 팝업 만들기</a>
-				<a class="btn-a btn-a--primary" href="admin_content_edit.html?cate=200">+ 배너 만들기</a>
+				<a class="btn-a btn-a--primary" href="admin_content_edit.html?cate=200">+ Hero 배너 만들기</a>
+				<a class="btn-a btn-a--primary" href="admin_content_edit.html?cate=300">+ UGC 카드 만들기</a>
 				<button class="btn-a" type="button" data-bulk="END" data-needs-pick>선택 콘텐츠 종료</button>
 			</div>
 
@@ -242,9 +244,9 @@ function search_popup() {
 		let today = dateToStringFormat(new Date());
 
 		for (let each of obj_data) {
-			let banner = Number(each["cate"]) === 200;
-			each.typeText = banner ? "배너" : "팝업";
-			each.typeTag  = banner ? "tag--info" : "tag--ok";
+			let c = Number(each["cate"] || 100);
+			each.typeText = c === 200 ? "Hero 배너" : c === 300 ? "UGC 카드" : "팝업";
+			each.typeTag  = c === 100 ? "tag--ok" : "tag--info";
 			each.targetText = POPUP_TARGET[Number(each["target"] || 0)] || "모든 방문자";
 			each.periodText = (!each["startat"] && !each["endat"]) ? "상시"
 				: (each["startat"] || "") + " ~ " + (each["endat"] || "");
@@ -264,7 +266,7 @@ function search_popup() {
 
 		// 미리보기 : 지금 노출 중인 것 중 우선순위 1등 (서버가 sequence 순으로 준다)
 		let live = obj_data.filter(function (e) { return e.liveNow; });
-		let pop = live.filter(function (e) { return Number(e["cate"]) !== 200; })[0];
+		let pop = live.filter(function (e) { return Number(e["cate"] || 100) === 100; })[0];
 		let ban = live.filter(function (e) { return Number(e["cate"]) === 200; })[0];
 		$("[data-p-title]").text(pop ? (pop["title"] || "—") : "—");
 		$("[data-p-desc]").text(pop ? (pop["content"] || "") : "지금 노출 중인 팝업이 없습니다.");

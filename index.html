@@ -314,18 +314,70 @@ $(function () {
 	init_best_arrows();
 });
 
-/* ── Hero 슬라이드 : 5초마다 다음 장, 막대를 누르면 그 장으로 ───────────── */
+/* ── Hero 슬라이드 : 5초마다 다음 장, 막대를 누르면 그 장으로 ─────────────
+   관리자 "팝업 · 배너"에 배너(cate 200)를 등록하면 그 사진 · 문구로 바뀐다 (WBS 4.2.2).
+   배너 칸 : 상단 문구 eyebrow · 제목 title · 내용 content · 사진 img · 버튼 문구 buttontext · 연결 주소 url · 우선순위 sequence */
+var heroCopy = null, heroAt = 0, heroTimer = null;
 function init_hero() {
-	var $imgs = $('.hm-hero__img'), $dots = $('[data-hero-dot]'), at = 0, timer = null;
-	function go(i) {
-		at = (i + $imgs.length) % $imgs.length;
-		$imgs.removeClass('is-on').eq(at).addClass('is-on');
-		$dots.removeClass('is-on').attr('aria-selected', 'false').eq(at).addClass('is-on').attr('aria-selected', 'true');
-	}
-	function play() { clearInterval(timer); timer = setInterval(function () { go(at + 1); }, 5000); }
-	$dots.on('click', function () { go(Number($(this).attr('data-hero-dot'))); play(); });
-	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { play(); }
+	$(document).on('click', '[data-hero-dot]', function () { hero_go(Number($(this).attr('data-hero-dot'))); hero_play(); });
+	hero_play();
 }
+function hero_go(i) {
+	var $imgs = $('.hm-hero__img'), $dots = $('[data-hero-dot]');
+	if (!$imgs.length) { return; }
+	heroAt = (i + $imgs.length) % $imgs.length;
+	$imgs.removeClass('is-on').eq(heroAt).addClass('is-on');
+	$dots.removeClass('is-on').attr('aria-selected', 'false').eq(heroAt).addClass('is-on').attr('aria-selected', 'true');
+	var c = heroCopy && heroCopy[heroAt];
+	if (c) {
+		$('.hm-hero__copy .hm-eyebrow').text(c.eyebrow || '').prop('hidden', !c.eyebrow);
+		$('.hm-hero__title').text(c.title || '');
+		$('.hm-hero__text').text(c.text || '').prop('hidden', !c.text);
+		$('.hm-hero__btns .hm-btn--fill').text(c.btn || 'SHOP NOW').attr('href', c.url || 'shop.html');
+	}
+}
+function hero_play() {
+	clearInterval(heroTimer);
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || $('.hm-hero__img').length < 2) { return; }
+	heroTimer = setInterval(function () { hero_go(heroAt + 1); }, 5000);
+}
+function apply_hero_banners(list) {
+	list = list.filter(function (b) { return b['img']; }).sort(function (a, b) { return (Number(a['sequence']) || 99) - (Number(b['sequence']) || 99) || a.id - b.id; });
+	if (!list.length) { return; }
+	var $box = $('.hm-hero__slides').empty(), $dots = $('.hm-hero__dots').empty();
+	heroCopy = [];
+	list.forEach(function (b, i) {
+		$box.append($('<img class="hm-hero__img">').toggleClass('is-on', i === 0).attr({ src: b['img'], alt: '', loading: i ? 'lazy' : 'eager' }));
+		$dots.append($('<button type="button" role="tab">').attr({ 'data-hero-dot': i, 'aria-label': 'Slide ' + (i + 1), 'aria-selected': i === 0 ? 'true' : 'false' }).toggleClass('is-on', i === 0));
+		heroCopy.push({ eyebrow: b['eyebrow'], title: b['title'], text: b['content'], btn: (b['buttontext'] || '').toUpperCase(), url: b['url'] });
+	});
+	$dots.prop('hidden', list.length < 2);
+	hero_go(0); hero_play();
+}
+
+/* ── UGC 카드 (WBS 4.2.1) : 관리자 "팝업 · 배너"의 UGC 카드(cate 300) ─────────────
+   칸 : 연결 상품 이름 title · 사진 img · 영상 주소 content(mp4, 선택) · 할인 배지 eyebrow · 할인가 buttontext · 연결 주소 url · 순서 sequence
+   등록한 카드가 없으면 피그마 라이프 컷 5장 그대로 */
+var homeUgcRows = null, homeByTitle = null;
+function apply_ugc_rows() {
+	if (homeUgcRows && homeUgcRows.length) {
+		var rows = homeUgcRows.filter(function (u) { return u['img'] || u['content']; })
+			.sort(function (a, b) { return (Number(a['sequence']) || 99) - (Number(b['sequence']) || 99) || a.id - b.id; });
+		if (rows.length) {
+			var $ul = $('.hm-ugc__list').empty();
+			rows.forEach(function (u) {
+				var $m = $('<a class="hm-ugc__media" data-ugc-link>').attr('href', u['url'] || 'shop.html');
+				var video = /\.(mp4|webm|mov)(\?|$)/i.test(u['content'] || '');
+				if (video) { $m.append($('<video muted loop playsinline autoplay preload="metadata">').attr({ src: u['content'], poster: u['img'] || null })); }
+				else { $m.append($('<img>').attr({ src: u['img'], alt: '', loading: 'lazy' })); }
+				$ul.append($('<li class="hm-ugc__card">').attr({ 'data-ugc': u['title'] || '', 'data-ugc-badge': u['eyebrow'] || '', 'data-ugc-sale': u['buttontext'] || '' }).append($m));
+			});
+		}
+		homeUgcRows = [];
+	}
+	if (homeByTitle) { render_ugc(homeByTitle); }
+}
+
 
 /* ── Best Sellers ‹ › : 카드 한 장씩 옆으로 ──────────────────────────────── */
 function init_best_arrows() {
@@ -350,7 +402,8 @@ function search_home_products() {
 		var byTitle = {};
 		list.forEach(function (p) { byTitle[home_norm(p['title'])] = p; });
 		render_best(list);
-		render_ugc(byTitle);
+		homeByTitle = byTitle;
+		apply_ugc_rows();
 		render_concern(byTitle);
 	};
 	_data.error = function () { };
@@ -391,16 +444,16 @@ function render_ugc(byTitle) {
 		$card.find('.hm-ugc__foot').remove();
 		var $media = $card.find('[data-ugc-link]');
 		$media.find('.hm-badge, .hm-ugc__play').remove();
-		$media.append($('<span class="hm-badge">').text('[\u221200%]'))
+		$media.append($('<span class="hm-badge">').text($card.attr('data-ugc-badge') || '[\u221200%]').prop('hidden', $card.attr('data-ugc-badge') === '-'))
 			.append($('<span class="hm-ugc__play" aria-hidden="true">').append($('<img>').attr({ src: 'img/wha/icon-play.svg', alt: '', width: 22, height: 22 })));
 		var $foot = $('<div class="hm-ugc__foot">');
 		var $info = $('<div class="hm-ugc__info">').append($('<p class="hm-ugc__name">').text($card.attr('data-ugc')));
-		var $price = $('<p class="hm-ugc__price">').append($('<b>').text('$[00.00]'));
+		var $price = $('<p class="hm-ugc__price">').append($('<b>').text($card.attr('data-ugc-sale') || '$[00.00]'));
 		var $btn = $('<button type="button" class="hm-ugc__add">').text('ADD TO CART');
 		var $thumb = $('<span class="hm-ugc__thumb">');
 		if (p) {
 			var href = 'product.html?id=' + encodeURIComponent(p.id);
-			$media.attr('href', href);
+			if (!$media.attr('href') || $media.attr('href') === 'shop.html') { $media.attr('href', href); }
 			$thumb = $('<a class="hm-ugc__thumb">').attr('href', href).append($('<img>').attr({ src: p['img'] || 'data:,', alt: '', width: 56, height: 56, loading: 'lazy' }));
 			$price.append(' ').append($('<s>').text(home_price(p)));
 			home_add_button($btn, p);
@@ -438,10 +491,14 @@ function search_popup() {
 	var _data = new Map();
 	_data.url  = '/api/popup/list';
 	_data.type = 'GET';
-	_data.param = { deleted: false };
+	_data.param = { deleted: false, active: true };
 
 	_data.success = function (rows) {
 		var skipped = popup_skipped();
+		// 배너(200) = Hero 슬라이드 (WBS 4.2.2), UGC 카드(300) = Real Life (WBS 4.2.1). 없으면 피그마 기본 화면 그대로
+		apply_hero_banners((rows || []).filter(function (p) { return Number(p['cate']) === 200; }));
+		homeUgcRows = (rows || []).filter(function (p) { return Number(p['cate']) === 300; });
+		apply_ugc_rows();
 
 		// 노출 대상 : 0 전체 / 100 로그인 안 한 손님 / 200 로그인한 회원
 		var login = listener_is_login();
@@ -451,7 +508,7 @@ function search_popup() {
 		});
 
 		popupList = forMe
-			.filter(function (p) { return Number(p['cate']) !== 200; })   // 배너는 제외
+			.filter(function (p) { var c = Number(p['cate'] || 100); return c === 100; })   // 팝업만 (배너 · UGC 제외)
 			// 안 보기로 접어둔 것은 뺀다
 			.filter(function (p) { return !skipped[String(p['id'])]; })
 			// 관리자가 정한 순서대로
