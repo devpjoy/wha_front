@@ -2,28 +2,29 @@
  * layout.css — 헤더 · 푸터 · 페이지별 큰 뼈대
  * ================================================================= */
 
-/* ---- 상단 띠배너 (피그마 : PC 높이 39 · 13px / 모바일 32 · 11px, 핑크 바탕) ---- */
+/* ---- 상단 띠배너 (피그마 01 HOME · div : PC 높이 41 · 13px / 모바일 35 · 12px, Soft Black 바탕 · 흰 글자) ---- */
 
 .topbar {
 	display: flex; align-items: center; justify-content: center;
-	min-height: 32px;
-	padding: 4px 10px;
-	background: var(--point);
-	color: var(--ink);
+	min-height: 35px;
+	padding: 4px var(--page-margin);
+	background: var(--soft-black);
+	color: #fff;
 	font-family: var(--font-body);
-	font-size: 11px; line-height: 1.4;
+	font-size: 12px; line-height: 1.4; letter-spacing: 0.4px;
 	text-align: center;
 }
 .topbar__text { margin: 0; }
 .topbar__pc { display: none; }
 @media (min-width: 900px) {
-	.topbar { min-height: 39px; font-size: 13px; }
+	.topbar { min-height: 41px; font-size: 13px; }
 	.topbar__pc { display: inline; }
-	.topbar__m { display: none; }
+	.topbar__pc[hidden] { display: none; }
 }
 
-/* ---- 헤더 (피그마 : PC 1440 기준 높이 104 + 아래 선 · 로고 130×28 왼쪽 40 · 메뉴 15px 간격 34 · 아이콘 22
-       / 모바일 높이 56 + 아래 선 · 왼쪽 메뉴 · 가운데 로고 102×22 · 오른쪽 쇼핑백) ---- */
+/* ---- 헤더 (피그마 01 HOME · header)
+       PC 1440 : 높이 131 (위 줄 76 · 메뉴 줄 55) + 아래 선 · 로고 102×34 가운데 · 아이콘 22 (검색 왼쪽 120 · 계정 · 찜 · 장바구니 46 간격 오른쪽 1320)
+       모바일 390 : 높이 56 + 아래 선 · 메뉴 19 · 검색 63 · 로고 72×24 가운데 · 계정 305 · 장바구니 349 ---- */
 
 .header {
 	position: sticky;
@@ -39,47 +40,52 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	min-height: 56px;
-	padding-inline: 32px;   /* 아이콘 22 를 40 버튼에 넣어 화면 끝에서 41 (시안) */
+	height: 55px;
+	padding-inline: 10px;   /* 아이콘 22 를 40 버튼에 넣어 화면 끝에서 19 (시안) */
 }
-@media (min-width: 900px) { .header__inner { min-height: 104px; padding-inline: 40px 52px; } }
+@media (min-width: 900px) {
+	.header__inner {
+		height: 76px;
+		max-width: var(--page-width);
+		margin-inline: auto;
+		padding-inline: calc(var(--page-margin) - 9px);   /* 아이콘이 콘텐츠 끝(120 · 1320)에 맞게 */
+	}
+}
+
+.header__left, .header__right { display: flex; align-items: center; gap: 4px; }
+@media (min-width: 900px) { .header__right { gap: 6px; } }   /* 아이콘 시작점 사이 46 */
 
 /* WHA' YUNSUL 로고 (img/wha/logo-black.png, 425×142 = 3:1, 피그마 Assets). 피그마 헤더 : 모바일 72×24 · PC 102×34 */
-.header__logo { position: absolute; left: 50%; transform: translateX(-50%); display: block; width: 72px; line-height: 0; }
+.header__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: 72px; line-height: 0; }
 .header__logo img { display: block; width: 100%; height: auto; }
-@media (min-width: 900px) { .header__logo { position: static; transform: none; width: 102px; } }
+@media (min-width: 900px) { .header__logo { width: 102px; } }
 
-.header__menu { margin-inline-start: 0; }
 @media (min-width: 900px) { .header .header__menu { display: none; } }   /* .icon-btn 보다 뒤에 정의돼도 이기게 */
 
-.header__right { display: flex; align-items: center; gap: 18px; margin-inline-start: auto; }   /* 아이콘 사이 36 (시안) */
-.header__cart { margin-inline-start: 0; }
-@media (min-width: 900px) { .header__cart { margin-inline-start: 10px; } }   /* 계정 → 쇼핑백 46 (시안) */
-
-/* PC 메뉴 : 가운데 */
+/* PC 메뉴 줄 : 14px · 글자 사이 50, 지금 보는 메뉴는 굵게 + 아래 2px 밑줄 (피그마 03 BRAND · 04 SHOP 헤더) */
 .nav { display: none; }
-@media (min-width: 900px) {
-	.nav { position: absolute; left: 50%; top: 0; bottom: 0; transform: translateX(-50%); display: flex; align-items: center; }
-}
-.nav__list { display: flex; align-items: center; gap: 34px; }
+@media (min-width: 900px) { .nav { display: block; } }
+.nav__list { display: flex; justify-content: center; gap: 50px; height: 55px; }
 .nav__link {
-	display: inline-flex;
+	position: relative;
+	display: flex;
 	align-items: center;
-	padding-block: 10px;
+	height: 100%;
+	padding-block-end: 6px;
 	color: var(--ink);
-	font-size: 15px;
+	font-size: 14px; letter-spacing: 0.4px;
 	white-space: nowrap;
 }
 .nav__link:hover { color: var(--fg-muted); }
-/* 지금 보는 메뉴 : 굵게 (피그마 03 OUR STORY · 04 SHOP · 05 PDP 헤더) */
-.nav__link.is-current { font-weight: 700; }
+.nav__link.is-current { font-weight: 700; color: var(--ink); }
+.nav__link.is-current::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
 
 /* 헤더 검색창 */
 .header-search {
 	position: absolute;
 	top: 100%; left: 50%;
 	display: flex; align-items: center;
-	width: min(1056px, calc(100vw - 40px));
+	width: min(1200px, calc(100vw - 40px));
 	height: 60px;
 	padding-inline: 24px 16px;
 	background: #fff;
@@ -106,13 +112,13 @@
 
 .cart-count {
 	position: absolute; top: 2px; right: 2px;
-	min-width: 18px; height: 18px;
-	padding-inline: 5px;
+	min-width: 16px; height: 16px;
+	padding-inline: 4px;
 	display: grid; place-items: center;
-	background: var(--point); color: #0a0a0a;
+	background: var(--ink); color: #fff;
 	border-radius: 999px;
 	font-family: var(--font-body);
-	font-size: 11px; line-height: 1;
+	font-size: 10px; line-height: 1;
 }
 
 /* ---- 모바일 메뉴 · 검색 (피그마 02 MENU · SEARCH (Mobile) : 화면 전체 흰 바탕 · 왼쪽 20 · 메뉴 17px 줄 높이 57 · 아래 핑크 띠 59) ---- */
@@ -184,87 +190,59 @@
 
 @media (min-width: 900px) { .drawer { display: none; } }
 
-/* ---- 푸터 (피그마 : PC 1440 기준 배경 #f7f7f5 · 내용 왼쪽 120 · 네 칸 308 간격 · 위 64 · 구분선 80~1360 · 높이 314
-       / 모바일 왼쪽 20 · 위 40 · Shop · Help 제목 · 회사 한 줄 · 저작권) ---- */
+/* ---- 푸터 (피그마 01 HOME · footer)
+       PC 1440 : Soft Black 바탕 · 높이 430 · 위 72 · 다섯 칸 왼쪽 120 · 430 · 660 · 891 · 1122 · 구분선 #3a3a3a (y 299) · 회사 정보 12px #8a8a8a
+       모바일 390 : 높이 372 · 왼쪽 20 · 위 48 · 로고 72 · 연락처 세 줄 · 두 줄 링크 (180 간격) · 회사 정보 11px ---- */
 
 .footer {
-	background: var(--soft);
-	color: #545454;
+	background: var(--soft-black);
+	color: var(--mid-gray);
 	font-family: var(--font-body);
 	margin-block-start: var(--sp-section);
 }
-.footer__top {
-	display: grid;
-	padding: 40px 20px 0;
-}
+.footer a { color: inherit; }
+.footer a:hover { color: #fff; }
+.footer__inner { padding: 48px 20px 33px; }
 @media (min-width: 900px) {
-	.footer__top {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		column-gap: 26px;
-		max-width: calc(1232px + 240px);   /* 4 × 282 + 3 × 26 = 1232 */
-		margin-inline: auto;
-		padding: 64px 120px 43px;
-	}
+	.footer__inner { max-width: var(--page-width); margin-inline: auto; padding: 72px var(--page-margin) 39px; }
+}
+
+.footer__top { display: grid; }
+@media (min-width: 900px) {
+	.footer__top { grid-template-columns: 310px 230px 231px 231px minmax(0, 1fr); padding-block-end: 48px; }
 }
 
 .footer__logo { display: block; width: 72px; line-height: 0; }
 .footer__logo img { display: block; width: 100%; height: auto; }
-.footer__tagline { display: none; margin: 12px 0 0; font-size: 13px; line-height: 22.8px; }
+.footer__tagline { display: none; max-width: 266px; margin: 18px 0 0; font-size: 14px; line-height: 23.8px; }
+.footer__insta { display: none; margin: 18px 0 0; font-size: 14px; line-height: normal; }
+.footer__insta a { color: #fff; }
+.footer__care-m { margin: 20px 0 0; font-size: 14px; line-height: 23.8px; }
 @media (min-width: 900px) {
 	.footer__logo { width: 90px; }
-	.footer__tagline { display: block; }
+	.footer__tagline, .footer__insta { display: block; }
+	.footer__care-m { display: none; }
 }
 
 .footer__col { display: none; }
 @media (min-width: 900px) { .footer__col { display: block; } }
-.footer__heading { margin: 0 0 13px; font-family: var(--font-body); font-size: 14px; font-weight: 700; line-height: normal; color: #545454; letter-spacing: 0; }
-.footer__links { display: grid; gap: 10px; font-size: 14px; line-height: 20px; color: #545454; }
-.footer__links a { color: var(--ink); }
-.footer__links a:hover { color: var(--fg-muted); }
+.footer__heading { margin: 0 0 11px; font-family: var(--font-body); font-size: 13px; font-weight: 700; line-height: normal; letter-spacing: 1.4px; text-transform: uppercase; color: #fff; }
+.footer__links { display: grid; gap: 12px; font-size: 14px; line-height: 20px; }
 
-/* 모바일 : 눌러서 펼치는 Shop · Help */
-.footer__acc { margin-block-start: 14px; }
-.footer__acc summary {
-	display: flex; align-items: center;
-	min-height: 44px;
-	font-size: 13px; font-weight: 700; color: var(--ink);
-	list-style: none; cursor: pointer;
-}
-.footer__acc summary::-webkit-details-marker { display: none; }
-.footer__acc .footer__links { padding-block: 4px 12px; font-size: 13px; }
-.footer__company-m { margin: 14px 0 0; font-size: 12px; line-height: 20.4px; }
-.footer__company-m a { color: inherit; }
-@media (min-width: 900px) { .footer__acc, .footer__company-m { display: none; } }
+/* 모바일 : 두 줄 링크 (왼쪽 20 · 오른쪽 200, 줄 간격 30) */
+.footer__links-m { display: grid; grid-template-columns: 180px minmax(0, 1fr); row-gap: 10px; margin-block-start: 20px; font-size: 14px; line-height: 20px; }
+.footer__links-m a { color: #fff; }
+@media (min-width: 900px) { .footer__links-m { display: none; } }
 
-.footer__bottom { padding: 14px 20px 40px; font-size: 11px; line-height: 18.7px; }
+.footer__bottom { margin-block-start: 20px; font-size: 11px; line-height: 18.7px; color: #8a8a8a; }
 .footer__bottom p { margin: 0; }
-.footer__copy-pc { display: none; }
+.footer__biz--pc { display: none; }
 @media (min-width: 900px) {
-	.footer__bottom {
-		max-width: calc(1280px + 160px);
-		margin-inline: auto;
-		padding: 20px 120px 32px;
-		position: relative;
-		font-size: 12px; line-height: normal;
-	}
-	.footer__copy-pc { display: inline; }
-	.footer__copy-m { display: none; }
-	/* 구분선은 내용보다 양옆 40 넓다 (80 ~ 1360) */
-	.footer__bottom::before { content: ""; position: absolute; top: 0; left: 80px; right: 80px; height: 1px; background: #dddddd; }
+	.footer__bottom { margin: 0; padding-block-start: 24px; border-top: 1px solid #3a3a3a; font-size: 12px; line-height: 20.4px; }
+	.footer__biz--pc { display: block; }
+	.footer__biz--m { display: none; }
+	.footer__copy { margin-block-start: 6px !important; line-height: normal; }
 }
-
-/* 사업자 정보 줄 (값은 js/common.js 의 TMM.BUSINESS, 비어 있으면 숨김) */
-.footer__biz {
-	display: flex; flex-wrap: wrap;
-	gap: 2px var(--sp-md);
-	padding: 12px 20px;
-	font-size: 12px; line-height: 1.7;
-	color: var(--fg-muted);
-}
-.footer__biz[hidden] { display: none; }
-.footer__biz-label { font-weight: 600; color: var(--fg); }
-.footer__biz a { text-decoration: underline; }
-@media (min-width: 900px) { .footer__biz { max-width: calc(1232px + 240px); margin-inline: auto; padding-inline: 120px; font-size: 13px; } }
 
 /* 피그마 Contact · Cart : 마지막 내용과 푸터 사이 약 195 (기본 120 + 75) */
 @media (min-width: 1280px) { .contact-page, .cart-page { padding-block-end: 75px; } }

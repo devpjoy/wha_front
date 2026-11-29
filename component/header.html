@@ -1,37 +1,36 @@
 <!-- 공통 헤더 · 모바일 메뉴 : 모든 쇼핑몰 화면이 이 파일 하나를 쓴다 (배포(Vercel)는 scripts/build.js 가, 로컬 서버는 Thymeleaf 가 끼워 넣음).
      고치면 모든 화면에 반영된다. 경로(img/ · shop.html 등)는 화면 기준이라 쇼핑몰 화면은 모두 맨 위 폴더에 둔다. -->
-<!-- 상단 띠배너 (피그마 01 HOME · div) : 무료배송 기준 금액은 js/common.js 의 FREE_SHIPPING_OVER 로 채운다 -->
+<!-- 상단 띠배너 (피그마 01 HOME · div : PC 41 · 13px / 모바일 35 · 12px, Soft Black 바탕 흰 글자)
+     무료배송 금액은 js/common.js 의 FREE_SHIPPING_OVER, 가입 할인율은 서버 환영 쿠폰 값으로 채운다 (쿠폰이 꺼져 있으면 뒷부분을 숨김) -->
 <div class="topbar">
-	<p class="topbar__text"><span class="topbar__pc">Free shipping on orders over</span><span class="topbar__m">Free shipping over</span> <span data-free-shipping>$50</span></p>
+	<p class="topbar__text">Free shipping on orders over <span data-free-shipping>$[XX]</span><span class="topbar__pc" data-topbar-welcome> · <span data-welcome-percent>10</span>% off your first order when you sign up</span></p>
 </div>
 
-<!-- 헤더 (피그마 01 HOME · in header / 모바일 px header) -->
+<!-- 헤더 (피그마 01 HOME · header)
+     PC : 위 줄 검색 · 가운데 로고 · 계정 · 찜 · 장바구니 / 아래 줄 메뉴 5개, 지금 보는 메뉴는 굵게 + 밑줄
+     모바일 : 메뉴 · 검색 · 가운데 로고 · 계정 · 장바구니 -->
 <header class="header">
 	<div class="header__inner">
 
-		<button type="button" class="icon-btn header__menu" data-drawer-open aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
-			<img src="img/wha/icon-menu.svg" alt="" width="22" height="22">
-		</button>
+		<div class="header__left">
+			<button type="button" class="icon-btn header__menu" data-drawer-open aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+				<img src="img/wha/icon-menu.svg" alt="" width="22" height="22">
+			</button>
+			<button type="button" class="icon-btn" data-search-toggle aria-label="Search" aria-controls="header-search" aria-expanded="false">
+				<img src="img/wha/icon-search.svg" alt="" width="22" height="22">
+			</button>
+		</div>
 
 		<a class="header__logo" href="index.html">
 			<img src="img/wha/logo-black.png" alt="WHA' YUNSUL" width="425" height="142">
 		</a>
 
-		<nav class="nav" aria-label="Primary">
-			<ul class="nav__list">
-				<li><a class="nav__link" href="shop.html">Shop</a></li>
-				<li><a class="nav__link" href="our-story.html">Our Story</a></li>
-				<li><a class="nav__link" href="index.html#how-it-works">How It Works</a></li>
-				<li><a class="nav__link" href="contact.html">Contact</a></li>
-			</ul>
-		</nav>
-
 		<div class="header__right">
-			<button type="button" class="icon-btn header__desktop" data-search-toggle aria-label="Search" aria-controls="header-search" aria-expanded="false">
-				<img src="img/wha/icon-search.svg" alt="" width="22" height="22">
-			</button>
-			<a class="icon-btn header__desktop header__account" href="mypage.html" aria-label="My account">
+			<a class="icon-btn header__account" href="mypage.html" aria-label="My account">
 				<img src="img/wha/icon-account.svg" alt="" width="22" height="22">
+			</a>
+			<a class="icon-btn header__desktop" href="mypage.html?tab=wishlist" aria-label="Wishlist">
+				<img src="img/wha/icon-heart.svg" alt="" width="22" height="22">
 			</a>
 			<a class="icon-btn header__cart" href="cart.html" aria-label="Cart">
 				<img src="img/wha/icon-bag.svg" alt="" width="22" height="22">
@@ -42,8 +41,19 @@
 
 	</div>
 
+	<!-- PC 메뉴 (피그마 : 14px · 간격 50). 카테고리 주소(slug)는 WBS 4.1.2 카테고리와 같게 맞춘다 -->
+	<nav class="nav" aria-label="Primary">
+		<ul class="nav__list">
+			<li><a class="nav__link" href="shop.html?sort=best" data-nav="best">Best Sellers</a></li>
+			<li><a class="nav__link" href="shop.html?category=skin-care" data-nav="skin-care">Skin Care</a></li>
+			<li><a class="nav__link" href="shop.html?category=sun-care" data-nav="sun-care">Sun Care</a></li>
+			<li><a class="nav__link" href="shop.html?category=cleansing" data-nav="cleansing">Cleansing</a></li>
+			<li><a class="nav__link" href="our-story.html" data-nav="brand">Brand</a></li>
+		</ul>
+	</nav>
+
 	<form class="header-search" id="header-search" action="shop.html" method="get" role="search" hidden>
-		<input class="header-search__input" type="search" name="q" aria-label="Search products" autocomplete="off">
+		<input class="header-search__input" type="search" name="q" placeholder="Search products or ingredients" aria-label="Search products or ingredients" autocomplete="off">
 		<button type="submit" class="header-search__btn" aria-label="Search">
 			<img src="img/wha/icon-search.svg" alt="" width="22" height="22">
 		</button>

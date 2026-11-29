@@ -1,72 +1,78 @@
-<!-- 공통 푸터 (피그마 01 HOME · ft footer / 모바일 px footer) : 모든 쇼핑몰 화면이 이 파일 하나를 쓴다 (배포(Vercel)는 scripts/build.js 가, 로컬 서버는 Thymeleaf 가 끼워 넣음).
-     회사 정보의 [ADDRESS] 는 기획안의 클라이언트 확인 값 그대로 둔다. -->
+<!-- 공통 푸터 (피그마 01 HOME · footer / 모바일 footer) : 모든 쇼핑몰 화면이 이 파일 하나를 쓴다 (배포(Vercel)는 scripts/build.js 가, 로컬 서버는 Thymeleaf 가 끼워 넣음).
+     [대괄호] 는 피그마의 클라이언트 확인 값 그대로 둔다 (사업자등록번호 · 통신판매업 번호 · 운영 시간 · 주소, WBS 5.1.4).
+     회사 정보를 바꾸면 js/common.js 의 TMM.BUSINESS (약관 · 연락처 화면에 쓰는 값) 도 같이 바꾼다. -->
 <footer class="footer">
-	<div class="footer__top">
+	<div class="footer__inner">
 
-		<div class="footer__brand">
-			<a class="footer__logo" href="index.html">
-				<img src="img/wha/logo-black.png" alt="WHA' YUNSUL" width="425" height="142">
-			</a>
-			<p class="footer__tagline">decode the secrets of skin concerns.</p>
+		<div class="footer__top">
+			<div class="footer__brand">
+				<a class="footer__logo" href="index.html">
+					<img src="img/wha/logo-white.png" alt="WHA' YUNSUL" width="425" height="142">
+				</a>
+				<p class="footer__tagline">Functional skincare for your skin's natural balance.</p>
+				<p class="footer__insta"><a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener">Instagram @whayunsul_official</a></p>
+				<!-- 모바일 : 고객센터 · 메일 · 인스타그램 세 줄 -->
+				<p class="footer__care-m">Customer care <a href="tel:15997537">1599-7537</a><br>
+					<a href="mailto:wha@whayunsul.com">wha@whayunsul.com</a><br>
+					<a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener">Instagram @whayunsul_official</a></p>
+			</div>
+
+			<div class="footer__col">
+				<h2 class="footer__heading">Customer Care</h2>
+				<ul class="footer__links">
+					<li><a href="tel:15997537">1599-7537</a></li>
+					<li><a href="mailto:wha@whayunsul.com">wha@whayunsul.com</a></li>
+					<li>Mon–Fri [00:00–00:00] KST</li>
+				</ul>
+			</div>
+
+			<nav class="footer__col" aria-label="Shop">
+				<h2 class="footer__heading">Shop</h2>
+				<ul class="footer__links">
+					<li><a href="shop.html?sort=best">Best Sellers</a></li>
+					<li><a href="shop.html?category=skin-care">Skin Care</a></li>
+					<li><a href="shop.html?category=sun-care">Sun Care</a></li>
+					<li><a href="shop.html?category=cleansing">Cleansing</a></li>
+					<li><a href="shop.html?category=masks-patches">Masks &amp; Patches</a></li>
+				</ul>
+			</nav>
+
+			<nav class="footer__col" aria-label="Help">
+				<h2 class="footer__heading">Help</h2>
+				<ul class="footer__links">
+					<li><a href="terms.html#shipping">Shipping</a></li>
+					<li><a href="terms.html#returns">Returns &amp; Refunds</a></li>
+					<li><a href="faq.html">FAQ</a></li>
+					<li><a href="contact.html">Contact</a></li>
+				</ul>
+			</nav>
+
+			<nav class="footer__col" aria-label="About">
+				<h2 class="footer__heading">About</h2>
+				<ul class="footer__links">
+					<li><a href="our-story.html">Our Story</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+				</ul>
+			</nav>
+
+			<!-- 모바일 : 두 줄 링크 -->
+			<nav class="footer__links-m" aria-label="Footer">
+				<a href="shop.html">Shop</a>
+				<a href="our-story.html">Our Story</a>
+				<a href="terms.html#shipping">Shipping</a>
+				<a href="terms.html#returns">Returns</a>
+				<a href="terms.html">Terms</a>
+				<a href="privacy.html">Privacy</a>
+			</nav>
 		</div>
 
-		<!-- PC : 세 줄 목록 -->
-		<nav class="footer__col" aria-label="Shop">
-			<h2 class="footer__heading">Shop</h2>
-			<ul class="footer__links">
-				<li><a href="shop.html">All products</a></li>
-				<li><a href="shop.html">Deep Care Masks</a></li>
-				<li><a href="shop.html?category=sets">Trio Set</a></li>
-			</ul>
-		</nav>
-
-		<nav class="footer__col" aria-label="Help">
-			<h2 class="footer__heading">Help</h2>
-			<ul class="footer__links">
-				<li><a href="contact.html">Contact</a></li>
-				<li><a href="contact.html#wholesale">Wholesale</a></li>
-				<li><a href="shopping-guide.html">Shipping &amp; returns</a></li>
-				<li><a href="privacy.html">Privacy policy</a></li>
-			</ul>
-		</nav>
-
-		<div class="footer__col footer__company">
-			<h2 class="footer__heading">Jincostech Co., Ltd.</h2>
-			<ul class="footer__links">
-				<li>CEO Kim Im-jun</li>
-				<li><a href="mailto:wha@whayunsul.com">wha@whayunsul.com</a></li>
-				<li><a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener">Instagram</a></li>
-			</ul>
+		<div class="footer__bottom">
+			<p class="footer__biz footer__biz--pc">WHA' YUNSUL Co., Ltd. (㈜화윤설) · CEO Yunseol Lee · Business Reg. No. [000-00-00000] · Mail-order Reg. No. [0000-전북전주-0000]</p>
+			<p class="footer__biz footer__biz--pc">1F Oki Building, 3 Palbok 1-gil, Deokjin-gu, Jeonju-si, Jeollabuk-do 54883, Korea · [사업장 주소 확인]</p>
+			<p class="footer__biz footer__biz--m">WHA' YUNSUL Co., Ltd. · CEO Yunseol Lee · Business Reg. No. [000-00-00000]</p>
+			<p class="footer__copy">© 2026 WHA' YUNSUL. All rights reserved.</p>
 		</div>
 
-		<!-- 모바일 : 눌러서 펼치는 Shop · Help (기획안 모바일은 제목만 보인다) -->
-		<details class="footer__acc">
-			<summary>Shop</summary>
-			<ul class="footer__links">
-				<li><a href="shop.html">All products</a></li>
-				<li><a href="shop.html">Deep Care Masks</a></li>
-				<li><a href="shop.html?category=sets">Trio Set</a></li>
-			</ul>
-		</details>
-		<details class="footer__acc">
-			<summary>Help</summary>
-			<ul class="footer__links">
-				<li><a href="contact.html">Contact</a></li>
-				<li><a href="contact.html#wholesale">Wholesale</a></li>
-				<li><a href="shopping-guide.html">Shipping &amp; returns</a></li>
-				<li><a href="privacy.html">Privacy policy</a></li>
-			</ul>
-		</details>
-		<p class="footer__company-m">Jincostech Co., Ltd. · [ADDRESS] · <a
-				href="mailto:wha@whayunsul.com">wha@whayunsul.com</a></p>
-
-	</div>
-
-	<!-- 사업자 정보 : js/common.js 의 TMM.BUSINESS 값으로 채운다 (값이 없으면 숨김. 전자상거래법 표시용) -->
-	<div class="footer__biz" data-business-info hidden></div>
-
-	<div class="footer__bottom">
-		<p><span class="footer__copy-pc">© 2026 WHA' YUNSUL. All rights reserved.</span><span
-				class="footer__copy-m">© 2026 WHA' YUNSUL</span></p>
 	</div>
 </footer>

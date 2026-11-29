@@ -61,6 +61,12 @@ const TMM = {
 TMM.SHIP_TO_KEY = 'wha.shipTo';
 TMM.shipTo = function () { try { return localStorage.getItem(TMM.SHIP_TO_KEY) || ''; } catch (e) { return ''; } };
 
+/** 헤더 메뉴에서 지금 보는 곳 표시 (data-nav 값 : best · skin-care · sun-care · cleansing · brand) */
+TMM.setNav = function (key) {
+	$('.nav__link').removeClass('is-current').removeAttr('aria-current');
+	if (key) $('.nav__link[data-nav="' + key + '"]').addClass('is-current').attr('aria-current', 'page');
+};
+
 function pageName(url) {
 	return String(url || '').split(/[?#]/)[0].split('/').pop() || 'index.html';
 }
@@ -68,17 +74,24 @@ function pageName(url) {
 /* ---- 헤더 동작 ---- */
 
 function initHeader() {
-	// 현재 페이지 메뉴 표시 (쿼리·해시가 붙은 링크는 제외)
+	// 지금 보는 메뉴 표시 : 굵게 + 밑줄 (피그마 03 BRAND · 04 SHOP 헤더)
+	//   Our Story → Brand, Shop 의 ?category= → 그 카테고리, ?sort=best → Best Sellers.
+	//   상품 상세처럼 화면이 정하는 경우는 TMM.setNav('skin-care') 를 부른다.
 	const page = pageName(location.pathname);
-	$('.nav__link').each(function () {
-		const href = $(this).attr('href') || '';
-		// 지금 보는 메뉴 표시 : 피그마처럼 굵게 (WBS 6.1.3, 예전 efilow 는 밑줄). 상품 상세는 Shop 메뉴를 굵게
-		if (href.indexOf('?') < 0 && href.indexOf('#') < 0 && (pageName(href) === page || (page === 'product.html' && pageName(href) === 'shop.html'))) $(this).addClass('is-current').attr('aria-current', 'page');
-	});
+	if (page === 'our-story.html') TMM.setNav('brand');
+	else if (page === 'shop.html') TMM.setNav(TMM.param('category') || (TMM.param('sort') === 'best' ? 'best' : ''));
 
 	// 상단 띠배너 무료배송 금액 (배송비 정책 FREE_SHIPPING_OVER 와 같은 값. 기획안 표기 "$[XX]")
 	const over = FREE_SHIPPING_OVER / 100;
 	$('[data-free-shipping]').text('$' + (over % 1 ? over.toFixed(2) : over));
+
+	// 띠배너 "10% off your first order" : 서버 환영 쿠폰 할인율. 쿠폰이 꺼져 있으면 그 부분을 숨긴다 (WBS 4.3.2)
+	if ($('[data-topbar-welcome]').length && typeof func_ajax === 'function') {
+		func_ajax({ url: '/api/coupon/welcome', type: 'GET', param: {}, success: function (w) {
+			if (w && w.percent) $('[data-welcome-percent]').text(w.percent);
+			else $('[data-topbar-welcome]').prop('hidden', true);
+		}, error: function () { } });
+	}
 
 	// 모바일 메뉴
 	const $drawer = $('#drawer');
@@ -690,14 +703,15 @@ function initAnalytics() {
    ※ 한국 사업자가 온라인으로 팔면 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 ·
      주소 · 전화 · 이메일 · 개인정보 보호책임자 · 호스팅 제공자를 화면에 표시해야 한다 (전자상거래법).
    ---------------------------------------------------------------------- */
+// 피그마 푸터 값 ([대괄호] = 클라이언트 확인 필요, WBS 5.1.4). 푸터(component/footer.html)에도 같은 값이 적혀 있다.
 TMM.BUSINESS = {
-	company:        '',   // 상호 (예: efilow Co., Ltd.)
-	ceo:            '',   // 대표자 (예: Gildong Hong)
-	bizNo:          '',   // 사업자등록번호 (예: 123-45-67890)
-	mailOrderNo:    '',   // 통신판매업 신고번호 (예: 2026-Seoul Gangnam-0000)
-	address:        '',   // 사업장 주소
-	phone:          '',   // 고객센터 전화 (예: +82-2-000-0000)
-	email:          '',   // 고객센터 이메일 (예: hello@efilow.com)
+	company:        'WHA\' YUNSUL Co., Ltd. (㈜화윤설)',   // 상호
+	ceo:            'Yunseol Lee',                        // 대표자
+	bizNo:          '[000-00-00000]',                     // 사업자등록번호
+	mailOrderNo:    '[0000-전북전주-0000]',               // 통신판매업 신고번호
+	address:        '1F Oki Building, 3 Palbok 1-gil, Deokjin-gu, Jeonju-si, Jeollabuk-do 54883, Korea',   // 사업장 주소
+	phone:          '1599-7537',                          // 고객센터 전화
+	email:          'wha@whayunsul.com',                  // 고객센터 이메일
 	privacyOfficer: '',   // 개인정보 보호책임자 (예: Gildong Hong, privacy@efilow.com)
 	hosting:        ''    // 호스팅 제공자 (예: Vercel Inc.)
 };
