@@ -135,8 +135,18 @@ var TMA = {
 			$sels.each(function () {
 				var $s = $(this), cur = $s.val();
 				$s.find('option').not(':first').remove();
-				(list || []).forEach(function (c) {
-					$s.append($('<option>').val(c.code).text(c.title + (c.deleted ? ' (숨김)' : '')));
+				// 하위 카테고리는 상위 바로 아래에 "Skin Care › Toners" 로 (WBS 4.1.2)
+				var byCode = {};
+				(list || []).forEach(function (c) { byCode[c.code] = c; });
+				var ordered = [];
+				(list || []).filter(function (c) { return !c.parent; }).forEach(function (top) {
+					ordered.push(top);
+					(list || []).filter(function (c) { return c.parent === top.code; }).forEach(function (sub) { ordered.push(sub); });
+				});
+				(list || []).forEach(function (c) { if (ordered.indexOf(c) < 0) ordered.push(c); });
+				ordered.forEach(function (c) {
+					var up = c.parent && byCode[c.parent];
+					$s.append($('<option>').val(c.code).text((up ? up.title + ' \u203a ' : '') + c.title + (c.deleted ? ' (숨김)' : '')));
 				});
 				$s.val(cur);
 			});

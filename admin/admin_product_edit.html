@@ -130,10 +130,10 @@
 							<!-- 선택지는 "카테고리 · 검색" 화면의 목록(GET /api/category/list)으로 채운다. 아래는 서버를 못 부를 때의 기본값 -->
 							<select class="sel input_param input_required" id="detail_product_cate" name="cate" required>
 								<option value="">선택하세요</option>
-								<option value="100">Firming</option>
-								<option value="200">Calming</option>
-								<option value="300">Brightening</option>
-								<option value="400">Sets</option>
+								<option value="100">Skin Care</option>
+								<option value="200">Sun Care</option>
+								<option value="300">Cleansing</option>
+								<option value="400">Masks &amp; Patches</option>
 							</select>
 							<p class="f__err" data-err-for="cate" hidden>카테고리를 선택해 주세요.</p>
 						</div>
@@ -263,6 +263,15 @@
 							<span class="f__label">메뉴 노출</span>
 							<label class="choice"><input type="checkbox" id="detail_product_bestseller"> 베스트셀러 (Best Sellers)</label>
 							<label class="choice" style="margin-block-start:6px"><input type="checkbox" id="detail_product_newarrival"> 신상품 (New Arrivals)</label>
+						</div>
+
+						<!-- 고민 분류 (WBS 4.1.3) : Shop 의 Concern 필터 · 메인 Shop by Skin Concern 에 쓴다. 여러 개 고를 수 있다 -->
+						<div class="f">
+							<span class="f__label">고민 분류 (Concern)</span>
+							<label class="choice"><input type="checkbox" data-concern="calm-soothe"> Calm &amp; Soothe (진정)</label>
+							<label class="choice" style="margin-block-start:6px"><input type="checkbox" data-concern="deep-hydration"> Deep Hydration (보습)</label>
+							<label class="choice" style="margin-block-start:6px"><input type="checkbox" data-concern="firming-care"> Firming Care (탄력)</label>
+							<label class="choice" style="margin-block-start:6px"><input type="checkbox" data-concern="daily-sun-care"> Daily Sun Care (자외선)</label>
 						</div>
 
 						<!-- 검색 노출(SEO) : 구글 검색 결과에 보일 제목 · 설명. 비우면 상품명 · 상세 설명 앞부분을 쓴다 (product.html) -->
@@ -523,6 +532,11 @@ $(document).ready(function () {
 });
 
 /* ── ① 기존 상품 불러오기 : GET /api/product ────────────────────────────── */
+/* 고민 분류 체크박스 → "calm-soothe,deep-hydration" (빈칸이면 서버가 지운다) */
+function concern_value() {
+	return $("[data-concern]:checked").map(function () { return $(this).attr("data-concern"); }).get().join(",");
+}
+
 function detail_product() {
 	let _data = new Map();
 	_data.url  = "/api/product";
@@ -532,6 +546,8 @@ function detail_product() {
 	_data.success = function (obj_data) {
 		// listenerAfterDetail 이 #detail_product_○○ 입력칸을 자동으로 채워준다
 		listenerAfterDetail(obj_data, "product");
+		var cs = String(obj_data["concerns"] || "").split(",");
+		$("[data-concern]").each(function () { $(this).prop("checked", cs.indexOf($(this).attr("data-concern")) >= 0); });
 
 		$("#detail_product_deleted").val(obj_data["deleted"] === true ? "true" : "false");
 
@@ -600,6 +616,7 @@ function create_product() {
 		clinical       : $.trim($("#detail_product_clinical").val()),
 		clinicalnote   : $.trim($("#detail_product_clinicalnote").val()),
 		ingredients    : $.trim($("#detail_product_ingredients").val()),
+		concerns       : concern_value(),
 		bestseller     : $("#detail_product_bestseller").prop("checked"),
 		newarrival     : $("#detail_product_newarrival").prop("checked")
 	};
@@ -656,6 +673,7 @@ function update_product() {
 		clinical       : $.trim($("#detail_product_clinical").val()),
 		clinicalnote   : $.trim($("#detail_product_clinicalnote").val()),
 		ingredients    : $.trim($("#detail_product_ingredients").val()),
+		concerns       : concern_value(),
 		bestseller     : $("#detail_product_bestseller").prop("checked"),
 		newarrival     : $("#detail_product_newarrival").prop("checked")
 	};
