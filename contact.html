@@ -14,7 +14,9 @@
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
 	<link rel="stylesheet" href="css/home.css?v=20261118">
-	<link rel="stylesheet" href="css/contact.css?v=20261119">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
+	<link rel="stylesheet" href="css/shop.css?v=20261130">
+	<link rel="stylesheet" href="css/contact.css?v=20261130">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
@@ -23,160 +25,131 @@
 <th:block th:replace="~{component/header}" />
 
 <!-- Contact (피그마 06 CONTACT (PC) 1440. 모바일 시안이 없어 첫 화면 모바일과 같은 규칙으로 쌓는다) -->
-<main class="home contact">
+<!-- Contact (피그마 06 CONTACT (PC), WBS 3.2.5 · 문의 주제 WBS 4.3.4). 모바일 시안이 없어 한 줄씩 쌓는다. 모양은 css/contact.css -->
+<main class="contact">
 
-	<!-- ① 배너 -->
-	<section class="ct-hero">
-		<div class="h-wrap">
-			<h1 class="ct-hero__title">Contact us</h1>
-			<p class="h-text">Question about an order? Want to stock WHA' YUNSUL in your store? Send us a message and we'll reply within [2] business days.</p>
+	<section class="sp-head">
+		<div class="hm-wrap">
+			<p class="sp-crumb"><a href="index.html">Home</a> / Contact</p>
+			<h1 class="sp-title">Contact us</h1>
+			<p class="sp-desc">Questions about an order, a product or working with us. We usually reply within [1–2] business days (KST).</p>
 		</div>
 	</section>
 
-	<!-- ② 문의 양식 (고객 · 도매 두 탭) + 연락처 -->
-	<section class="h-wrap ct-main">
-		<div class="ct-formcol">
-			<div class="ct-tabs" role="tablist" aria-label="Inquiry type">
-				<button type="button" class="ct-tab is-on" role="tab" aria-selected="true" data-kind="100">Customer Support</button>
-				<button type="button" class="ct-tab" role="tab" aria-selected="false" data-kind="200" id="wholesale">Wholesale &amp; Distribution</button>
-			</div>
-
-			<p class="notice notice--success ct-msg" data-done hidden>Thanks! We received your message and will reply by email within [2] business days.</p>
-			<p class="notice notice--error ct-msg" data-error hidden></p>
-
-			<!-- 회원 : POST /api/qna (내 계정 > 문의에서 답변도 본다) / 비회원 : POST /api/qna/guest (답변은 메일로) -->
+	<div class="hm-wrap ct-body">
+		<!-- 문의 양식 : 회원 POST /api/qna · 비회원 POST /api/qna/guest. Topic 이 Wholesale 이면 도매(kind 200 · cate 510) -->
+		<div class="ct-main">
 			<form class="ct-form" data-contact novalidate>
-				<div class="ct-field">
-					<label for="c-name">Full name *</label>
-					<input class="ct-input" id="c-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+				<div class="ct-row">
+					<label class="ct-f"><span>Name</span><input class="ct-in" id="c-name" type="text" maxlength="60" placeholder="Your name" autocomplete="name" required></label>
+					<label class="ct-f"><span>Email</span><input class="ct-in" id="c-email" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email" required></label>
 				</div>
-				<div class="ct-field">
-					<label for="c-email">Email *</label>
-					<input class="ct-input" id="c-email" name="email" type="email" autocomplete="email" maxlength="120" required>
-				</div>
-				<div class="ct-field">
-					<label for="c-company" data-company-label>Company (B2B)</label>
-					<input class="ct-input" id="c-company" name="company" type="text" autocomplete="organization" maxlength="120">
-				</div>
-				<div class="ct-field">
-					<label for="c-country">Country *</label>
-					<!-- 나라 목록 : js/shipping.js -->
-					<select class="ct-input ct-select" id="c-country" name="country" required></select>
-				</div>
-				<div class="ct-field">
-					<label for="c-type">Inquiry type *</label>
-					<select class="ct-input ct-select" id="c-type" name="cate" required data-type></select>
-				</div>
-				<div class="ct-field" data-order-field>
-					<label for="c-order">Order number</label>
-					<input class="ct-input" id="c-order" name="ordercode" type="text" maxlength="60">
-				</div>
-				<div class="ct-field ct-field--full">
-					<label for="c-message">Message *</label>
-					<textarea class="ct-input ct-area" id="c-message" name="message" maxlength="5000" required></textarea>
-				</div>
-				<!-- 스팸 방지 : 사람에게는 안 보이는 칸. 채워져 오면 서버가 저장하지 않는다 -->
-				<div class="ct-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-				<label class="ct-agree ct-field--full"><input type="checkbox" id="c-agree" required><span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
-				<div class="ct-field--full"><button class="h-btn h-btn--fill ct-send" type="submit">Send Message</button></div>
+				<label class="ct-f"><span>Topic</span>
+					<select class="ct-in ct-sel" id="c-type" data-type>
+						<option value="100">Order &amp; shipping</option>
+						<option value="200">Product</option>
+						<option value="300">Returns &amp; exchanges</option>
+						<option value="400">Account</option>
+						<option value="510">Wholesale</option>
+						<option value="900">Other</option>
+					</select>
+				</label>
+				<label class="ct-f" data-order-field><span>Order number (optional)</span><input class="ct-in" id="c-order" type="text" maxlength="40" placeholder="#0000"></label>
+				<label class="ct-f ct-f--b2b" data-b2b hidden><span>Company &amp; country</span><input class="ct-in" id="c-company" type="text" maxlength="120" placeholder="Company name, country, sales channel"></label>
+				<label class="ct-f"><span>Message</span><textarea class="ct-in ct-ta" id="c-message" maxlength="3000" placeholder="Tell us how we can help" required></textarea></label>
+				<!-- 스팸 방지용 숨은 칸 (사람은 비워 둔다) -->
+				<input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+				<label class="ct-agree"><input type="checkbox" id="c-agree"><span>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+				<p class="ct-error" data-error hidden role="alert"></p>
+				<button type="submit" class="hm-btn hm-btn--fill ct-send">SEND MESSAGE</button>
 			</form>
+
+			<!-- 06-1 MESSAGE SENT (와이어 미제작 → 같은 디자인 규칙) -->
+			<div class="ct-sent" data-done hidden tabindex="-1">
+				<p class="hm-eyebrow">MESSAGE SENT</p>
+				<h2 class="hm-title">Thank you, we got your message.</h2>
+				<p class="ct-sent__text">We'll reply to <b data-done-email></b> within [1–2] business days (KST). <span data-done-member hidden>You can also see our reply in <a href="mypage.html?tab=inquiries">My account</a>.</span></p>
+				<div class="ct-sent__btns">
+					<a class="hm-btn hm-btn--fill" href="shop.html">CONTINUE SHOPPING</a>
+					<button type="button" class="hm-btn hm-btn--line" data-again>SEND ANOTHER MESSAGE</button>
+				</div>
+			</div>
 		</div>
 
-		<aside class="ct-info">
-			<div>
+		<aside class="ct-side">
+			<div class="ct-care">
 				<h2>Customer care</h2>
-				<p class="ct-info__main"><a href="mailto:wha@whayunsul.com">wha@whayunsul.com</a></p>
-				<p class="ct-info__sub">Mon–Fri, [10:00–17:00 KST]</p>
+				<p><a href="tel:15997537">1599-7537</a><br><a href="mailto:wha@whayunsul.com">wha@whayunsul.com</a><br>Mon–Fri [00:00–00:00] KST</p>
 			</div>
-			<div>
-				<h2>Wholesale &amp; partnerships</h2>
-				<p class="ct-info__main">[B2B 전용 메일 확인]</p>
-				<p class="ct-info__sub">Distributors, retailers and OEM/ODM partners worldwide.</p>
+			<div class="ct-b2b" id="wholesale">
+				<h2>Retail &amp; distribution</h2>
+				<p>Interested in carrying WHA' YUNSUL? Choose "Wholesale" as the topic and tell us your country and channel.</p>
 			</div>
-			<div>
-				<h2>Company</h2>
-				<p class="ct-info__sub">Jincostech Co., Ltd.<br>[ADDRESS, Republic of Korea]</p>
-			</div>
-			<div>
-				<h2>Follow</h2>
-				<p class="ct-info__main"><a href="https://www.instagram.com/whayunsul_official/" target="_blank" rel="noopener">Instagram @whayunsul_official</a></p>
-			</div>
-			<!-- 브랜드 소개서 PDF (WBS 4.2.4) : 파일을 받으면 img/wha/brand-deck.pdf 로 넣고 hidden 을 지운다 -->
-			<p class="ct-info__deck" hidden><a href="img/wha/brand-deck.pdf" download>Download brand deck (PDF)</a></p>
-		</aside>
-	</section>
-
-	<!-- ③ 자주 묻는 질문 3개 -->
-	<section class="ct-faq">
-		<div class="h-wrap">
 			<h2 class="ct-faq__title">FAQ</h2>
-			<details><summary>Do you ship to my country?</summary><p>We ship to most countries. Choose your country at checkout to see whether we deliver there and how much shipping costs.</p></details>
-			<details><summary>Is it suitable for sensitive skin?</summary><p>Our masks are tested for skin irritation. If your skin is sensitive, try the Ectoin® &amp; Cica mask and start with 20 to 40 minutes.</p></details>
-			<details><summary>Can I leave the mask on overnight?</summary><p>Yes. For intensive care you can keep it on for 60 minutes or overnight. If your skin is sensitive, start with 20 to 40 minutes.</p></details>
-		</div>
-	</section>
-
+			<div class="ct-faq">
+				<details><summary>Do you ship to my country?</summary><p>We ship to most countries from Korea. Choose your country at checkout to see delivery options and the shipping fee.</p></details>
+				<details><summary>How long does delivery take?</summary><p>Orders ship from Korea in [0–0] business days. Delivery then usually takes [0–0] business days, depending on your country.</p></details>
+				<details><summary>Can I return an opened product?</summary><p>For hygiene reasons we accept returns of unopened products within 14 days of delivery. If an item arrived damaged or faulty, contact us and we'll make it right.</p></details>
+				<details><summary>Where can I find the full ingredient list?</summary><p>On each product page, open "Full ingredients (INCI)".</p></details>
+				<details><summary>Do you work with retailers and distributors?</summary><p>Yes. Choose "Wholesale" as the topic in the form and tell us your country and sales channel.</p></details>
+			</div>
+		</aside>
+	</div>
 </main>
 
 <th:block th:replace="~{component/footer}" />
 
 <script src="assets/default/custom.js"></script>
-<script src="js/shipping.js"></script>
 <script>
 /* ============================================================================
-   Contact (WBS 3.2.5) · 도매(B2B) 문의 (WBS 4.2.1)
-
-   두 탭이 같은 양식을 쓰고, 문의 종류(cate)와 kind(100 고객 · 200 도매)만 다르다.
-   관리자 "상품 문의" 화면에서 고객 · 도매를 나눠 본다.
+   Contact (WBS 3.2.5) · 문의 주제 (WBS 4.3.4)
+   Topic : 100 Order & shipping · 200 Product · 300 Returns & exchanges · 400 Account · 510 Wholesale · 900 Other
+           (관리자 "상품 문의" 화면 · mypage.html 의 QNA_CATE 와 같은 값). Wholesale 이면 kind 200(도매) 으로 보낸다.
      회원   : POST /api/qna         (multipart params) — 내 계정 > 문의에서 답변을 본다
      비회원 : POST /api/qna/guest   (JSON) — 답변은 메일로. 서버가 같은 IP 10분 5번으로 막는다
-   주소가 contact.html#wholesale 이면 도매 탭으로 연다 (Our Story · 푸터의 Wholesale 링크).
+   주소가 contact.html#wholesale 이면 Topic 을 Wholesale 로 고른다 (푸터 · 상품 화면 링크).
    ============================================================================ */
-// ※ 대괄호 두 개를 붙여 쓰지 않는다. 로컬 서버(Thymeleaf)가 그 부분을 자기 문법으로 읽어 지워 버린다.
-var CT_TYPES = {
-	'100': [ { v: 100, t: 'Order & shipping' }, { v: 200, t: 'Product' }, { v: 300, t: 'Returns & exchanges' }, { v: 400, t: 'Account' }, { v: 900, t: 'Other' } ],
-	'200': [ { v: 510, t: 'Distribution' }, { v: 520, t: 'Retail / stockist' }, { v: 530, t: 'OEM / ODM' }, { v: 590, t: 'Other' } ]
-};
-var ctKind = '100';
-
 $(function () {
-	shipFillCountrySelect($('#c-country'), TMM.shipTo(), 'Select country');
-	set_kind(location.hash === '#wholesale' ? '200' : '100');
+	if (location.hash === '#wholesale') { $('#c-type').val('510'); }
+	toggle_topic();
 	prefill_contact();
-
-	$(document).on('click', '[data-kind]', function () { set_kind($(this).attr('data-kind')); });
-	$(window).on('hashchange', function () { if (location.hash === '#wholesale') { set_kind('200'); } });
+	$(document).on('change', '#c-type', toggle_topic);
+	$(window).on('hashchange', function () { if (location.hash === '#wholesale') { $('#c-type').val('510'); toggle_topic(); $('[data-done]').prop('hidden', true); $('[data-contact]').prop('hidden', false); } });
+	$(document).on('click', '[data-again]', function () { $('[data-done]').prop('hidden', true); $('[data-contact]').prop('hidden', false); });
 
 	$(document).on('submit', '[data-contact]', function (e) {
 		e.preventDefault();
 		var $btn = $(this).find('[type=submit]');
-		$('[data-done], [data-error]').prop('hidden', true);
-
+		$('[data-error]').prop('hidden', true);
+		var cate = Number($('#c-type').val()), b2b = cate === 510;
 		var p = {
-			kind: Number(ctKind),
-			cate: Number($('#c-type').val()),
+			kind: b2b ? 200 : 100,
+			cate: cate,
 			name: $.trim($('#c-name').val()),
 			email: $.trim($('#c-email').val()),
-			company: $.trim($('#c-company').val()),
-			country: $('#c-country').val() || '',
-			ordercode: ctKind === '100' ? $.trim($('#c-order').val()) : '',
+			company: b2b ? $.trim($('#c-company').val()) : '',
+			country: TMM.shipTo() || '',
+			ordercode: b2b ? '' : $.trim($('#c-order').val()).replace(/^#/, ''),
 			content: $.trim($('#c-message').val()),
 			website: $('[name="website"]').val() || ''
 		};
-		if (!p.name || !p.email || !p.content || !p.country) { return show_error('Please fill in all required fields (*).'); }
+		if (!p.name || !p.email || !p.content) { return show_error('Please fill in your name, email and message.'); }
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) { return show_error('Please enter a valid email address.'); }
-		if (ctKind === '200' && !p.company) { return show_error('Please enter your company name.'); }
 		if (!$('#c-agree').prop('checked')) { return show_error('Please agree to the Privacy Policy.'); }
 
-		$btn.prop('disabled', true).text('Sending…');
+		$btn.prop('disabled', true).text('SENDING\u2026');
 		var done = function () {
-			$('#c-message, #c-order').val('');
-			$('[data-done]').prop('hidden', false);
-			$btn.prop('disabled', false).text('Send Message');
+			$('#c-message, #c-order, #c-company').val('');
+			$('#c-agree').prop('checked', false);
+			$('[data-done-email]').text(p.email);
+			$('[data-done-member]').prop('hidden', !listener_is_login());
+			$('[data-contact]').prop('hidden', true);
+			$('[data-done]').prop('hidden', false).trigger('focus');
+			$btn.prop('disabled', false).text('SEND MESSAGE');
 		};
 		var fail = function (xhr) {
-			show_error(xhr && xhr.status === 400 && /too many/.test(xhr.responseText || '') ? 'You’ve sent several messages already. Please try again in a few minutes.' : errorMessage(xhr, 'Could not send your message. Please try again.'));
-			$btn.prop('disabled', false).text('Send Message');
+			show_error(xhr && xhr.status === 400 && /too many/.test(xhr.responseText || '') ? 'You\u2019ve sent several messages already. Please try again in a few minutes.' : errorMessage(xhr, 'Could not send your message. Please try again.'));
+			$btn.prop('disabled', false).text('SEND MESSAGE');
 		};
 		if (listener_is_login()) {
 			delete p.website;
@@ -189,20 +162,12 @@ $(function () {
 	});
 });
 
-/* 탭 바꾸기 : 문의 종류 목록 · 회사(도매 필수) · 주문번호(고객만) */
-function set_kind(kind) {
-	ctKind = kind;
-	$('[data-kind]').each(function () {
-		var on = $(this).attr('data-kind') === kind;
-		$(this).toggleClass('is-on', on).attr('aria-selected', on ? 'true' : 'false');
-	});
-	var $type = $('[data-type]').empty();
-	CT_TYPES[kind].forEach(function (t) { $type.append($('<option>').val(t.v).text(t.t)); });
-	$('[data-company-label]').text(kind === '200' ? 'Company *' : 'Company (B2B)');
-	$('[data-order-field]').prop('hidden', kind !== '100');
-	$('[data-done], [data-error]').prop('hidden', true);
+/* Wholesale 이면 주문번호 대신 회사 · 나라 칸 */
+function toggle_topic() {
+	var b2b = $('#c-type').val() === '510';
+	$('[data-order-field]').prop('hidden', b2b);
+	$('[data-b2b]').prop('hidden', !b2b);
 }
-
 function show_error(msg) { $('[data-error]').text(msg).prop('hidden', false); return false; }
 
 /* 로그인했으면 계정 이름 · 이메일로 미리 채운다 : GET /api/user */

@@ -1,88 +1,67 @@
 /* =================================================================
- * contact.css — Contact (피그마 06 CONTACT (PC) 1440)
- * PC : 배너 237 · 양식 779 (두 칸 379) · 오른쪽 연락처 357 · FAQ
- * 모바일 시안이 없어 첫 화면 모바일과 같은 규칙(양옆 20 · 세로로 쌓기)으로 맞춘다.
+ * contact.css — Contact (피그마 06 CONTACT (PC) 1440, WBS 3.2.5)
+ * PC : 머리(sp-head, shop.css) · 양식 628 왼쪽 · 오른쪽 484 (간격 88) · 칸 높이 50 · 위 80
+ * 모바일 시안이 없어 양식 → 고객센터 → 도매 → FAQ 순으로 쌓는다.
  * ================================================================= */
 
-/* ---- ① 배너 (옅은 핑크 · 높이 237) ---- */
-.ct-hero { padding-block: 40px; background: var(--tone-pink-soft); }
-.ct-hero__title { margin: 0 0 12px; font-family: var(--font-point); font-weight: 700; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; }
+.contact { color: var(--ink); }
+.contact ~ .footer { margin-block-start: 0; }
+
+.ct-body { display: grid; gap: 40px; padding-block: 32px 64px; }
 @media (min-width: 900px) {
-	.ct-hero { min-height: 237px; padding-block: 72px 56px; }
-	.ct-hero__title { font-size: 48px; line-height: 55.2px; }
-	.ct-hero .h-text { font-size: 15px; line-height: 26.2px; }
+	.ct-body { grid-template-columns: 628px 484px; justify-content: space-between; padding-block: 80px 120px; }
 }
 
-/* ---- ② 양식 + 연락처 ---- */
-.ct-main { display: grid; gap: 32px; padding-block: 32px 56px; }
-@media (min-width: 900px) { .ct-main { grid-template-columns: minmax(0, 779px) minmax(0, 357px); justify-content: space-between; gap: 40px; padding-block: 64px 96px; } }
-
-/* 탭 : 굵은 글씨 + 아래 2px 검은 선 */
-.ct-tabs { display: flex; border-bottom: 1px solid #dddddd; }
-.ct-tab { position: relative; padding: 0 16px 16px; border: 0; background: none; font: inherit; font-size: 14px; color: #000; cursor: pointer; }
-.ct-tab:first-child { padding-inline-start: 0; }
-.ct-tab.is-on { font-weight: 700; }
-.ct-tab.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
-.ct-tab:first-child.is-on::after { left: 0; }
-@media (min-width: 900px) { .ct-tab { padding: 0 18px 30px; font-size: 15px; } .ct-tab:first-child { padding-inline: 18px; } }
-
-.ct-msg { margin: 20px 0 0; }
-
-.ct-form { display: grid; gap: 18px 20px; margin-block-start: 24px; }
-@media (min-width: 600px) { .ct-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.ct-field { display: grid; gap: 10px; align-content: start; }
-.ct-field[hidden] { display: none; }
-.ct-field--full { grid-column: 1 / -1; }
-.ct-field label { font-size: 14px; color: var(--ink); }
-.ct-input {
-	width: 100%; height: 48px; padding-inline: 14px;
-	border: 1px solid #bdbdbd; border-radius: 0; background: #fff;
+/* ---- 양식 (칸 50 · 테두리 #ddd · 라벨 13 Medium) ---- */
+.ct-form { display: grid; gap: 20px; }
+.ct-form[hidden] { display: none; }
+.ct-row { display: grid; gap: 20px; }
+@media (min-width: 600px) { .ct-row { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.ct-f { display: grid; gap: 10px; }
+.ct-f[hidden] { display: none; }
+.ct-f > span { font-size: 13px; font-weight: 500; }
+.ct-in {
+	width: 100%; height: 50px; padding-inline: 14px;
+	border: 1px solid var(--border); border-radius: 0; background: #fff;
 	font: inherit; font-size: 15px; color: var(--ink);
 }
-.ct-input:focus { outline: none; border-color: var(--ink); }
-.ct-select {
-	appearance: none; -webkit-appearance: none; padding-inline-end: 34px; cursor: pointer;
-	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%231d1d1f'/%3E%3C/svg%3E") no-repeat right 14px center;
+.ct-in::placeholder { color: #8a8a8a; }
+.ct-in:focus { outline: 0; border-color: var(--soft-black); }
+.ct-sel {
+	appearance: none; -webkit-appearance: none; cursor: pointer;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23191919'/%3E%3C/svg%3E") no-repeat right 16px center;
 }
-.ct-area { height: 160px; padding-block: 12px; resize: vertical; line-height: 1.6; }
-.ct-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.ct-agree { display: flex; align-items: center; gap: 12px; margin-block-start: 6px; font-size: 14px; color: var(--ink); cursor: pointer; }
-.ct-agree input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.ct-ta { height: 150px; padding-block: 12px; resize: vertical; line-height: 1.6; }
+.ct-agree { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--dark-gray); cursor: pointer; }
+.ct-agree input { width: 15px; height: 15px; margin: 0; accent-color: var(--soft-black); }
 .ct-agree a { text-decoration: underline; }
-.ct-send { width: 100%; height: 52px; margin-block-start: 6px; }
-.ct-send:disabled { opacity: .6; cursor: progress; }
-@media (min-width: 600px) { .ct-send { width: 178px; } }
-@media (min-width: 900px) { .ct-form { margin-block-start: 25px; } .ct-agree { margin-block-start: 12px; } .ct-send { margin-block-start: 14px; } }
+.ct-error { margin: 0; font-size: 13px; color: var(--danger); }
+.ct-error[hidden] { display: none; }
+.ct-send { justify-self: start; width: 188px; }
+.ct-send:disabled { opacity: .6; cursor: default; }
 
-/* 연락처 상자 (회색 357) */
-.ct-info { display: grid; gap: 28px; align-self: start; padding: 28px 24px; background: var(--soft); }
-.ct-info h2 { margin: 0 0 10px; font-family: var(--font-body); font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--ink); }
-.ct-info p { margin: 0; }
-.ct-info__main { font-size: 15px; color: var(--ink); }
-.ct-info__main + .ct-info__sub { margin-block-start: 8px; }
-.ct-info__sub { font-size: 14px; line-height: 24.5px; color: #545454; }
-.ct-info a:hover { text-decoration: underline; }
-.ct-info__deck { font-size: 14px; }
-.ct-info__deck a { text-decoration: underline; }
-@media (min-width: 900px) {
-	.ct-info { gap: 32px; padding: 32px; }
-	.ct-info h2 { font-size: 18px; margin-block-end: 12px; }
-	.ct-info__main { font-size: 16px; }
-}
+/* ---- 06-1 MESSAGE SENT ---- */
+.ct-sent { padding: 40px 32px; background: var(--soft-white); outline: 0; }
+.ct-sent[hidden] { display: none; }
+.ct-sent .hm-title { margin-block-start: 12px; }
+.ct-sent__text { margin: 16px 0 0; font-size: 15px; line-height: 26px; color: var(--dark-gray); }
+.ct-sent__text a { color: var(--ink); text-decoration: underline; }
+.ct-sent__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
 
-/* ---- ③ FAQ ---- */
-.ct-faq { padding-block: 40px 56px; background: #f7f7f5; }
-.ct-faq__title { margin: 0 0 20px; font-family: var(--font-point); font-weight: 700; font-size: 26px; line-height: 1.25; letter-spacing: -0.02em; }
-.ct-faq details { border-top: 1px solid #dddddd; }
-.ct-faq details:last-child { border-bottom: 1px solid #dddddd; }
-.ct-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding-block: 12px; font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
+/* ---- 오른쪽 : 고객센터 (Soft White) · 도매 (Soft Black) · FAQ ---- */
+.ct-side h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 23.8px; letter-spacing: 0; }
+.ct-care, .ct-b2b { padding: 28px; }
+.ct-care { background: var(--soft-white); }
+.ct-care p, .ct-b2b p { margin: 10px 0 0; font-size: 15px; line-height: 26.2px; color: var(--dark-gray); }
+.ct-care a:hover { text-decoration: underline; }
+.ct-b2b { margin-block-start: 28px; background: var(--soft-black); color: #fff; scroll-margin-top: 180px; }
+.ct-b2b h2 { color: #fff; }
+.ct-b2b p { color: var(--light-gray); }
+.ct-faq__title { margin-block-start: 29px !important; }
+.ct-faq { margin-block-start: 15px; border-top: 1px solid var(--border); }
+.ct-faq details { border-bottom: 1px solid var(--border); }
+.ct-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 53px; font-size: 15px; list-style: none; cursor: pointer; }
 .ct-faq summary::-webkit-details-marker { display: none; }
-.ct-faq summary::after { content: "+"; flex: none; font-weight: 400; }
+.ct-faq summary::after { content: "+"; flex: none; }
 .ct-faq details[open] summary::after { content: "\2212"; }
-.ct-faq details p { margin: 0 0 18px; font-size: 14px; line-height: 1.75; color: #545454; }
-@media (min-width: 900px) {
-	.ct-faq { padding-block: 64px 72px; }
-	.ct-faq__title { margin-block-end: 24px; font-size: 32px; line-height: 40px; }
-	.ct-faq summary { font-size: 16px; }
-	.ct-faq details p { font-size: 15px; }
-}
+.ct-faq p { margin: 0; padding-block-end: 16px; font-size: 14px; line-height: 23px; color: var(--dark-gray); }
