@@ -355,3 +355,78 @@
 	.co-sum { order: 0; padding: 32px; }
 	.co-sum__total { font-size: 22px; }
 }
+
+/* =================================================================
+ * 장바구니 (피그마 07 CART (PC) 1440, WBS 3.2.6) — cp-
+ * 제목 40 · 무료배송 띠 1200 × 52 (Warm Ivory) · 목록 744 왼쪽 · 요약 400 오른쪽 (Soft White) · 상품 줄 사진 110
+ * 모바일 시안이 없어 목록 → 요약 → 추천으로 쌓는다.
+ * ================================================================= */
+.cartp { color: var(--ink); padding-block: 40px 64px; }
+.cartp ~ .footer { margin-block-start: 0; }
+.cp-title { margin: 0; font-size: 30px; font-weight: 700; line-height: 36px; letter-spacing: -1.2px; }
+.cp-empty { margin-block-start: 32px; padding: 48px 24px; background: var(--soft-white); text-align: center; }
+.cp-empty p { margin: 0 0 20px; font-size: 15px; color: var(--dark-gray); }
+.cp-empty[hidden], [data-cart][hidden] { display: none; }
+
+.cp-free { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-block-start: 24px; padding: 16px 20px; background: var(--warm-ivory); }
+.cp-free p { margin: 0; font-size: 14px; }
+.cp-free__bar { flex: 1 1 160px; max-width: 240px; height: 4px; background: var(--light-gray); }
+.cp-free__bar span { display: block; height: 100%; width: 0; background: var(--soft-black); transition: width .3s var(--ease); }
+
+.cp-layout { display: grid; gap: 32px; margin-block-start: 32px; }
+.cp-main { min-width: 0; }
+.cp-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.cp-item { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; grid-template-areas: "media info total" "media qty qty"; gap: 10px 16px; align-items: start; padding-block: 24px; border-bottom: 1px solid var(--border); }
+.cp-item.is-off { opacity: .6; }
+.cp-item__media { grid-area: media; display: block; aspect-ratio: 1; background: var(--soft-white); }
+.cp-item__media img { width: 100%; height: 100%; object-fit: cover; }
+.cp-item__info { grid-area: info; display: grid; align-content: start; min-width: 0; }
+.cp-item__name { font-size: 15px; font-weight: 500; }
+.cp-item__opt { margin: 8px 0 0; font-size: 13px; line-height: 20.8px; color: var(--dark-gray); }
+.cp-item__note { margin: 4px 0 0; font-size: 12px; color: var(--danger); }
+.cp-item__remove { justify-self: start; margin-block-start: 6px; padding: 0; border: 0; background: none; font-size: 13px; line-height: 20.8px; color: var(--dark-gray); cursor: pointer; }
+.cp-item__remove:hover { color: var(--ink); text-decoration: underline; }
+.cp-qty { grid-area: qty; display: inline-flex; align-items: center; justify-self: start; width: 140px; height: 44px; border: 1px solid var(--border); }
+.cp-qty button { width: 44px; height: 100%; padding: 0; border: 0; background: none; font-size: 16px; cursor: pointer; }
+.cp-qty button:disabled { color: var(--mid-gray); cursor: default; }
+.cp-qty span { flex: 1; text-align: center; font-size: 16px; }
+.cp-item__total { grid-area: total; margin: 0; font-size: 16px; font-weight: 500; text-align: right; }
+
+.cp-also { margin-block-start: 48px; }
+.cp-also__title { margin: 0; font-size: 17px; font-weight: 700; line-height: 23.8px; letter-spacing: 0; }
+.cp-also__list { margin-block-start: 20px; }
+.cp-also .sp-card__media { aspect-ratio: 235 / 180; }
+.cp-also .sp-card:nth-child(n+3) { display: none; }
+
+.cp-sum { align-self: start; padding: 32px; background: var(--soft-white); }
+.cp-sum__title { margin: 0; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 0; }
+.cp-sum__rows { display: grid; gap: 18px; margin: 18px 0 0; padding-block-end: 18px; border-bottom: 1px solid var(--border); }
+.cp-sum__rows div { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+.cp-sum__rows dd { margin: 0; }
+.cp-sum__muted { color: var(--dark-gray); }
+.cp-sum__total { display: flex; justify-content: space-between; margin: 17px 0 0; font-size: 18px; font-weight: 700; }
+.cp-checkout { display: flex; align-items: center; justify-content: center; height: 52px; margin-block-start: 20px; background: var(--soft-black); color: #fff; font-size: 14px; font-weight: 500; letter-spacing: 1.4px; }
+.cp-checkout:hover { background: var(--brand-hover); }
+.cp-checkout.is-disabled { opacity: .5; cursor: default; }
+.cp-sum__note { margin: 14px 0 0; font-size: 13px; line-height: 20.8px; color: var(--dark-gray); text-align: center; }
+
+@media (min-width: 900px) {
+	.cartp { padding-block: 64px 120px; }
+	.cp-title { font-size: 40px; line-height: 47.2px; }
+	.cp-free { margin-top: 32px; padding: 14px 20px; flex-wrap: nowrap; }
+	.cp-layout { grid-template-columns: minmax(0, 744px) 400px; justify-content: space-between; gap: 56px; }
+	.cp-item { grid-template-columns: 110px minmax(0, 1fr) 140px 116px; grid-template-areas: "media info qty total"; gap: 24px; align-items: center; }
+	.cp-item__name { font-size: 16px; }
+	.cp-item__total { align-self: center; }
+	.cp-qty { align-self: center; }
+	.cp-also .sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+	.cp-also .sp-card:nth-child(n+3) { display: flex; }
+	.cp-also .sp-card__name { font-size: 14px; }
+}
+/* 모바일 : 목록 → 주문 요약 → 추천 순서 */
+@media (max-width: 899px) {
+	.cp-main { display: contents; }
+	.cp-list { order: 1; }
+	.cp-sum { order: 2; }
+	.cp-also { order: 3; margin-block-start: 16px; }
+}

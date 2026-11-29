@@ -743,6 +743,8 @@ function initMiniCart() {
 	// 헤더 장바구니 아이콘 : 장바구니 · 결제 화면이 아니면 미니카트를 연다
 	if (page !== 'cart.html' && page !== 'checkout.html') {
 		$(document).on('click', '.header__cart', function (e) { e.preventDefault(); TMM.openMiniCart(); });
+	} else {
+		$('.float-btn--cart').prop('hidden', true);   // 장바구니 · 결제 화면에서는 플로팅 장바구니를 숨긴다
 	}
 	$(document).on('click', '[data-minicart-open]', function () { TMM.openMiniCart(); });
 	$(document).on('click', '[data-minicart-close]', TMM.closeMiniCart);
