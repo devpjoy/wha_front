@@ -6,7 +6,7 @@
 
 /* ---- ① 배너 (옅은 핑크 · 높이 237) ---- */
 .ct-hero { padding-block: 40px; background: var(--tone-pink-soft); }
-.ct-hero__title { margin: 0 0 12px; font-family: var(--font-point); font-weight: 400; font-size: 36px; line-height: 1.15; letter-spacing: 0; }
+.ct-hero__title { margin: 0 0 12px; font-family: var(--font-point); font-weight: 700; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; }
 @media (min-width: 900px) {
 	.ct-hero { min-height: 237px; padding-block: 72px 56px; }
 	.ct-hero__title { font-size: 48px; line-height: 55.2px; }
@@ -18,7 +18,7 @@
 @media (min-width: 900px) { .ct-main { grid-template-columns: minmax(0, 779px) minmax(0, 357px); justify-content: space-between; gap: 40px; padding-block: 64px 96px; } }
 
 /* 탭 : 굵은 글씨 + 아래 2px 검은 선 */
-.ct-tabs { display: flex; border-bottom: 1px solid #d9d9d9; }
+.ct-tabs { display: flex; border-bottom: 1px solid #dddddd; }
 .ct-tab { position: relative; padding: 0 16px 16px; border: 0; background: none; font: inherit; font-size: 14px; color: #000; cursor: pointer; }
 .ct-tab:first-child { padding-inline-start: 0; }
 .ct-tab.is-on { font-weight: 700; }
@@ -60,7 +60,7 @@
 .ct-info p { margin: 0; }
 .ct-info__main { font-size: 15px; color: var(--ink); }
 .ct-info__main + .ct-info__sub { margin-block-start: 8px; }
-.ct-info__sub { font-size: 14px; line-height: 24.5px; color: #3a3a3a; }
+.ct-info__sub { font-size: 14px; line-height: 24.5px; color: #545454; }
 .ct-info a:hover { text-decoration: underline; }
 .ct-info__deck { font-size: 14px; }
 .ct-info__deck a { text-decoration: underline; }
@@ -71,15 +71,15 @@
 }
 
 /* ---- ③ FAQ ---- */
-.ct-faq { padding-block: 40px 56px; background: #fafafa; }
-.ct-faq__title { margin: 0 0 20px; font-family: var(--font-point); font-weight: 400; font-size: 26px; line-height: 1.25; letter-spacing: 0; }
-.ct-faq details { border-top: 1px solid #d9d9d9; }
-.ct-faq details:last-child { border-bottom: 1px solid #d9d9d9; }
+.ct-faq { padding-block: 40px 56px; background: #f7f7f5; }
+.ct-faq__title { margin: 0 0 20px; font-family: var(--font-point); font-weight: 700; font-size: 26px; line-height: 1.25; letter-spacing: -0.02em; }
+.ct-faq details { border-top: 1px solid #dddddd; }
+.ct-faq details:last-child { border-bottom: 1px solid #dddddd; }
 .ct-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding-block: 12px; font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
 .ct-faq summary::-webkit-details-marker { display: none; }
 .ct-faq summary::after { content: "+"; flex: none; font-weight: 400; }
 .ct-faq details[open] summary::after { content: "\2212"; }
-.ct-faq details p { margin: 0 0 18px; font-size: 14px; line-height: 1.75; color: #3a3a3a; }
+.ct-faq details p { margin: 0 0 18px; font-size: 14px; line-height: 1.75; color: #545454; }
 @media (min-width: 900px) {
 	.ct-faq { padding-block: 64px 72px; }
 	.ct-faq__title { margin-block-end: 24px; font-size: 32px; line-height: 40px; }

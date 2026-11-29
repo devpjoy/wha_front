@@ -33,7 +33,7 @@
 .s-hero::after { content: ""; position: absolute; inset: 0; background: rgb(20 20 22 / .5); }
 .s-hero__body { position: relative; z-index: 1; max-width: 587px; }
 .s-hero .h-eyebrow { color: #e8e8e8; }
-.s-hero__title { margin: 0; font-family: var(--font-point); font-weight: 400; font-size: 36px; line-height: 1.12; letter-spacing: 0; color: #fff; }
+.s-hero__title { margin: 0; font-family: var(--font-point); font-weight: 700; font-size: 36px; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
 .s-hero__text { margin: 20px 0 0; font-size: 15px; line-height: 1.8; color: #f0f0f0; }
 @media (min-width: 900px) {
 	.s-hero { min-height: 594px; padding: 0 40px; }
@@ -46,7 +46,7 @@
 
 .s-about { padding-block: 56px; }
 .s-about__media { height: 420px; }
-.s-about__motto { margin: 28px 0 0; font-family: var(--font-point); font-size: 20px; line-height: 1.5; color: var(--ink); }
+.s-about__motto { margin: 28px 0 0; font-family: var(--font-point); font-weight: 700; font-size: 20px; line-height: 1.5; color: var(--ink); }
 @media (min-width: 900px) {
 	.s-about { padding-block: 112px; }
 	.s-about__media { height: 680px; }
@@ -57,8 +57,8 @@
 
 .s-name { padding-block: 56px; background: var(--tone-pink-soft); }
 .s-name__list { display: grid; gap: 12px; margin-block-start: 24px; }
-.s-name__card { padding: 24px 22px; background: #fff; border: 1px solid #d9d9d9; }
-.s-name__word { margin: 0; font-family: var(--font-point); font-size: 40px; line-height: 1.2; }
+.s-name__card { padding: 24px 22px; background: #fff; border: 1px solid #dddddd; }
+.s-name__word { margin: 0; font-family: var(--font-point); font-weight: 700; font-size: 40px; line-height: 1.2; }
 .s-name__sub { margin: 10px 0 10px; font-size: 12px; letter-spacing: 2px; color: var(--fg-muted); }
 @media (min-width: 900px) {
 	.s-name { padding-block: 112px; }
@@ -76,7 +76,7 @@
 .s-value__media img { width: 100%; height: 100%; object-fit: cover; }
 .s-value__no { margin: 14px 0 0; font-size: 11px; letter-spacing: 1.5px; color: var(--fg-muted); }
 .s-value__title { margin: 10px 0 0; font-size: 17px; font-weight: 700; }
-.s-value__text { margin: 8px 0 0; font-size: 14px; line-height: 23.8px; color: #3a3a3a; }
+.s-value__text { margin: 8px 0 0; font-size: 14px; line-height: 23.8px; color: #545454; }
 @media (min-width: 900px) {
 	.s-values { padding-block: 112px; }
 	.s-values__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-block-start: 48px; }
@@ -88,14 +88,14 @@
 
 /* ---- ⑤ 기술 원리 (옅은 회색 · 왼쪽 사진 556×640) ---- */
 
-.s-tech { padding-block: 56px; background: #fafafa; }
+.s-tech { padding-block: 56px; background: #f7f7f5; }
 .s-tech__media { height: 320px; }
 .s-tech__media img { object-position: 50% 70%; }
-.s-tech__list { display: grid; gap: 20px; margin: 24px 0 0; padding: 24px 0 0; border-top: 1px solid #d9d9d9; list-style: none; }
+.s-tech__list { display: grid; gap: 20px; margin: 24px 0 0; padding: 24px 0 0; border-top: 1px solid #dddddd; list-style: none; }
 .s-tech__list li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; }
-.s-tech__no { font-family: var(--font-point); font-size: 22px; line-height: 1.2; }
+.s-tech__no { font-family: var(--font-point); font-weight: 700; font-size: 22px; line-height: 1.2; }
 .s-tech__name { margin: 0; font-size: 16px; font-weight: 700; }
-.s-tech__text { margin: 4px 0 0; font-size: 14px; line-height: 23.8px; color: #3a3a3a; }
+.s-tech__text { margin: 4px 0 0; font-size: 14px; line-height: 23.8px; color: #545454; }
 @media (min-width: 900px) {
 	.s-tech { padding-block: 112px; }
 	.s-tech__media { height: 640px; }

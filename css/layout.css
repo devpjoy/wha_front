@@ -168,7 +168,7 @@
 .drawer__group[open] > .drawer__item::after { content: "\2212"; }   /* − */
 .drawer__group[open] > .drawer__item { border-bottom: 1px solid var(--border); }
 .drawer__sub { padding-block: 0 12px; }
-.drawer__sub a { display: flex; align-items: center; min-height: 44px; padding-inline-start: 16px; font-size: 14px; color: #3a3a3a; }
+.drawer__sub a { display: flex; align-items: center; min-height: 44px; padding-inline-start: 16px; font-size: 14px; color: #545454; }
 
 .drawer__foot {
 	display: flex; align-items: center; justify-content: space-between;
@@ -184,12 +184,12 @@
 
 @media (min-width: 900px) { .drawer { display: none; } }
 
-/* ---- 푸터 (피그마 : PC 1440 기준 배경 #f5f5f5 · 내용 왼쪽 120 · 네 칸 308 간격 · 위 64 · 구분선 80~1360 · 높이 314
+/* ---- 푸터 (피그마 : PC 1440 기준 배경 #f7f7f5 · 내용 왼쪽 120 · 네 칸 308 간격 · 위 64 · 구분선 80~1360 · 높이 314
        / 모바일 왼쪽 20 · 위 40 · Shop · Help 제목 · 회사 한 줄 · 저작권) ---- */
 
 .footer {
 	background: var(--soft);
-	color: #3a3a3a;
+	color: #545454;
 	font-family: var(--font-body);
 	margin-block-start: var(--sp-section);
 }
@@ -217,8 +217,8 @@
 
 .footer__col { display: none; }
 @media (min-width: 900px) { .footer__col { display: block; } }
-.footer__heading { margin: 0 0 13px; font-family: var(--font-body); font-size: 14px; font-weight: 700; line-height: normal; color: #3a3a3a; letter-spacing: 0; }
-.footer__links { display: grid; gap: 10px; font-size: 14px; line-height: 20px; color: #3a3a3a; }
+.footer__heading { margin: 0 0 13px; font-family: var(--font-body); font-size: 14px; font-weight: 700; line-height: normal; color: #545454; letter-spacing: 0; }
+.footer__links { display: grid; gap: 10px; font-size: 14px; line-height: 20px; color: #545454; }
 .footer__links a { color: var(--ink); }
 .footer__links a:hover { color: var(--fg-muted); }
 
@@ -250,7 +250,7 @@
 	.footer__copy-pc { display: inline; }
 	.footer__copy-m { display: none; }
 	/* 구분선은 내용보다 양옆 40 넓다 (80 ~ 1360) */
-	.footer__bottom::before { content: ""; position: absolute; top: 0; left: 80px; right: 80px; height: 1px; background: #d9d9d9; }
+	.footer__bottom::before { content: ""; position: absolute; top: 0; left: 80px; right: 80px; height: 1px; background: #dddddd; }
 }
 
 /* 사업자 정보 줄 (값은 js/common.js 의 TMM.BUSINESS, 비어 있으면 숨김) */
@@ -292,9 +292,9 @@
 }
 .summary__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-sm); font-size: 14px; color: var(--ink); }
 .summary__row > :last-child { text-align: right; }
-.summary__row--total { padding-block-start: 18px; border-top: 1px solid #d9d9d9; font-size: 16px; font-weight: 700; }
+.summary__row--total { padding-block-start: 18px; border-top: 1px solid #dddddd; font-size: 16px; font-weight: 700; }
 .summary__row--total > :last-child { font-weight: 700; font-size: 20px; color: var(--ink); }
-.summary__note { margin: 0; font-size: 12px; color: #5a5a5a; line-height: 1.6; }
+.summary__note { margin: 0; font-size: 12px; color: #545454; line-height: 1.6; }
 /* 무료 배송까지 남은 금액 안내 — 기획안처럼 주황 굵게 */
 .summary__note--ship { font-size: 14px; color: var(--ink); font-weight: 600; }
 .summary__note--ship:empty { display: none; }

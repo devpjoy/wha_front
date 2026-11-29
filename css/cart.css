@@ -148,7 +148,7 @@
 
 .checkout__section {
 	font-family: var(--font-point);
-	font-weight: 400;
+	font-weight: 700;
 	font-size: 28px;
 	margin-block: 40px 22px;
 }
@@ -160,14 +160,14 @@
 
 .pay-methods { display: flex; flex-wrap: wrap; gap: var(--sp-xs); }
 
-.summary__title { margin: 0; font-family: var(--font-point); font-weight: 400; font-size: 28px; }
+.summary__title { margin: 0; font-family: var(--font-point); font-weight: 700; font-size: 28px; }
 .summary__items { display: grid; gap: 10px; margin: 0; padding: 0 0 18px; list-style: none; border-bottom: 1px solid #c4c4c4; }
 .summary__items li { display: flex; justify-content: space-between; gap: var(--sp-sm); font-size: 16px; color: var(--ink); }
 
 /* ---- 주문 완료 (기획안에 없음 · 장바구니 합계 상자와 같은 줄 모양, WBS 2.4.11) ---- */
 .order-done { display: grid; gap: 18px; font-family: var(--font-body); }
-.order-done__items { margin-block: 6px; padding-block: 18px; border-top: 1px solid #d9d9d9; font-size: 14px; }
-.order-done .summary__row > :first-child { color: #5a5a5a; }
+.order-done__items { margin-block: 6px; padding-block: 18px; border-top: 1px solid #dddddd; font-size: 14px; }
+.order-done .summary__row > :first-child { color: #545454; }
 .order-done .summary__row--total > :first-child { color: var(--ink); }
 
 /* =================================================================
@@ -176,10 +176,10 @@
  * 모바일 시안이 없어 첫 화면 모바일과 같은 규칙(양옆 20 · 세로로 쌓기)으로 맞춘다.
  * ================================================================= */
 .bag { padding-block: 32px 56px; }
-.bag__title { margin: 0 0 20px; font-family: var(--font-point); font-weight: 400; font-size: 32px; line-height: 1.2; letter-spacing: 0; }
+.bag__title { margin: 0 0 20px; font-family: var(--font-point); font-weight: 700; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
 
 /* 무료배송 띠 (옅은 핑크 · 높이 52) */
-.bag-free { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; min-height: 52px; padding: 12px 20px; background: #f7e4e7; }
+.bag-free { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; min-height: 52px; padding: 12px 20px; background: #f4f1ea; }
 .bag-free__text { margin: 0; font-size: 14px; color: var(--ink); }
 .bag-free__bar { position: relative; flex: 1 1 160px; max-width: 400px; height: 6px; background: #fff; }
 .bag-free__bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); transition: width .3s; }
@@ -189,10 +189,10 @@
 
 /* 표 머리 : Product / Quantity / Total */
 .bag-head { display: none; }
-.bag-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #e5e5e5; }
+.bag-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #dddddd; }
 .bag-item {
 	display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; grid-template-areas: "media info info" "media qty total";
-	gap: 12px 16px; align-items: center; padding-block: 20px; border-bottom: 1px solid #e5e5e5;
+	gap: 12px 16px; align-items: center; padding-block: 20px; border-bottom: 1px solid #dddddd;
 }
 .bag-item.is-off .bag-item__media, .bag-item.is-off .bag-item__name { opacity: .5; }
 .bag-item__media { grid-area: media; display: flex; align-items: center; justify-content: center; width: 90px; aspect-ratio: 1; background: var(--soft); align-self: start; }
@@ -202,7 +202,7 @@
 .bag-item__media--yellow { background: var(--tone-yellow-soft); }
 .bag-item__info { grid-area: info; min-width: 0; }
 .bag-item__name { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--ink); }
-.bag-item__unit { margin: 6px 0 0; font-size: 14px; color: #3a3a3a; }
+.bag-item__unit { margin: 6px 0 0; font-size: 14px; color: #545454; }
 .bag-item__note { margin: 6px 0 0; font-size: 13px; color: var(--danger, #c0392b); }
 .bag-item__remove { margin-block-start: 10px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
 .bag-item__remove:hover { text-decoration: underline; }
@@ -218,7 +218,7 @@
 .bag-continue:hover { text-decoration: underline; }
 
 /* 함께 쓰면 좋은 마스크 594×124 */
-.bag-upsell { display: flex; align-items: center; gap: 16px; max-width: 594px; margin-block-start: 28px; padding: 16px; border: 1px solid #e5e5e5; }
+.bag-upsell { display: flex; align-items: center; gap: 16px; max-width: 594px; margin-block-start: 28px; padding: 16px; border: 1px solid #dddddd; }
 .bag-upsell[hidden] { display: none; }
 .bag-upsell__media { flex: none; display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; background: var(--soft); }
 .bag-upsell__media.bag-item__media--pink { background: var(--tone-pink-soft); }
@@ -227,7 +227,7 @@
 .bag-upsell__media img { width: 86.7%; height: 86.7%; object-fit: contain; }
 .bag-upsell__body { flex: 1; min-width: 0; }
 .bag-upsell__name { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
-.bag-upsell__text { margin: 6px 0 0; font-size: 14px; color: #3a3a3a; }
+.bag-upsell__text { margin: 6px 0 0; font-size: 14px; color: #545454; }
 .bag-upsell__add { flex: none; min-width: 59px; height: 44px; padding-inline: 14px; }
 
 /* 주문 요약 363 (회색) */
@@ -236,7 +236,7 @@
 .bag-sum__row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink); }
 .bag-sum__row[hidden] { display: none; }
 .bag-sum__row span:last-child { text-align: right; }
-.bag-sum__row--total { padding-block-start: 18px; border-top: 1px solid #d9d9d9; font-size: 16px; font-weight: 700; }
+.bag-sum__row--total { padding-block-start: 18px; border-top: 1px solid #dddddd; font-size: 16px; font-weight: 700; }
 .bag-sum__checkout { width: 100%; height: 52px; }
 .bag-sum__checkout.is-disabled { opacity: .5; pointer-events: none; }
 
@@ -255,7 +255,7 @@
 	.bag-free { flex-wrap: nowrap; padding-inline: 24px; }
 	.bag-free__bar { flex: 0 0 400px; }
 	.bag-layout { grid-template-columns: minmax(0, 781px) minmax(0, 363px); justify-content: space-between; gap: 56px; margin-block-start: 40px; }
-	.bag-head { display: grid; grid-template-columns: minmax(0, 1fr) 118px 122px; gap: 24px; padding-block-end: 14px; font-size: 13px; color: #5a5a5a; }
+	.bag-head { display: grid; grid-template-columns: minmax(0, 1fr) 118px 122px; gap: 24px; padding-block-end: 14px; font-size: 13px; color: #545454; }
 	.bag-head span:last-child { text-align: right; }
 	.bag-item { grid-template-columns: 120px minmax(0, 1fr) 118px 122px; grid-template-areas: "media info qty total"; gap: 24px; padding-block: 24px; }
 	.bag-item__media { width: 120px; }
@@ -272,7 +272,7 @@
  * PC : 왼쪽 양식 694 + 간격 64 + 오른쪽 요약 442 (= 1200). 머리는 로고 + Return to cart (높이 68)
  * 모바일 시안이 없어 요약을 위로 올리고 세로로 쌓는다.
  * ================================================================= */
-.co-top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding-inline: 20px; border-bottom: 1px solid #e5e5e5; }
+.co-top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding-inline: 20px; border-bottom: 1px solid #dddddd; }
 .co-top__logo { display: block; width: 72px; line-height: 0; }
 .co-top__logo img { display: block; width: 100%; height: auto; }
 .co-top__back { font-size: 14px; color: var(--ink); }
@@ -291,7 +291,7 @@
 .co-field { display: grid; gap: 8px; margin-block-end: 16px; }
 .co-field[hidden] { display: none; }
 .co-field label { font-size: 13px; color: var(--ink); }
-.co-opt { color: #5a5a5a; }
+.co-opt { color: #545454; }
 .co-input { width: 100%; height: 48px; padding-inline: 14px; border: 1px solid #bdbdbd; border-radius: 0; background: #fff; font: inherit; font-size: 15px; color: var(--ink); }
 .co-input:focus { outline: none; border-color: var(--ink); }
 .co-select {
@@ -311,13 +311,13 @@
 
 /* 결제 : 카드 상자 (카드 번호는 Stripe 화면에서) */
 .co-pay__lead { margin: -4px 0 12px; font-size: 14px; color: var(--ink); }
-.co-pay { padding: 20px 24px; border: 1px solid #d9d9d9; background: #fafafa; }
+.co-pay { padding: 20px 24px; border: 1px solid #dddddd; background: #f7f7f5; }
 .co-pay__title { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--ink); }
-.co-pay__text { margin: 0; font-size: 14px; line-height: 1.65; color: #3a3a3a; }
+.co-pay__text { margin: 0; font-size: 14px; line-height: 1.65; color: #545454; }
 
 .co-paynow { width: 100%; height: 56px; margin-block-start: 32px; font-size: 16px; }
 .co-paynow:disabled { opacity: .55; cursor: not-allowed; }
-.co-agree { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #5a5a5a; }
+.co-agree { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #545454; }
 .co-agree a { text-decoration: underline; }
 .co-policy { display: flex; flex-wrap: wrap; gap: 4px 0; margin-block-start: 36px; font-size: 12px; }
 .co-policy a { color: var(--ink); }
@@ -326,7 +326,7 @@
 
 /* 주문 요약 442 (회색) */
 .co-sum { order: -1; align-self: start; padding: 24px 20px; background: var(--soft); }
-.co-sum__items { display: grid; gap: 16px; margin: 0; padding: 0 0 20px; list-style: none; border-bottom: 1px solid #d9d9d9; }
+.co-sum__items { display: grid; gap: 16px; margin: 0; padding: 0 0 20px; list-style: none; border-bottom: 1px solid #dddddd; }
 .co-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: start; }
 .co-item__media { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: #fff; }
 .co-item__media img { width: 86%; height: 86%; object-fit: contain; }
@@ -337,13 +337,13 @@
 .co-item__qty { margin: 8px 0 0; font-size: 13px; color: var(--ink); }
 .co-item__note { margin: 4px 0 0; font-size: 13px; color: var(--danger); }
 .co-item__price { align-self: center; font-size: 14px; color: var(--ink); }
-.co-sum__rows { display: grid; gap: 12px; padding-block: 20px; border-bottom: 1px solid #d9d9d9; }
+.co-sum__rows { display: grid; gap: 12px; padding-block: 20px; border-bottom: 1px solid #dddddd; }
 .co-sum__row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink); }
 .co-sum__row[hidden] { display: none; }
 .co-sum__row span:last-child { text-align: right; }
 .co-sum__total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block-start: 20px; font-size: 20px; font-weight: 700; color: var(--ink); }
 .co-sum__total b { font-weight: 700; }
-.co-sum__note { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #5a5a5a; }
+.co-sum__note { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #545454; }
 .co-sum__note.is-bad { color: var(--danger); }
 
 @media (min-width: 900px) {

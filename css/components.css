@@ -107,7 +107,7 @@
 .collection-card:hover .collection-card__media img { transform: scale(1.04); }
 .collection-card__title { display: block; margin-block-start: 12px; font-size: var(--fs-sm); font-weight: 700; }
 
-/* ---- 폼 (기획안 내 계정 · 문의 입력칸 : 연회색 #fafafa · 높이 62 · 칸 이름 회색 20) ---- */
+/* ---- 폼 (기획안 내 계정 · 문의 입력칸 : 연회색 #f7f7f5 · 높이 62 · 칸 이름 회색 20) ---- */
 
 .field { display: grid; gap: 8px; margin-block-end: 16px; }
 .field__label { font-family: var(--font-body); font-size: 13px; color: var(--ink); }
@@ -141,10 +141,10 @@
 @media (max-width: 600px) { .field-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* 보여주기만 하는 칸 */
-.input[readonly] { background: #f5f5f5; color: var(--fg-muted); cursor: default; }
+.input[readonly] { background: #f7f7f5; color: var(--fg-muted); cursor: default; }
 .input[readonly]:focus { border-color: #bdbdbd; }
 
-.field__help { font-size: 12px; color: #5a5a5a; }
+.field__help { font-size: 12px; color: #545454; }
 .field__error { font-size: 13px; color: var(--danger); }
 
 .checkbox { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink); cursor: pointer; }
@@ -156,7 +156,7 @@
 
 .card {
 	background: #fff;
-	border: 1px solid #e5e5e5;
+	border: 1px solid #dddddd;
 	border-radius: 0;
 	padding: clamp(24px, 3vw, 40px);
 }
@@ -221,7 +221,7 @@
 	padding-block: var(--sp-xl);
 	text-align: center;
 }
-.empty__title { margin: 0; font-family: var(--font-point); font-weight: 400; font-size: 28px; color: var(--ink); }
+.empty__title { margin: 0; font-family: var(--font-point); font-weight: 700; font-size: 28px; color: var(--ink); }
 .empty__text { margin: 0; color: var(--fg-muted); }
 
 /* ---- 알림(성공/오류) ---- */
@@ -246,9 +246,9 @@
 	margin-block: 64px 40px;
 	text-align: center;
 }
-.page-head__sub { order: -1; margin: 0; font-family: var(--font-body); font-size: 12px; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: #5a5a5a; }
-.page-head__title { margin: 0; font-family: var(--font-point); font-weight: 400; font-size: 44px; line-height: 1.15; letter-spacing: 0; color: var(--ink); }
-.page-head__desc { margin: 4px 0 0; font-family: var(--font-body); font-size: 15px; line-height: 1.7; color: #3a3a3a; }
+.page-head__sub { order: -1; margin: 0; font-family: var(--font-body); font-size: 12px; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: #545454; }
+.page-head__title { margin: 0; font-family: var(--font-point); font-weight: 700; font-size: 44px; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.page-head__desc { margin: 4px 0 0; font-family: var(--font-body); font-size: 15px; line-height: 1.7; color: #545454; }
 @media (max-width: 899px) {
 	.page-head { gap: 8px; margin-block: 40px 28px; }
 	.page-head__title { font-size: 32px; }
@@ -288,7 +288,7 @@
 	text-align: center;
 	font-family: var(--font-body);
 	font-size: 14px;
-	color: #3a3a3a;
+	color: #545454;
 }
 .form-alt a { color: var(--ink); text-decoration: underline; }
 
@@ -403,7 +403,7 @@
 	min-width: 0;
 	max-width: 158px;
 	font-family: var(--font-point);
-	font-weight: 400;
+	font-weight: 700;
 	font-size: 20px;
 	line-height: normal;
 	color: var(--brand);
@@ -476,7 +476,7 @@
 .home-values__title {
 	margin: 0;
 	font-family: var(--font-point);
-	font-weight: 400;
+	font-weight: 700;
 	font-size: 45px;
 	line-height: normal;
 	color: #000;
@@ -515,7 +515,7 @@
 .home-values__item h3 {
 	margin: 8px 0 0;
 	font-family: var(--font-point);
-	font-weight: 400;
+	font-weight: 700;
 	font-size: 25px;
 	line-height: 30px;
 	color: var(--fg);
@@ -566,7 +566,7 @@
 .shop-hero__title {
 	margin: 11px 0 0;
 	font-family: var(--font-point);
-	font-weight: 400;
+	font-weight: 700;
 	font-size: 45px;
 	line-height: normal;
 	color: #000;

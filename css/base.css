@@ -5,8 +5,8 @@
 
 /* ---- 웹폰트 ---- */
 
-/* amocosplus 기획안 글꼴 (가안, 브랜드 글꼴 확정 시 교체) : 제목 Noto Serif · 본문 Noto Sans KR. 영문 사이트라 라틴 문자 부분만 넣었다 (구글 폰트, OFL) */
-@font-face { font-family: "Noto Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/noto-serif-latin-400.woff2") format("woff2"); }
+/* WHA' YUNSUL 피그마 글꼴 : 제목 · 본문 모두 Noto Sans (400 · 500 · 700, 한 화면 3단계). 영문 사이트라 라틴 문자 부분만 넣었다 (구글 폰트, OFL)
+   클라이언트 가이드는 Arial 이라 영문 폰트 확정 시 --font-body 만 바꾸면 된다 (WBS 5.1.6) */
 @font-face { font-family: "Noto Sans KR"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("../fonts/noto-sans-kr-latin-var.woff2") format("woff2"); } /* 굵기 조절 글꼴 한 파일 (400 · 500 · 700) */
 /* Inter : 관리자 화면 숫자용 (admin.css --font-num) */
 @font-face { font-family: Inter; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/inter-400.woff2") format("woff2"); }
@@ -16,41 +16,48 @@
 
 :root {
 	/* 색 */
-	/* amocosplus 기획안 (피그마 와이어프레임 v0.2 「톤 & 컬러」) */
-	--brand: #1d1d1f;          /* 블랙 : 버튼·가격·강조 */
-	--brand-hover: #3a3a3a;
-	--accent: #1d1d1f;         /* 별점 */
-	--danger: #d93025;         /* 오류·경고·찜 하트 (브랜드 색과 구분) */
-	--point: #f2c6cc;          /* 핑크 포인트 : 상단 띠·배지·테두리 (위에 검은 글자) */
-	--soft: #f5f5f5;           /* 옅은 회색 : 푸터·카드 배경 (어두운 바탕 위 밝은 글자로도 씀) */
-	--ink: #1d1d1f;
+	/* WHA' YUNSUL 피그마 (00 기획 개요 「컬러 · 폰트」, Visual Guidelines 기준) */
+	--soft-black: #191919;     /* Soft Black : 버튼 · 본문 · 푸터 */
+	--soft-white: #f7f7f5;     /* Soft White : 상품 배경 */
+	--warm-ivory: #f4f1ea;     /* Warm Ivory : UGC · 스토리 */
+	--dark-gray: #545454;      /* Dark Gray : 보조 텍스트 */
+	--light-gray: #dddddd;     /* Light Gray : 구분선 */
+	--mid-gray: #bdbdbd;       /* 슬라이드 점 등 비활성 */
 
-	/* 제품별 색 (기획안 견본 · 옅은 배경). NMN&Collagen 핑크 · Ectoin&Cica 민트 · Niacin&Vitamin C 옐로 · 실버 파우치 */
-	--tone-pink: #f2c6cc;   --tone-pink-soft: #f7e4e7;
-	--tone-mint: #9fd3cc;   --tone-mint-soft: #e2f2ef;
-	--tone-yellow: #f1e3a6; --tone-yellow-soft: #faf3d9;
-	--tone-silver: #c9cbce;
+	--brand: var(--soft-black);   /* 버튼 · 가격 · 강조 */
+	--brand-hover: #333333;
+	--accent: var(--soft-black);  /* 별점 */
+	--danger: #d93025;            /* 오류 · 경고 · 찜 하트 (브랜드 색과 구분) */
+	--point: var(--warm-ivory);   /* 옅은 강조 바탕 (위에 검은 글자) */
+	--soft: var(--soft-white);    /* 옅은 바탕 */
+	--ink: var(--soft-black);
 
-	--fg: #1d1d1f;             /* 본문 글자 */
-	--fg-muted: #5a5a5a;       /* 보조 글자 */
-	--fg-subtle: #8b8b8b;      /* 더 옅은 글자 (기획안 할인 전 가격) */
+	/* amocosplus 제품별 색 자리. 피그마에는 제품별 색이 없어 모두 무채색으로 둔다 */
+	--tone-pink: var(--warm-ivory);   --tone-pink-soft: var(--soft-white);
+	--tone-mint: var(--warm-ivory);   --tone-mint-soft: var(--soft-white);
+	--tone-yellow: var(--warm-ivory); --tone-yellow-soft: var(--soft-white);
+	--tone-silver: var(--light-gray);
+
+	--fg: var(--soft-black);      /* 본문 글자 */
+	--fg-muted: var(--dark-gray); /* 보조 글자 */
+	--fg-subtle: #8b8b8b;         /* 더 옅은 글자 (할인 전 가격) */
 	--bg: #ffffff;
-	--surface: #f7f7f7;        /* 카드·섹션 배경 (기획안 상품 카드) */
-	--border: #e5e5e5;
+	--surface: var(--soft-white); /* 카드 · 상품 배경 */
+	--border: var(--light-gray);
 
-	/* 글꼴 — 본문 Noto Sans KR, 포인트(제목·가격) Noto Serif Regular (기획안 가안) */
-	--font-body: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-	--font-point: "Noto Serif", Georgia, serif;
+	/* 글꼴 — 제목 · 본문 모두 Noto Sans (피그마). --font-point 는 제목 자리 이름으로만 남겨 둔다 */
+	--font-body: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+	--font-point: var(--font-body);
 
-	/* 글자 크기 */
-	--fs-xs: 0.8125rem;
-	--fs-sm: 0.875rem;
-	--fs-base: 1rem;
-	--fs-lg: 1.125rem;
+	/* 글자 크기 (피그마 타이포 스케일 : H1 54/44 · H2 36 · H3 17 · Body 16/15 · Caption 13) */
+	--fs-xs: 0.8125rem;                   /* 13 Caption */
+	--fs-sm: 0.875rem;                    /* 14 버튼 */
+	--fs-base: 0.9375rem;                 /* 15 Body (모바일) → PC 16 은 아래 미디어 쿼리 */
+	--fs-lg: 1.0625rem;                   /* 17 H3 */
 	--fs-xl: 1.5rem;
 	--fs-2xl: 2rem;
-	--fs-3xl: clamp(2rem, 4vw, 2.75rem);
-	--fs-hero: clamp(2.25rem, 5vw, 3.75rem);
+	--fs-3xl: clamp(1.75rem, 3.2vw, 2.25rem);   /* H2 36 */
+	--fs-hero: clamp(2.75rem, 4vw, 3.375rem);   /* H1 44 → 54 */
 
 	/* 간격 */
 	--sp-xs: 8px;
@@ -60,15 +67,19 @@
 	--sp-xl: 64px;
 	--sp-section: clamp(64px, 9vw, 120px);
 
-	/* 레이아웃 */
-	--page-width: 1383px;      /* 기획안 콘텐츠 폭 1303 + 양옆 여백 40 (헤더 · 배너 · 상품 목록이 모두 1303 폭) */
-	--page-margin: clamp(20px, 4vw, 40px);
-	--radius: 14px;
-	--radius-sm: 8px;
+	/* 레이아웃 (피그마 사이즈 스펙) : PC 콘텐츠 1200 (1440 화면에서 좌우 120) · 태블릿 704 (좌우 32) · 모바일 350 (좌우 20) */
+	--content-width: 1200px;
+	--page-margin: 20px;
+	--page-width: calc(var(--content-width) + var(--page-margin) * 2);
+	--gutter: 12px;            /* 모바일 4 col · 12 / 태블릿 8 col · 16 / PC 12 col · 24 */
+	--radius: 0;               /* 피그마 버튼 · 상자는 모서리가 각지다 */
+	--radius-sm: 0;
 
 	--ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 	--shadow: 0 10px 30px rgb(0 0 0 / 0.06);
 }
+@media (min-width: 768px) { :root { --page-margin: 32px; --gutter: 16px; } }
+@media (min-width: 1200px) { :root { --page-margin: 40px; --gutter: 24px; --fs-base: 1rem; } }
 
 /* ---- 리셋 ---- */
 
@@ -93,8 +104,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.2; }
 
-/* 제목은 포인트 서체 */
-h1, h2, h3 { font-family: var(--font-point); font-weight: 400; letter-spacing: -0.01em; }
+/* 제목 : 피그마는 Noto Sans Bold, 자간을 조금 좁힌다 */
+h1, h2, h3 { font-family: var(--font-point); font-weight: 700; letter-spacing: -0.02em; }
 
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
 

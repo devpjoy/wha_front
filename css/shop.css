@@ -10,7 +10,7 @@
 .sh-hero { display: flex; flex-direction: column; background: var(--tone-pink-soft); }
 .sh-hero__body { padding: 32px 20px 28px; }
 .sh-hero .h-eyebrow { margin-block-end: 12px; font-size: 12px; }
-.sh-hero__title { margin: 0 0 12px; font-family: var(--font-point); font-weight: 400; font-size: 36px; line-height: 1.15; letter-spacing: 0; }
+.sh-hero__title { margin: 0 0 12px; font-family: var(--font-point); font-weight: 700; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; }
 .sh-hero__media { height: 220px; overflow: hidden; }
 .sh-hero__media img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 900px) {
@@ -39,7 +39,7 @@
 .sh-tab.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .sh-tab span:empty { display: none; }
 .sh-tab span { margin-inline-start: 4px; }
-.sh-sort { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; font-size: 14px; color: #3a3a3a; }
+.sh-sort { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; font-size: 14px; color: #545454; }
 .sh-sort select {
 	height: 40px; min-width: 158px; padding-inline: 12px 32px;
 	border: 1px solid #bdbdbd; border-radius: 0;
@@ -74,7 +74,7 @@
 .sh-card__eyebrow { margin: 10px 0 0; font-size: 12px; letter-spacing: 2px; color: var(--fg-muted); }
 .sh-card__name { display: block; margin-block-start: 10px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
 .sh-card__name:hover { text-decoration: underline; }
-.sh-card__summary { margin: 8px 0 0; font-size: 14px; line-height: 23.8px; color: #3a3a3a; }
+.sh-card__summary { margin: 8px 0 0; font-size: 14px; line-height: 23.8px; color: #545454; }
 .sh-card__price { margin: 10px 0 18px; font-size: 16px; color: var(--ink); }
 .sh-card__price s { color: var(--fg-subtle); }
 .sh-card__add { width: 100%; margin-block-start: auto; }
@@ -93,9 +93,9 @@
 .sh-trio__media img { width: 100%; height: 100%; object-fit: cover; }
 .sh-trio__body { padding: 28px 22px 32px; }
 .sh-trio .h-eyebrow { font-size: 12px; margin-block-end: 10px; }
-.sh-trio__title { margin: 0 0 10px; font-family: var(--font-point); font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: 0; }
+.sh-trio__title { margin: 0 0 10px; font-family: var(--font-point); font-weight: 700; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; }
 .sh-trio .h-text { font-size: 15px; line-height: 25.5px; }
-.sh-trio__list { margin: 14px 0 0; padding-inline-start: 20px; font-size: 15px; line-height: 27px; color: #3a3a3a; }
+.sh-trio__list { margin: 14px 0 0; padding-inline-start: 20px; font-size: 15px; line-height: 27px; color: #545454; }
 .sh-trio__price { margin: 16px 0 0; font-size: 22px; font-weight: 500; color: var(--ink); }
 .sh-trio__btn { width: 100%; margin-block-start: 20px; }
 .sh-trio__btn.is-off { background: #bdbdbd; border-color: #bdbdbd; cursor: not-allowed; }
@@ -112,15 +112,15 @@
 
 /* ---- ⑤ Why Siltarae™ (옅은 회색 · 사진 379×300 세 칸) ---- */
 
-.sh-why { margin-block-start: 56px; padding-block: 48px 56px; background: #fafafa; }
-.sh-why__title { margin: 0; font-family: var(--font-point); font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: 0; }
+.sh-why { margin-block-start: 56px; padding-block: 48px 56px; background: #f7f7f5; }
+.sh-why__title { margin: 0; font-family: var(--font-point); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
 .sh-why__list { display: grid; gap: 28px; margin: 22px 0 0; padding: 0; list-style: none; }
 .sh-why__media { display: block; height: 220px; overflow: hidden; }
 .sh-why__media img { width: 100%; height: 100%; object-fit: cover; }
 .sh-why__media--silk img { object-position: 50% 70%; }
 .sh-why__media--wear img { object-position: 50% 25%; }
 .sh-why__name { margin: 14px 0 0; font-size: 17px; font-weight: 700; }
-.sh-why__text { margin: 8px 0 0; font-size: 14px; line-height: 23.8px; color: #3a3a3a; }
+.sh-why__text { margin: 8px 0 0; font-size: 14px; line-height: 23.8px; color: #545454; }
 @media (min-width: 900px) {
 	.sh-why { margin-block-start: 96px; padding-block: 88px; }
 	.sh-why__title { font-size: 36px; line-height: 43.2px; }

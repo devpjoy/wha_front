@@ -23,11 +23,11 @@
 .h-eyebrow { margin: 0 0 14px; font-size: 13px; letter-spacing: 2px; color: var(--fg-muted); }
 .h-title {
 	margin: 0;
-	font-family: var(--font-point); font-weight: 400;
-	font-size: 26px; line-height: 1.25; letter-spacing: 0;
+	font-family: var(--font-point); font-weight: 700;
+	font-size: 26px; line-height: 1.25; letter-spacing: -0.02em;
 	color: var(--ink);
 }
-.h-text { margin: 0; font-size: 14px; line-height: 23.8px; color: #3a3a3a; }
+.h-text { margin: 0; font-size: 14px; line-height: 23.8px; color: #545454; }
 @media (min-width: 900px) {
 	.h-title { font-size: 44px; line-height: 50.6px; letter-spacing: -0.5px; }
 	.h-text { font-size: 16px; line-height: 28px; }
@@ -43,7 +43,7 @@
 	cursor: pointer;
 }
 .h-btn--fill { background: var(--ink); color: #fff; }
-.h-btn--fill:hover { background: #3a3a3a; }
+.h-btn--fill:hover { background: #545454; }
 .h-btn--line { background: #fff; color: var(--ink); }
 .h-btn--line:hover { background: var(--ink); color: #fff; }
 @media (min-width: 900px) { .h-btn { height: 54px; font-size: 15px; } }
@@ -61,8 +61,8 @@
 .h-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .h-hero__body { padding: 28px 20px 36px; }
 .h-hero .h-eyebrow { margin-block-end: 14px; font-size: 11px; }
-.h-hero__title { margin: 0; font-family: var(--font-point); font-weight: 400; font-size: 34px; line-height: 40.8px; letter-spacing: 0; }
-.h-hero__text { margin: 16px 0 0; font-size: 14px; line-height: 23.8px; color: #3a3a3a; }
+.h-hero__title { margin: 0; font-family: var(--font-point); font-weight: 700; font-size: 34px; line-height: 40.8px; letter-spacing: -0.02em; }
+.h-hero__text { margin: 16px 0 0; font-size: 14px; line-height: 23.8px; color: #545454; }
 .h-hero__btns { display: flex; gap: 12px; margin-block-start: 22px; }
 .h-hero__btns .h-btn--fill { flex: 1; }
 @media (min-width: 900px) {
@@ -100,9 +100,9 @@
 .h-silk__body { margin-block-start: 20px; }
 .h-silk__body .h-text { margin-block-start: 14px; }
 .h-silk__body .h-text + .h-text { margin-block-start: 22px; }
-.h-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 22px 0 0; padding-block-start: 16px; border-top: 1px solid #d9d9d9; }
-.h-stats dt { font-family: var(--font-point); font-size: 22px; line-height: 27.5px; }
-.h-stats dd { margin: 0; font-size: 11px; line-height: 18.7px; color: #3a3a3a; }
+.h-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 22px 0 0; padding-block-start: 16px; border-top: 1px solid #dddddd; }
+.h-stats dt { font-family: var(--font-point); font-weight: 700; font-size: 22px; line-height: 27.5px; }
+.h-stats dd { margin: 0; font-size: 11px; line-height: 18.7px; color: #545454; }
 .h-note { margin: 22px 0 0; font-size: 12px; line-height: 21px; color: var(--fg-muted); }
 @media (min-width: 900px) {
 	.h-silk { padding-block: 120px; }
@@ -133,8 +133,8 @@
 .h-mask__media--yellow { background: var(--tone-yellow-soft); }
 .h-mask__cate { margin: 12px 0 0; font-size: 12px; letter-spacing: 2px; color: var(--fg-muted); }
 .h-mask__name { display: block; margin-block-start: 14px; font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--ink); }
-.h-mask__desc { margin: 10px 0 0; font-size: 15px; line-height: 26.2px; color: #3a3a3a; }
-.h-mask__price { margin: 18px 0 0; font-size: 14px; color: #3a3a3a; }
+.h-mask__desc { margin: 10px 0 0; font-size: 15px; line-height: 26.2px; color: #545454; }
+.h-mask__price { margin: 18px 0 0; font-size: 14px; color: #545454; }
 .h-mask__add { width: 100%; height: 52px; margin-block-start: 22px; }
 @media (min-width: 900px) {
 	.h-masks { padding-block: 0 120px; }
@@ -152,7 +152,7 @@
 
 /* ---- ⑤ 고민별 추천 (PC : 색 카드 384×521 · 위 사진 400 / 모바일 : 사진 없는 색 띠) ---- */
 
-.h-concern { padding-block: 56px; background: #fafafa; }
+.h-concern { padding-block: 56px; background: #f7f7f5; }
 .h-concern__list { display: grid; gap: 20px; margin-block-start: 20px; }
 .h-concern__card { display: flex; flex-direction: column; padding: 22px; color: var(--ink); }
 .h-concern__card--pink { background: var(--tone-pink); }
@@ -160,7 +160,7 @@
 .h-concern__card--yellow { background: var(--tone-yellow); }
 .h-concern__media { display: none; }
 .h-concern__title { font-size: 17px; font-weight: 700; }
-.h-concern__sub { margin-block-start: 8px; font-size: 15px; line-height: 1.6; color: #3a3a3a; }
+.h-concern__sub { margin-block-start: 8px; font-size: 15px; line-height: 1.6; color: #545454; }
 @media (min-width: 900px) {
 	.h-concern { padding-block: 120px; }
 	.h-concern__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block-start: 48px; }
@@ -182,7 +182,7 @@
 .h-step__media--prep img { object-position: 50% 30%; }
 .h-step__no { margin: 0 0 10px; font-size: 13px; letter-spacing: 2px; color: var(--fg-muted); }
 .h-step__title { margin: 0; font-size: 16px; font-weight: 700; }
-.h-step__text { margin: 6px 0 0; font-size: 14px; line-height: 23.8px; color: #3a3a3a; }
+.h-step__text { margin: 6px 0 0; font-size: 14px; line-height: 23.8px; color: #545454; }
 @media (min-width: 900px) {
 	.h-howto { padding-block: 120px; scroll-margin-top: 120px; }
 	.h-howto__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
@@ -229,9 +229,9 @@
 /* ---- ⑨ 뉴스레터 (옅은 핑크 · PC 높이 253 · 입력 340 + 버튼 126 / 모바일 : 세로) ---- */
 
 .h-news { padding-block: 40px 44px; background: var(--tone-pink-soft); }
-.h-news__title { margin: 0 0 10px; font-family: var(--font-point); font-weight: 400; font-size: 24px; line-height: 1.25; letter-spacing: 0; }
+.h-news__title { margin: 0 0 10px; font-family: var(--font-point); font-weight: 700; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; }
 .h-news__form { display: grid; gap: 12px; margin-block-start: 22px; }
-.h-news__label { font-size: 12px; color: #3a3a3a; }
+.h-news__label { font-size: 12px; color: #545454; }
 .h-news__input {
 	height: 48px; padding-inline: 16px;
 	border: 1px solid var(--ink); border-radius: 0;
