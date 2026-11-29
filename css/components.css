@@ -16,7 +16,8 @@
 	border: 1px solid transparent;
 	border-radius: 0;
 	font-family: var(--font-body);
-	font-size: 15px;
+	font-size: 14px; font-weight: 500;
+	letter-spacing: 1.4px; text-transform: uppercase;   /* 피그마 버튼 (WBS 3.2.10) */
 	line-height: 1;
 	cursor: pointer;
 	white-space: nowrap;
@@ -24,7 +25,7 @@
 }
 
 .btn--primary, .btn--brand { background: var(--ink); border-color: var(--ink); color: #fff; }
-.btn--primary:hover, .btn--brand:hover { opacity: .85; }
+.btn--primary:hover, .btn--brand:hover { background: var(--brand-hover); border-color: var(--brand-hover); opacity: 1; }
 
 .btn--outline, .btn--ghost { background: #fff; color: var(--ink); border-color: var(--ink); }
 .btn--outline:hover, .btn--ghost:hover { background: var(--ink); color: #fff; }
@@ -110,16 +111,16 @@
 /* ---- 폼 (기획안 내 계정 · 문의 입력칸 : 연회색 #f7f7f5 · 높이 62 · 칸 이름 회색 20) ---- */
 
 .field { display: grid; gap: 8px; margin-block-end: 16px; }
-.field__label { font-family: var(--font-body); font-size: 13px; color: var(--ink); }
+.field__label { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--ink); }
 .field__label .req { color: var(--ink); }
 
 .input,
 .textarea,
 .select {
 	width: 100%;
-	height: 48px;
+	height: 50px;
 	padding-inline: 14px;
-	border: 1px solid #bdbdbd;
+	border: 1px solid var(--border);   /* 피그마 입력칸 50 · #ddd */
 	border-radius: 0;
 	background: #fff;
 	font-family: var(--font-body);

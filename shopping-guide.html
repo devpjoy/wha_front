@@ -13,6 +13,9 @@
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
+	<link rel="stylesheet" href="css/shop.css?v=20261130">
+	<link rel="stylesheet" href="css/text.css?v=20261130">
 	<link rel="stylesheet" href="css/guide.css?v=20261119">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
@@ -21,15 +24,16 @@
 
 <th:block th:replace="~{component/header}" />
 
-<main class="guide container">
-
-	<!-- 피그마 Shopping Guide : 제목 → 소개 한 줄 → 01 ~ 05 (가운데 폭 850) -->
-	<header class="guide-head">
-		<p class="guide-head__sub">Orders &amp; Payments</p>
-		<h1 class="guide-head__title">Shopping Guide</h1>
-	</header>
-
-	<p class="guide-intro">Everything you need to know about placing orders and making payments.</p>
+<!-- 머리 : Shop · Contact 와 같은 Warm Ivory 띠 (WBS 3.2.10 와이어 미제작 화면 통일) -->
+<main class="guide text-page">
+	<section class="sp-head">
+		<div class="hm-wrap">
+			<p class="sp-crumb"><a href="index.html">Home</a> / Shopping Guide</p>
+			<h1 class="sp-title">Shopping Guide</h1>
+			<p class="sp-desc">Everything you need to know about placing orders and making payments.</p>
+		</div>
+	</section>
+	<div class="hm-wrap text-page__body">
 
 	<section class="guide-sec">
 		<h2>01. How to Order</h2>
@@ -76,6 +80,7 @@
 		<p class="guide-sec__link guide-sec__link--sub"><a href="faq.html">Read our FAQ &rarr;</a></p>
 	</section>
 
+	</div>
 </main>
 
 <th:block th:replace="~{component/footer}" />

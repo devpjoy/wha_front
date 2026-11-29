@@ -13,6 +13,8 @@
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
+	<link rel="stylesheet" href="css/shop.css?v=20261130">
 	<link rel="stylesheet" href="css/text.css?v=20261119">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
@@ -21,14 +23,16 @@
 
 <th:block th:replace="~{component/header}" />
 
-<main class="container text-page">
-
-
-	<div class="page-head">
-		<p class="page-head__sub">Legal</p>
-		<h1 class="page-head__title">Terms of Service</h1>
-		<p class="page-head__desc">Last updated: November 5, 2026</p>
-	</div>
+<!-- 머리 : Shop · Contact 와 같은 Warm Ivory 띠 (WBS 3.2.10 와이어 미제작 화면 통일) -->
+<main class="text-page">
+	<section class="sp-head">
+		<div class="hm-wrap">
+			<p class="sp-crumb"><a href="index.html">Home</a> / Terms of Service</p>
+			<h1 class="sp-title">Terms of Service</h1>
+			<p class="sp-desc">Last updated: November 30, 2026</p>
+		</div>
+	</section>
+	<div class="hm-wrap text-page__body">
 
 	<!-- 이용약관 초안 (2.2.4).
 	     숫자(배송비 · 반품 기간 · 취소 조건 · 쿠폰)는 지금 쇼핑몰 기능과 같게 썼다.
@@ -77,8 +81,13 @@
 		<h2>14. Contact</h2>
 		<p>Questions about these terms? <a href="contact.html">Get in touch</a>.</p>
 		<p data-business-contact hidden></p>
+	
+		<h2 id="company">Company information</h2>
+		<!-- 사업자 정보 (WBS 2.1.4) : js/common.js 의 TMM.BUSINESS. [대괄호] 는 클라이언트 확인 값 (WBS 5.1.4) -->
+		<p class="biz-info" data-business-info hidden></p>
 	</article>
 
+	</div>
 </main>
 
 <th:block th:replace="~{component/footer}" />

@@ -3,7 +3,7 @@
  * 소제목 12 대문자 · 제목 Noto Serif 44 · 본문 15/27 · 소제목 Serif 26 · 가운데 폭 850
  * ================================================================= */
 
-.guide { max-width: calc(850px + var(--page-margin) * 2); padding-bottom: 72px; }
+.guide { padding-bottom: 0; }
 
 .guide-head { margin-top: 64px; text-align: center; }
 .guide-head__sub { margin: 0; font-family: var(--font-body); font-size: 12px; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: #545454; }

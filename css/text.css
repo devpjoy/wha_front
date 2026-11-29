@@ -72,3 +72,18 @@
 	.notice-item__body, .faq-item__body { font-size: 14px; line-height: 1.75; padding-bottom: 18px; }
 	.faqs__more { font-size: 14px; }
 }
+
+/* ---- 와이어 미제작 화면 통일 (WBS 3.2.10) : Shop · Contact 와 같은 Warm Ivory 머리(sp-head) + 본문 왼쪽 정렬 · 읽기 폭 800 ---- */
+.text-page, .guide.text-page { max-width: none; padding-bottom: 0; color: var(--ink); }
+.text-page ~ .footer { margin-block-start: 0; }
+.text-page__body { padding-block: 40px 64px; }
+.text-page__body > * { max-width: 800px; }
+@media (min-width: 900px) { .text-page__body { padding-block: 64px 120px; } }
+.text-page .prose h2, .guide .guide-sec h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.text-page .prose p, .text-page .prose li { color: var(--dark-gray); }
+.guide .guide-sec:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.biz-info { display: grid; gap: 4px; font-size: 14px; line-height: 1.7; color: var(--dark-gray); }
+.biz-info[hidden] { display: none; }
+.biz-info > span { display: block; }
+.biz-info .footer__biz-label { font-weight: 600; color: var(--ink); }
+.biz-info a { text-decoration: underline; }

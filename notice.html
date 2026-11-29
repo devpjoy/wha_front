@@ -12,6 +12,8 @@
 	<link rel="stylesheet" href="css/base.css?v=20261114">
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
+	<link rel="stylesheet" href="css/shop.css?v=20261130">
 	<link rel="stylesheet" href="css/text.css?v=20261119">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
@@ -20,13 +22,16 @@
 
 <th:block th:replace="~{component/header}" />
 
-<main class="container text-page">
-
-	<div class="page-head">
-		<p class="page-head__sub">News &amp; Updates</p>
-		<h1 class="page-head__title">Notices</h1>
-		<p class="page-head__desc">Shop updates, shipping notes and everything else worth knowing.</p>
-	</div>
+<!-- 머리 : Shop · Contact 와 같은 Warm Ivory 띠 (WBS 3.2.10 와이어 미제작 화면 통일) -->
+<main class="text-page">
+	<section class="sp-head">
+		<div class="hm-wrap">
+			<p class="sp-crumb"><a href="index.html">Home</a> / Notices</p>
+			<h1 class="sp-title">Notices</h1>
+			<p class="sp-desc">Shop updates, shipping notes and everything else worth knowing.</p>
+		</div>
+	</section>
+	<div class="hm-wrap text-page__body">
 
 	<!-- 서버 연동 지점: GET /api/notice/scrollList -->
 	<ul class="notices" data-notices></ul>
@@ -43,6 +48,7 @@
 		<button class="btn btn--outline" type="button" data-notices-more hidden>Load more</button>
 	</div>
 
+	</div>
 </main>
 
 <th:block th:replace="~{component/footer}" />
