@@ -13,7 +13,9 @@
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
 	<link rel="stylesheet" href="css/home.css?v=20261118">
-	<link rel="stylesheet" href="css/mypage.css?v=20261120">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
+	<link rel="stylesheet" href="css/shop.css?v=20261130">
+	<link rel="stylesheet" href="css/mypage.css?v=20261130">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
@@ -26,29 +28,34 @@
 <!-- 내 계정 (피그마 09 MY ACCOUNT (PC) 아래쪽 : 왼쪽 메뉴 + Hello, 이름 + 주문 내역 표 + 기본 배송지 · 재주문 상자)
      기획안 메뉴 : Order history · Addresses · Account details · Newsletter preferences · Sign out
      + My inquiries (Contact 화면에서 "회원은 내 계정에서 답변을 본다"고 안내해서 남김). 찜(Wishlist)은 뺐다 -->
-<main class="home acct" data-guard hidden>
-	<div class="h-wrap acct__wrap">
+<!-- 내 계정 (피그마 09 ACCOUNT (PC) 아래쪽 「My account (signed-in view)」, WBS 3.2.9) : Soft White 바탕 · 왼쪽 메뉴 240 · 오른쪽 흰 상자 -->
+<main class="acct" data-guard hidden>
+	<div class="hm-wrap acct__top">
+		<h1 class="acct__title">My account</h1>
+		<button type="button" class="acct__logout" data-logout>Log out</button>
+	</div>
+	<div class="hm-wrap acct__wrap">
 
 		<nav class="acct-nav" aria-label="My account">
 			<button type="button" class="acct-nav__btn is-on" data-tab="orders">Order history</button>
+			<button type="button" class="acct-nav__btn" data-tab="wishlist">Wishlist</button>
 			<button type="button" class="acct-nav__btn" data-tab="addresses">Addresses</button>
 			<button type="button" class="acct-nav__btn" data-tab="profile">Account details</button>
 			<button type="button" class="acct-nav__btn" data-tab="newsletter">Newsletter preferences</button>
 			<button type="button" class="acct-nav__btn" data-tab="inquiries">My inquiries</button>
-			<button type="button" class="acct-nav__btn" data-logout>Sign out</button>
 		</nav>
 
 		<div class="acct-main">
 			<!-- 막 가입한 경우 (login.html → ?welcome=1) : 첫 주문 쿠폰 안내 -->
 			<p class="acct-welcome" data-welcome hidden></p>
-			<h1 class="acct-hello">Hello, <span data-first-name>there</span></h1>
+			<p class="acct-hello">Hello, <span data-first-name>there</span></p>
 
 			<!-- ① 주문 내역 -->
 			<section class="acct-panel" data-panel="orders">
 				<div data-orders-list>
 					<h2 class="acct-title">Order history</h2>
 					<div class="acct-table" role="table" aria-label="Order history">
-						<div class="acct-table__head" role="row"><span role="columnheader">Order</span><span role="columnheader">Date</span><span role="columnheader">Status</span><span role="columnheader">Items</span><span role="columnheader">Total</span></div>
+						<div class="acct-table__head" role="row"><span role="columnheader">Order</span><span role="columnheader">Date</span><span role="columnheader">Status</span><span role="columnheader">Total</span><span role="columnheader"><span class="sr-only">View</span></span></div>
 						<ul class="acct-table__body" data-orders></ul>
 					</div>
 					<div class="acct-more"><button class="h-btn h-btn--line" type="button" data-orders-more hidden>Load more</button></div>
@@ -57,24 +64,21 @@
 						<a class="h-btn h-btn--fill" href="shop.html">Start shopping</a>
 					</div>
 
-					<div class="acct-cards">
-						<div class="acct-card">
-							<h3 class="acct-card__title">Default address</h3>
-							<div class="acct-card__text" data-default-address><p>No default address yet.</p></div>
-							<button type="button" class="acct-link" data-default-edit>Edit</button>
-						</div>
-						<div class="acct-card">
-							<h3 class="acct-card__title">Reorder your favorites</h3>
-							<p class="acct-card__text" data-reorder-text>Running low? Reorder your last mask in one click.</p>
-							<button type="button" class="acct-link" data-reorder hidden>Reorder</button>
-							<a class="acct-link" href="shop.html" data-reorder-shop hidden>Shop masks</a>
-						</div>
-					</div>
 				</div>
 				<div data-order-detail hidden></div>
 			</section>
 
-			<!-- ② 배송지 -->
+			<!-- ② 찜 (WBS 4.3.3) : GET /api/productlike/scrollList (내 찜) + 상품 목록. 하트를 다시 누르면 뺀다 -->
+			<section class="acct-panel" data-panel="wishlist" hidden>
+				<h2 class="acct-title">Wishlist</h2>
+				<ul class="sp-grid acct-wish" data-wish-list></ul>
+				<div class="acct-empty" data-wish-empty hidden>
+					<p>Your wishlist is empty. Tap the &#9825; on a product to save it here.</p>
+					<a class="hm-btn hm-btn--fill" href="shop.html">SHOP ALL</a>
+				</div>
+			</section>
+
+			<!-- ③ 배송지 -->
 			<section class="acct-panel" data-panel="addresses" hidden>
 				<div data-address-list>
 					<h2 class="acct-title">Addresses</h2>
@@ -211,7 +215,8 @@ $(function () {
 
 	$('[data-guard]').prop('hidden', false);
 	detail_me();
-	search_myorder();
+	// 주문 완료 화면의 VIEW ORDER (?order=번호) 면 그 주문 상세를 바로 연다
+	search_myorder(false, function () { var oid = TMM.param('order'); if (oid && myOrders[oid]) { open_order_detail(oid); } });
 	search_address();
 	show_welcome();
 });
@@ -341,14 +346,14 @@ function order_row(o) {
 		$('<span role="cell" data-label="Order">').append($('<button type="button" class="acct-link acct-table__code">').attr('data-order-view', o['id']).text('#' + orderNo(o['id']))),
 		$('<span role="cell" data-label="Date">').text(shortDate(o['createdAt'])),
 		$status,
-		$('<span role="cell" data-label="Items">').attr('data-item-count', o['id']).text(orderItems[o['id']] ? itemCount(orderItems[o['id']]) : '\u2014'),
-		$('<span role="cell" data-label="Total">').text(usd(o['price'] || 0)));
+		$('<span role="cell" data-label="Total">').text(usd(o['price'] || 0)),
+		$('<span role="cell" class="acct-table__view">').append($('<button type="button" class="acct-view">').attr('data-order-view', o['id']).text('View')));
 }
 function itemCount(items) { return String(items.reduce(function (s, i) { return s + Number(i['amount'] || 0); }, 0)); }
 function itemCountText(items) { var n = Number(itemCount(items)); return n + (n === 1 ? ' item' : ' items'); }
 function shortDate(v) {
 	var d = v ? new Date(String(v).replace(' ', 'T')) : null;
-	return d && !isNaN(d) ? d.toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' }) : '\u2014';
+	return d && !isNaN(d) ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '\u2014';   // Oct 21, 2026 (피그마)
 }
 
 function load_order_items(purchaseId, done) {
@@ -583,6 +588,7 @@ function delete_address() {
 /* ── 문의 : GET /api/qna/scrollList (답변은 관리자가 처리 상태를 바꾸고 이메일로 보낸다) ── */
 var QNA_PER = 10;
 var qnaCursor = null;
+var QNA_TOPIC = { 100: 'Order & shipping', 200: 'Product', 300: 'Returns & exchanges', 400: 'Account', 510: 'Wholesale', 520: 'Wholesale', 530: 'Wholesale', 590: 'Wholesale', 900: 'Other' };   // contact.html Topic 과 같은 값
 var QNA_STATUS = { 0: { t: 'Received', tone: 'grey' }, 200: { t: 'Answered', tone: 'orange' }, 400: { t: 'Closed', tone: 'off' } };
 function search_qna() {
 	var _data = new Map();
@@ -594,7 +600,7 @@ function search_qna() {
 		rows.forEach(function (d) {
 			var st = QNA_STATUS[Number(d['process'])] || QNA_STATUS[0];
 			$ul.append($('<li class="account-inquiry">').append(
-				$('<div class="account-inquiry__head">').append($('<span class="acct-tag">').toggleClass('is-on', st.tone === 'orange').text(st.t), $('<span class="account-inquiry__when">').text(orderDate(d['createdAt']))),
+				$('<div class="account-inquiry__head">').append($('<span class="acct-tag">').toggleClass('is-on', st.tone === 'orange').text(st.t), $('<span class="account-inquiry__topic">').text(QNA_TOPIC[Number(d['cate'])] || ''), $('<span class="account-inquiry__when">').text(orderDate(d['createdAt']))),
 				$('<p class="account-inquiry__body">').text(d['content'] || '')));
 			qnaCursor = d['id'];
 		});
@@ -685,6 +691,37 @@ function withdraw_me() {
 	func_ajax(_data);
 }
 
+/* ── 찜 (WBS 4.3.3) ─────────────────────────────────────────────────────── */
+function search_wish() {
+	func_ajax({ url: '/api/product/scrollList', type: 'GET', param: { perpage: 200, orderby: 'id', orderway: 'ASC', cursor: null, deleted: false }, success: function (list) {
+		var byId = {}; (list || []).forEach(function (p) { byId[String(p.id)] = shopCardPrepare(p); });
+		func_ajax({ url: '/api/productlike/scrollList', type: 'GET', param: { perpage: 200, orderby: 'id', orderway: 'DESC', cursor: null, deleted: false }, success: function (rows) {
+			var $ul = $('[data-wish-list]').empty();
+			(rows || []).forEach(function (r) {
+				var p = byId[String(r['productId'])]; if (!p) { return; }
+				var href = 'product.html?id=' + encodeURIComponent(p.id);
+				$ul.append($('<li class="sp-card">').attr('data-wish', p.id)
+					.append($('<a class="sp-card__media">').attr('href', href).append($('<img>').attr({ src: p['img'] || 'data:,', alt: '', loading: 'lazy' }))
+						.append($('<button type="button" class="acct-wish__remove" aria-label="Remove from wishlist">').attr('data-wish-remove', p.id).html('&times;')))
+					.append($('<a class="sp-card__name">').attr('href', href).text(p['title']))
+					.append($('<p class="sp-card__price">').text(usd(p['minPrice'] || 0) + (p['composition'] ? ' \u00b7 ' + p['composition'] : '')))
+					.append($('<button type="button" class="sp-card__add">').text(p.soldOut ? 'Sold out' : 'Add to Cart').prop('disabled', !!p.soldOut).attr('data-wish-add', p.id)));
+			});
+			$('[data-wish-empty]').prop('hidden', $ul.children().length > 0);
+		}, error: function () { $('[data-wish-empty]').prop('hidden', false); } });
+	}, error: function () { $('[data-wish-empty]').prop('hidden', false); } });
+}
+$(function () {
+	$(document).on('click', '[data-wish-add]', function () { listener_card_add(String($(this).attr('data-wish-add'))); });
+	$(document).on('click', '[data-wish-remove]', function (e) {
+		e.preventDefault();
+		var id = $(this).attr('data-wish-remove');
+		func_ajax({ url: '/api/productlike/toggle', type: 'POST', param: { productId: Number(id), way: false },
+			success: function () { $('[data-wish="' + id + '"]').remove(); $('[data-wish-empty]').prop('hidden', $('[data-wish-list]').children().length > 0); TMM.toast('Removed from your wishlist.'); },
+			error: function (xhr) { TMM.toast(errorMessage(xhr, 'Could not update your wishlist.')); } });
+	});
+});
+
 /* ── 화면 조작 ──────────────────────────────────────────────────────────── */
 $(function () {
 	// 왼쪽 메뉴. 뉴스레터 · 문의는 처음 열 때 한 번만 불러온다. 주소에 ?tab= 을 남겨 새로고침해도 같은 메뉴.
@@ -698,6 +735,7 @@ $(function () {
 			loaded[tab] = true;
 			if (tab === 'newsletter') { load_newsletter(); }
 			if (tab === 'inquiries')  { search_qna(); }
+			if (tab === 'wishlist')   { search_wish(); }
 		}
 	}
 	$(document).on('click', '.acct-nav__btn[data-tab]', function () {

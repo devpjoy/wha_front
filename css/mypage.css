@@ -178,3 +178,79 @@ select.account-input {
 	.account-item__img { width: 88px; }
 	.account-item__actions { grid-column: auto; }
 }
+
+/* =================================================================
+ * 피그마 09 ACCOUNT (PC) 값으로 덮기 (WBS 3.2.9)
+ * Sign in : 왼쪽 552 · 오른쪽 Warm Ivory 상자 552 (간격 96) · 칸 50 · 버튼 52
+ * My account : Soft White 바탕 · 제목 28 + Log out · 왼쪽 메뉴 240 (줄 간격 50) · 오른쪽 흰 상자 920
+ * ================================================================= */
+.lg { color: var(--ink); }
+.lg-title { margin: 0; font-size: 30px; line-height: 36px; letter-spacing: -1.2px; }
+.lg-lead { margin: 14px 0 20px; font-size: 15px; line-height: 26px; color: var(--dark-gray); }
+.lg-field label, .account-field > span { font-weight: 500; }
+.lg-input, .account-input { height: 50px; border-color: var(--border); border-radius: 0; font-size: 15px; }
+.lg-input::placeholder { color: #8a8a8a; }
+.lg-forgot { margin: -2px 0 20px; color: var(--dark-gray); }
+.lg-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; border: 1px solid var(--soft-black); background: var(--soft-black); color: #fff; font-size: 14px; font-weight: 500; letter-spacing: 1.4px; cursor: pointer; }
+.lg-btn:hover { background: var(--brand-hover); }
+.lg-btn--line { background: transparent; color: var(--ink); }
+.lg-btn--line:hover { background: var(--soft-black); color: #fff; }
+.lg-new { align-self: start; padding: 28px 20px; background: var(--warm-ivory); }
+.lg-new__intro[hidden], .lg-create[hidden] { display: none; }
+.lg-new__title { margin: 0; font-size: 24px; font-weight: 700; line-height: 30px; letter-spacing: -0.6px; }
+.lg-new__lead { margin: 14px 0 0; font-size: 15px; line-height: 26px; color: var(--dark-gray); }
+.lg-new__list { margin: 16px 0 24px; padding-inline-start: 18px; font-size: 15px; line-height: 30px; color: var(--dark-gray); }
+.lg-create { padding: 0; background: transparent; }
+.lg-create .lg-new__title { margin-block-end: 20px; }
+@media (min-width: 900px) {
+	.lg { grid-template-columns: 552px 552px; gap: 96px; justify-content: space-between; padding-block: 80px 120px; }
+	.lg-signin { padding: 0; }
+	.lg-title { font-size: 36px; line-height: 42.5px; }
+	.lg-lead { margin-top: 20px; font-size: 16px; line-height: 28px; }
+	.lg-new { padding: 40px; }
+	.lg-new__title { font-size: 28px; line-height: 35px; }
+	.lg-new__lead { margin-top: 20px; font-size: 16px; line-height: 28px; }
+	.lg-new__list { margin: 18px 0 20px; }
+}
+
+.acct { background: var(--soft-white); color: var(--ink); }
+.acct ~ .footer { margin-block-start: 0; }
+.acct__top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block-start: 40px; }
+.acct__title { margin: 0; font-size: 26px; font-weight: 700; line-height: 32px; letter-spacing: -0.6px; }
+.acct__logout { padding: 0; border: 0; background: none; font-size: 13px; line-height: 20.8px; color: var(--dark-gray); cursor: pointer; }
+.acct__logout:hover { color: var(--ink); text-decoration: underline; }
+.acct__wrap { padding-block: 24px 64px; }
+.acct-nav { gap: 22px; padding: 0; border-top: 0; }
+.acct-nav__btn { padding-block: 14px; font-size: 15px; color: var(--ink); }
+.acct-nav__btn:hover { text-decoration: none; color: var(--dark-gray); }
+.acct-main { padding: 24px 20px; background: #fff; }
+.acct-hello { margin: 0 0 16px; font-size: 15px; font-weight: 400; color: var(--dark-gray); }
+.acct-title { font-size: 17px; }
+.acct-table__row { align-items: center; }
+.acct-table__code { text-decoration: none; }
+.acct-view { height: 40px; width: 100%; max-width: 120px; padding: 0; border: 1px solid var(--soft-black); background: #fff; font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer; }
+.acct-view:hover { background: var(--soft-black); color: #fff; }
+.acct-table__view::before { display: none !important; }
+.account-inquiry__topic { font-size: 12px; color: var(--ink); }
+.acct-wish { margin-block-start: 4px; }
+.acct-wish .sp-card__media { position: relative; }
+.acct-wish__remove { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .9); font-size: 18px; line-height: 1; cursor: pointer; }
+.acct-wish__remove:hover { background: var(--soft-black); color: #fff; }
+@media (min-width: 900px) {
+	.acct__top { padding-block-start: 72px; }
+	.acct__title { font-size: 28px; line-height: 35px; }
+	.acct__wrap { grid-template-columns: 240px minmax(0, 920px); justify-content: space-between; gap: 40px; padding-block: 28px 110px; }
+	.acct-nav { flex-direction: column; gap: 0; overflow: visible; border-bottom: 0; }
+	.acct-nav__btn { height: 50px; padding: 0; border-bottom: 1px solid var(--border); text-align: left; }
+	.acct-main { align-self: start; padding: 28px; }
+	.acct-table__head { display: grid; grid-template-columns: repeat(4, minmax(0, 186px)) 1fr; padding-block-end: 14px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--dark-gray); }
+	.acct-table__body { border-top: 0; }
+	.acct-table__row { grid-template-columns: repeat(4, minmax(0, 186px)) 1fr; padding-block: 12px; font-size: 15px; }
+	.acct-table__row > span::before { display: none; }
+	.acct-table__view { justify-self: end; }
+	.acct-view { width: 120px; }
+	.acct-wish.sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* 주문 상세 · 배송지 · 계정 버튼을 피그마 버튼 모양으로 (대문자 · 자간 1.4) */
+.acct .h-btn { height: 48px; padding-inline: 22px; border-radius: 0; font-size: 13px; font-weight: 500; letter-spacing: 1.4px; text-transform: uppercase; }
+.acct .h-btn--fill { background: var(--soft-black); border-color: var(--soft-black); }

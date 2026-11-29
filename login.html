@@ -13,7 +13,8 @@
 	<link rel="stylesheet" href="css/components.css?v=20261119">
 	<link rel="stylesheet" href="css/layout.css?v=20261120">
 	<link rel="stylesheet" href="css/home.css?v=20261118">
-	<link rel="stylesheet" href="css/mypage.css?v=20261120">
+	<link rel="stylesheet" href="css/main.css?v=20261130">
+	<link rel="stylesheet" href="css/mypage.css?v=20261130">
 	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<script src="js/common.js" defer></script>
 </head>
@@ -24,28 +25,37 @@
 <!-- 로그인 · 가입 (피그마 09 MY ACCOUNT 위쪽 : 왼쪽 Sign in · 오른쪽 Create account)
      "Continue with Google" 은 소셜 로그인을 쓰지 않기로 해서 두지 않는다.
      register.html 로 오면 이 화면의 Create account 로 보낸다 (login.html#create). -->
-<main class="home h-wrap lg">
+<!-- 로그인 · 가입 (피그마 09 ACCOUNT (PC) 위쪽, WBS 3.2.9). Google · Apple 로그인은 하지 않기로 해서 제외 (WBS 4.3.1) -->
+<main class="hm-wrap lg">
 
 	<!-- 로그인 : POST /api/user/login → RefreshToken 헤더 → access token -->
 	<form class="lg-signin" data-login novalidate>
 		<h1 class="lg-title">Sign in</h1>
+		<p class="lg-lead">Track orders, save your favorites and check out faster.</p>
 		<p class="notice notice--error lg-msg" data-error hidden></p>
 		<div class="lg-field">
 			<label for="email">Email</label>
-			<input class="lg-input" id="email" name="email" type="email" autocomplete="email" required>
+			<input class="lg-input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 		</div>
 		<div class="lg-field">
 			<label for="password">Password</label>
-			<input class="lg-input" id="password" name="password" type="password" autocomplete="current-password" required>
+			<input class="lg-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
 		</div>
 		<a class="lg-forgot" href="forgot-password.html">Forgot your password?</a>
-		<button class="h-btn h-btn--fill lg-btn" type="submit" data-login-btn>Sign in</button>
+		<button class="lg-btn" type="submit" data-login-btn>SIGN IN</button>
 	</form>
 
-	<!-- 가입 : POST /api/user/signup → 바로 로그인 → 내 계정 (?welcome=1 이면 첫 주문 쿠폰 안내) -->
-	<form class="lg-create" id="create" data-register novalidate>
-		<h2 class="lg-title">Create account</h2>
-		<p class="lg-create__lead" data-create-lead>Track orders and save your addresses.</p>
+	<!-- 가입 안내 (Warm Ivory) : CREATE ACCOUNT 를 누르면 같은 상자에서 가입 양식이 열린다 (주소 #create 면 바로 열림)
+	     가입 : POST /api/user/signup → 바로 로그인 → 내 계정 (?welcome=1 이면 첫 주문 쿠폰 안내) -->
+	<section class="lg-new" id="create">
+	<div class="lg-new__intro" data-new-intro>
+		<h2 class="lg-new__title">New here?</h2>
+		<p class="lg-new__lead" data-create-lead>Create an account and get 10% off your first order. [혜택 확정 필요]</p>
+		<ul class="lg-new__list"><li>Order history &amp; tracking</li><li>Wishlist</li><li>Member-only offers</li></ul>
+		<button type="button" class="lg-btn lg-btn--line" data-open-create>CREATE ACCOUNT</button>
+	</div>
+	<form class="lg-create" data-register novalidate hidden>
+		<h2 class="lg-new__title">Create account</h2>
 		<p class="notice notice--error lg-msg" data-reg-error hidden></p>
 		<div class="lg-grid">
 			<div class="lg-field">
@@ -67,9 +77,10 @@
 		</div>
 		<p class="lg-help">At least 8 characters.</p>
 		<label class="lg-check"><input type="checkbox" id="r-news"><span>Sign me up for news and offers</span></label>
-		<button class="h-btn h-btn--fill lg-btn" type="submit" data-register-btn>Create account</button>
+		<button class="lg-btn" type="submit" data-register-btn>CREATE ACCOUNT</button>
 		<p class="lg-legal">By creating an account, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
 	</form>
+	</section>
 
 </main>
 
@@ -92,11 +103,11 @@ var afterLogin = null;   // 로그인 다음에 갈 곳 (가입 직후면 내 �
 
 function showLoginError(msg) {
 	$('[data-error]').text(msg).prop('hidden', false);
-	$('[data-login-btn]').prop('disabled', false).text('Sign in');
+	$('[data-login-btn]').prop('disabled', false).text('SIGN IN');
 }
 function showRegError(msg) {
 	$('[data-reg-error]').text(msg).prop('hidden', false);
-	$('[data-register-btn]').prop('disabled', false).text('Create account');
+	$('[data-register-btn]').prop('disabled', false).text('CREATE ACCOUNT');
 }
 
 function login_user(username, password, onFail) {
@@ -130,6 +141,17 @@ function getAccessToken(onFail) {
 	_data.error = function () { onFail(); };
 	listenerGetAccessToken(_data);
 }
+
+/* 가입 양식 열기 (CREATE ACCOUNT · 주소 #create · register.html 에서 넘어올 때) */
+function open_create() {
+	$('[data-new-intro]').prop('hidden', true);
+	$('[data-register]').prop('hidden', false).find('#r-first').trigger('focus');
+}
+$(function () {
+	$(document).on('click', '[data-open-create]', open_create);
+	if (location.hash === '#create') { open_create(); }
+	$(window).on('hashchange', function () { if (location.hash === '#create') { open_create(); } });
+});
 
 function submit_login() {
 	var email = $.trim($('#email').val()), pw = $('#password').val();
@@ -175,7 +197,8 @@ $(function () {
 
 	// 가입 상자 안내 : 환영 쿠폰이 켜져 있으면 "get 10% off your first order" 까지
 	func_ajax({ url: '/api/coupon/welcome', type: 'GET', param: {}, success: function (w) {
-		if (w && w.code) { $('[data-create-lead]').text('Track orders, save addresses and get ' + w.percent + '% off your first order.'); }
+		if (w && w.code) { $('[data-create-lead]').text('Create an account and get ' + w.percent + '% off your first order.'); }
+		else if (w) { $('[data-create-lead]').text('Create an account to track orders and save your favorites.'); }
 	}, error: function () { } });
 
 	$(document).on('submit', '[data-login]', function (e) { e.preventDefault(); submit_login(); });
