@@ -2,7 +2,7 @@
   "buildCommand": "node scripts/build.js",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/image/:file*", "destination": "https://amocosplus-api.zoyypakworks.xyz/image/:file*" }
+    { "source": "/image/:file*", "destination": "https://wha-api.zoyypakworks.xyz/image/:file*" }
   ],
   "headers": [
     {
