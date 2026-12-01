@@ -274,18 +274,19 @@ function save_me(_param) {
 }
 
 /* ── 주문 상태 (서버 domain/Purchase.java 의 process) ──────────────────────
-   기획안 표시 : 진행 중은 회색(Processing), 배송완료는 주황(Delivered). paid = 결제했고 환불되지 않음 (후기 가능) */
+   기획안 표시 : 진행 중은 회색(Processing), 배송완료는 주황(Delivered). paid = 결제했고 환불되지 않음 (재주문 대상)
+   review = 상품을 받은 뒤라 후기 작성 가능 (서버 Purchase.REVIEWABLE 과 같게. 결제완료 · 배송중에는 안 됨) */
 var ORDER_STATUS = {
 	0:   { text: 'Awaiting Payment', tone: 'grey' },
 	200: { text: 'Processing',       tone: 'grey',   paid: true },
 	300: { text: 'Shipped',          tone: 'grey',   paid: true },
-	350: { text: 'Delivered',        tone: 'orange', paid: true },
+	350: { text: 'Delivered',        tone: 'orange', paid: true, review: true },
 	400: { text: 'Cancelled',        tone: 'off' },
 	410: { text: 'Refunded',         tone: 'off' },
-	500: { text: 'Return Requested', tone: 'grey',   paid: true },
-	510: { text: 'Return Approved',  tone: 'grey',   paid: true },
+	500: { text: 'Return Requested', tone: 'grey',   paid: true, review: true },
+	510: { text: 'Return Approved',  tone: 'grey',   paid: true, review: true },
 	520: { text: 'Returned',         tone: 'off' },
-	590: { text: 'Return Declined',  tone: 'grey',   paid: true }
+	590: { text: 'Return Declined',  tone: 'grey',   paid: true, review: true }
 };
 // 반품 신청 기간 (배송완료 후 며칠). 서버 application.yaml 의 app.return-days 와 같은 값.
 var RETURN_DAYS = 14;
@@ -389,7 +390,7 @@ function open_order_detail(purchaseId) {
 			var name = (it['productTitle'] || 'Item') + (it['productoptTitle'] ? ' / ' + optLabel(it['productoptTitle']) : '');
 			var $actions = $('<div class="account-item__actions">').append(
 				$('<button type="button" class="h-btn h-btn--line">').attr({ 'data-again-opt': it['productoptId'], 'data-again-product': it['productId'], 'data-again-title': it['productTitle'] || '', 'data-again-opttitle': it['productoptTitle'] || '', 'data-again-img': it['productImg'] || '' }).text('Add to cart'));
-			if (st.paid) {
+			if (st.review) {
 				$actions.prepend($('<a class="h-btn h-btn--line">').attr('href', 'review.html?id=' + it['id']).text(isNull(it['reviewpoint']) ? 'Write a review' : 'Edit review'));
 			}
 			$items.append($('<li class="account-item">').append(

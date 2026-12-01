@@ -152,6 +152,13 @@ function detail_purchasedetail() {
 			return;
 		}
 
+		// 후기는 상품을 받은 뒤(배송완료 · 반품 요청 · 승인 · 거절)에만 쓸 수 있다 (서버 Purchase.REVIEWABLE)
+		if ([350, 500, 510, 590].indexOf(Number(d['purchaseProcess'])) < 0) {
+			showError('You can write a review once your order has been delivered.');
+			$('[data-review]').prop('hidden', true);
+			return;
+		}
+
 		// 이미 쓴 후기가 있으면 채워 넣는다 (다시 저장하면 덮어쓴다)
 		if (!isNull(d['reviewcmt']))   { $('#r-body').val(d['reviewcmt']); }
 		if (!isNull(d['reviewpoint'])) { $('#star' + d['reviewpoint']).prop('checked', true); }
