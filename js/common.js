@@ -847,9 +847,10 @@ function renderCategoryMenus(list) {
  * GA4 속성의 측정 ID("G-" 로 시작)를 아래에 넣으면 고객 화면 모든 페이지에 붙는다. 비워 두면 아무것도 하지 않는다.
  * 관리자 화면(admin/)은 이 파일을 쓰지 않아 집계되지 않는다.
  */
-// amocosplus 전용 GA4 속성 (WBS 2.2.5). 예전 값 G-V18WJNCKPE 는 efilow 속성이라 바꿨다.
-// (바꿀 때는 관리자 "통계 분석" 화면 admin/admin_analytics.html 의 안내 문구 속 측정 ID 도 같이)
-TMM.GA_MEASUREMENT_ID = 'G-1YZC5E33D0';
+// WHA' YUNSUL GA4 측정 ID (WBS 2.2.5). WHA 속성을 만들기 전이라 비워 둔다 → 비어 있으면 집계하지 않는다.
+// 예전 값 G-1YZC5E33D0 은 amocosplus 속성이라 WHA 방문이 amocosplus 통계에 섞여서 뺐다 (12/1).
+// (넣을 때는 관리자 "통계 분석" 화면 admin/admin_analytics.html 의 안내 문구 속 측정 ID 도 같이)
+TMM.GA_MEASUREMENT_ID = '';
 
 function initAnalytics() {
 	const id = TMM.GA_MEASUREMENT_ID;
