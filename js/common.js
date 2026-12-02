@@ -876,7 +876,7 @@ function initAnalytics() {
    ---------------------------------------------------------------------- */
 // 클라이언트 국문 사이트 하단 정보 기준 (12/2, WBS 5.1.4). 푸터(component/footer.html)에도 같은 값이 적혀 있다.
 TMM.BUSINESS = {
-	company:        'WHA\' YUNSUL Co., Ltd. (㈜화윤설)',   // 상호
+	company:        'OKI Co., Ltd. (주식회사 오키)',        // 상호 (WHA' YUNSUL 브랜드 운영사, 12/2 확인)
 	ceo:            'Yunseol Lee',                        // 대표자
 	bizNo:          '415-88-00608',                       // 사업자등록번호
 	mailOrderNo:    '2017-전주덕진-0096',                 // 통신판매업 신고번호
