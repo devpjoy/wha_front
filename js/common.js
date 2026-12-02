@@ -874,17 +874,17 @@ function initAnalytics() {
    ※ 한국 사업자가 온라인으로 팔면 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 ·
      주소 · 전화 · 이메일 · 개인정보 보호책임자 · 호스팅 제공자를 화면에 표시해야 한다 (전자상거래법).
    ---------------------------------------------------------------------- */
-// 피그마 푸터 값 ([대괄호] = 클라이언트 확인 필요, WBS 5.1.4). 푸터(component/footer.html)에도 같은 값이 적혀 있다.
+// 클라이언트 국문 사이트 하단 정보 기준 (12/2, WBS 5.1.4). 푸터(component/footer.html)에도 같은 값이 적혀 있다.
 TMM.BUSINESS = {
 	company:        'WHA\' YUNSUL Co., Ltd. (㈜화윤설)',   // 상호
 	ceo:            'Yunseol Lee',                        // 대표자
-	bizNo:          '[000-00-00000]',                     // 사업자등록번호
-	mailOrderNo:    '[0000-전북전주-0000]',               // 통신판매업 신고번호
+	bizNo:          '415-88-00608',                       // 사업자등록번호
+	mailOrderNo:    '2017-전주덕진-0096',                 // 통신판매업 신고번호
 	address:        '1F Oki Building, 3 Palbok 1-gil, Deokjin-gu, Jeonju-si, Jeollabuk-do 54883, Korea',   // 사업장 주소
 	phone:          '1599-7537',                          // 고객센터 전화
 	email:          'wha@whayunsul.com',                  // 고객센터 이메일
-	privacyOfficer: '',   // 개인정보 보호책임자 (예: Gildong Hong, privacy@efilow.com)
-	hosting:        ''    // 호스팅 제공자 (예: Vercel Inc.)
+	privacyOfficer: 'Hanseon Yoo (mbo2017@daum.net)',   // 개인정보 보호책임자 (유한선)
+	hosting:        'Vercel Inc., Amazon Web Services, Inc.'    // 호스팅 제공자 (화면 Vercel · 서버 AWS)
 };
 var BUSINESS_FIELDS = [
 	['company', 'Company'], ['ceo', 'CEO'], ['bizNo', 'Business Registration No.'],

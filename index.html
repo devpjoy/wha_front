@@ -25,7 +25,7 @@
 	<th:block th:replace="~{component/header}" />
 
 	<!-- 첫 화면 (피그마 01 HOME (PC) · 01 HOME (Mobile)). 모양은 css/main.css, 서버 연동은 아래 스크립트.
-	     [대괄호] 값은 피그마의 클라이언트 확인 값 그대로 둔다 (UGC 할인율 · 할인가 · 배지 문구).
+	     UGC 카드의 할인 배지 · 할인가는 상품 가격(할인 전 가격 originprice)에서 계산한다. 관리자 UGC 카드에 직접 적으면 그 값이 먼저 (12/2).
 	     UGC 영상은 클라이언트 영상을 받기 전까지 피그마 라이프 컷 사진으로 둔다 (관리자 등록은 WBS 4.2.1). -->
 	<main class="home">
 
@@ -444,18 +444,23 @@ function render_ugc(byTitle) {
 		$card.find('.hm-ugc__foot').remove();
 		var $media = $card.find('[data-ugc-link]');
 		$media.find('.hm-badge, .hm-ugc__play').remove();
-		$media.append($('<span class="hm-badge">').text($card.attr('data-ugc-badge') || '[\u221200%]').prop('hidden', $card.attr('data-ugc-badge') === '-'))
+		// 배지 · 할인가 : 관리자 UGC 카드에 적은 값이 먼저, 없으면 연결 상품의 가장 싼 옵션 가격에서 계산 (할인 전 가격이 있을 때만 배지)
+		var now = p ? Number(p['minPrice'] || 0) : 0, was = p ? Number(p['minOriginprice'] || 0) : 0, onSale = was > now && now > 0;
+		var badge = $card.attr('data-ugc-badge') || (onSale ? '\u2212' + Math.round((1 - now / was) * 100) + '%' : '-');
+		$media.append($('<span class="hm-badge">').text(badge).prop('hidden', badge === '-'))
 			.append($('<span class="hm-ugc__play" aria-hidden="true">').append($('<img>').attr({ src: 'img/wha/icon-play.svg', alt: '', width: 22, height: 22 })));
 		var $foot = $('<div class="hm-ugc__foot">');
 		var $info = $('<div class="hm-ugc__info">').append($('<p class="hm-ugc__name">').text($card.attr('data-ugc')));
-		var $price = $('<p class="hm-ugc__price">').append($('<b>').text($card.attr('data-ugc-sale') || '$[00.00]'));
+		var $price = $('<p class="hm-ugc__price">').append($('<b>').text($card.attr('data-ugc-sale') || (p ? usd(now) : '')));
 		var $btn = $('<button type="button" class="hm-ugc__add">').text('ADD TO CART');
 		var $thumb = $('<span class="hm-ugc__thumb">');
 		if (p) {
 			var href = 'product.html?id=' + encodeURIComponent(p.id);
 			if (!$media.attr('href') || $media.attr('href') === 'shop.html') { $media.attr('href', href); }
 			$thumb = $('<a class="hm-ugc__thumb">').attr('href', href).append($('<img>').attr({ src: p['img'] || 'data:,', alt: '', width: 56, height: 56, loading: 'lazy' }));
-			$price.append(' ').append($('<s>').text(home_price(p)));
+			// 취소선 : 할인 전 가격. 관리자가 할인가를 따로 적은 카드는 지금 판매가를 취소선으로 (예전 방식)
+			var strike = onSale ? usd(was) : ($card.attr('data-ugc-sale') ? home_price(p) : '');
+			if (strike) { $price.append(' ').append($('<s>').text(strike)); }
 			home_add_button($btn, p);
 		} else {
 			$btn.prop('disabled', true);
